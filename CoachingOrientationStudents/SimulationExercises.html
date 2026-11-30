@@ -117,7 +117,8 @@ textarea{width:100%;min-height:84px;background:#0d3a6e;border:1px solid #4d76a5;
 }
 
 .wrap{max-width:1000px;padding:0 0 28px}.hero{padding:32px 30px;border-bottom:5px solid var(--lime)}h1{font-size:38px;margin:12px 0}.sec{padding:28px 30px}h2{font-size:28px;letter-spacing:0}h3.sub{font-size:24px}.card{line-height:1.6}.instructions{background:#fff;border-left:4px solid var(--lime);padding:18px 22px;border-radius:8px;margin-top:16px}.instructions li{margin:8px 0}.table table{width:100%;border-collapse:collapse}.table th,.table td{padding:16px 20px;text-align:left;border-bottom:1px solid #e3e9ef;vertical-align:top}.table th{background:var(--navy);color:#fff}.table td:first-child{color:#7a3b35}.table td:last-child{color:var(--ink);font-weight:700}button:focus-visible,input:focus-visible{outline:3px solid #0070F0;outline-offset:3px}.checkline{display:flex;align-items:flex-start;gap:10px;padding:10px;background:#21507f;border-radius:6px}.checkline input{width:18px;height:18px;flex-shrink:0}.checkline + .checkline{margin-top:8px}@media(max-width:760px){h1{font-size:30px}h2{font-size:24px}.sec,.hero{padding:22px 16px}.table th,.table td{padding:10px}}
-</style></head><body><main class="wrap"><header class="hero"><div class="badge">Intermediate learning path · Step 2</div><h1>Simulation Exercises</h1></header><section class="sec" id="simSec"><h2>Practice an Orientation Appointment</h2><p>Coach three new students through their orientation appointment. Each choice changes the simulated student talk time. Aim to keep the student talking <b>70% or more</b> of the time.</p><p>Choose any student to begin. Complete all three scenarios as practice; you may revisit any scenario at any time. The talk-time meter is a simulated estimate based on your choices, not a measurement of actual speaking time.</p><div id="simArea"></div></section></main><script>
+.btn:disabled{opacity:.55;cursor:not-allowed} #reportArea .btn{background:var(--lime);color:var(--navy)}
+</style></head><body><main class="wrap"><header class="hero"><h1>Simulation Exercises</h1></header><section class="sec" id="simSec"><h2>Practice an Orientation Appointment</h2><p>During this simulation, you will facilitate a peer navigating session with three different students that are just starting their educational journey at WGU. The responses you choose will impact the amount of time the student spends talking and the amount of time the peer navigator spends talking. Choose responses that will encourage the student to provide more thoughtful responses.</p><p>Choose any student to begin. Complete all three scenarios. The talk-time meter is a simulated estimate based on your choices.</p><div id="simArea"></div><div class="info" id="reportArea" aria-live="polite"></div></section></main><script>
 const SCEN=[
 {id:"maya",name:"Maya",tag:"Nervous first-gen student",bio:"34 · Business Management · store manager · two kids",rounds:[
  {skill:"Powerful Questions",ctx:"Maya just finished her orientation modules and joins the call.",said:"Hi! So, um, I finished the orientation stuff. I guess I'm just supposed to check in with you?",opts:[
@@ -133,11 +134,11 @@ const SCEN=[
   {t:"moderate",x:"Are you more of a visual learner or a hands-on learner?",r:"Um… hands-on, probably?",f:"On topic, but you handed her the labels. Her real answer is in a story, so ask for one."},
   {t:"advisory",x:"Online school is different, so you'll want to set a schedule and block out study time every day.",r:"Okay. I'll try.",f:"Solid advice, but it's yours, not hers. She's more likely to stick to a plan she builds herself."}]},
  {skill:"Connecting Resources",ctx:"You know she learns by doing, works 45 hours a week, and gets nervous on tests.",said:"I guess I'm just worried I'll get stuck and not know who to ask.",opts:[
-  {t:"deep",x:"When you've gotten stuck at work before, who helped you get unstuck?",r:"Other managers, honestly. Someone who's already been through it. Is there something like that here?",f:"She just told you she trusts people who've been there. That's your bridge to WGU Connect, where students share what worked, and to a Peer Navigator. She basically asked for it."},
+  {t:"deep",x:"When you've gotten stuck at work before, who helped you get unstuck?",r:"Other managers, honestly. Someone who's already been through it. Is there something like that here?",f:"This response opens the conversation to discussing the benefits of WGU Connect and meeting with a Peer Navigator throughout her degree program."},
   {t:"moderate",x:"Have you heard of WGU Connect?",r:"No, what's that?",f:"Offering a resource is good, but you picked it for her. Find out what kind of help she reaches for first."},
   {t:"advisory",x:"Great question! We have Peer Navigators, WGU Connect, the Course Resource Hub, and you can book Course Instructors. I'll send you all the links.",r:"Okay… that's a lot. I'll probably look at them later.",f:"The resource dump. All true, none of it tied to her. “Later” usually means never."}]},
  {skill:"Assessment Types",ctx:"Maya circles back to her biggest worry.",said:"And the test thing still scares me. Is every class a big exam?",opts:[
-  {t:"deep",x:"Not every one! Some classes end with a proctored exam, called an Objective Assessment. Others end with a project or paper graded on a rubric, called a Performance Assessment. Since you learn by doing, which one sounds more like you?",r:"Ooh, the projects for sure. So I could have some classes with no exam? That actually makes me feel better. What helps with the exam ones, though?",f:"You gave the facts short and plain, then handed it back with a question tied to what she told you. Now she's asking for exam strategies, which leads right into a Peer Navigator."},
+  {t:"deep",x:"Not every one! Some classes end with a proctored exam, called an Objective Assessment. Others end with a project or paper graded on a rubric, called a Performance Assessment. When it comes to assessments, what do you think will come easiest to you?",r:"Ooh, the projects for sure. So I could have some classes with no exam? That actually makes me feel better. What helps with the exam ones, though?",f:"You gave the facts in plain language, then invited her to reflect on where she feels confident. Now she's asking for exam strategies, which leads right into a Peer Navigator."},
   {t:"moderate",x:"There are OAs and PAs. Have you looked at your first course yet?",r:"No, not yet. What are OAs?",f:"Acronyms she doesn't know yet, plus a yes/no question. Explain in plain words, then ask how it lands for her."},
   {t:"advisory",x:"Some are. Just take the pre-assessment, study what you miss, and you'll be fine.",r:"Okay.",f:"Good tip, wrong moment. She said she freezes on tests. You skipped past the feeling and never mentioned PAs."}]},
  {skill:"Goal-Setting",ctx:"The call is winding down.",said:"Okay, I actually feel a lot better about this.",opts:[
@@ -147,7 +148,7 @@ const SCEN=[
 ]},
 {id:"derek",name:"Derek",tag:"Confident career-changer",bio:"46 · Cloud Computing · Army veteran, IT tech · wants to accelerate",rounds:[
  {skill:"Powerful Questions",ctx:"Derek joins the call a few minutes early.",said:"Hey. Honestly, not sure I need this call. I've done online training for years. I'm ready to just get going.",opts:[
-  {t:"deep",x:"Love the energy. What's got you so ready to go right now?",r:"Twenty years of experience and no degree. I keep getting cut at the resume stage for senior cloud roles. I want to knock this out in a year.",f:"You didn't argue or defend the call. You got curious. Now you know his goal (finish fast) and his why (the resume filter)."},
+  {t:"deep",x:"Love the energy. What's got you so ready to go right now?",r:"Twenty years of experience and no degree. I keep getting cut at the resume stage for senior cloud roles. I want to knock this out in a year.",f:"You didn't argue or defend the call. You got curious. Now you know his goal (finish fast) and his why (resume builder)."},
   {t:"moderate",x:"Totally get it. Have you done college before?",r:"Some community college, way back.",f:"A fact, not a reason. He's telling you he's motivated, so ask what's driving it."},
   {t:"advisory",x:"I hear you, but this call is required, so let's get through a few things quick.",r:"…Fine.",f:"Leading with the rule makes this a checkbox for him. You lost him before you started."}]},
  {skill:"Powerful Questions",ctx:"Derek leans back.",said:"Nervous? Nah. I've led teams in the field. I can handle some classes.",opts:[
@@ -163,7 +164,7 @@ const SCEN=[
   {t:"moderate",x:"Have you heard of Peer Navigators?",r:"Nope. Don't think I'll need one.",f:"You picked the resource he's least likely to want. Ask how he gets help first."},
   {t:"advisory",x:"I'd still really recommend Peer Navigators, WGU Connect, and the Course Resource Hub. They help a lot.",r:"Sure.",f:"A list he's already tuned out. “Sure” means no."}]},
  {skill:"Assessment Types",ctx:"",said:"So can I just test out of everything fast?",opts:[
-  {t:"deep",x:"Some courses, kind of! Objective Assessments are proctored exams, so if you know it, you can move fast. Performance Assessments are projects or papers graded on a rubric, and they can come back for revision. Since writing might slow you down, how do you want to handle those?",r:"Huh. Maybe knock out the exam courses early and get help on the writing ones. Who could look at my writing before I submit?",f:"Plain explanation, then a question tied to the risk he named. His last question is the perfect opening for a Course Instructor appointment."},
+  {t:"deep",x:"This is what I really love about WGU - that it's competency based. So, if you feel really good about specific content, testing out is definitely a possibility. Objective assessments are proctored exams. For the most part, they are multiple choice tests. Performance assessments are projects or papers graded on a rubric. Sometimes they'll come back for revision if you haven't completely answered all of the prompts. How do you think you'll handle any challenges you might encounter with these types of assessments?",r:"Huh. Maybe knock out the exam courses early and get help on the writing ones. Who could look at my writing before I submit?",f:"Plain explanation, then a question tied to the explanation. His last question is the perfect opening for a Course Instructor appointment."},
   {t:"moderate",x:"Some of them. Do you know the difference between OAs and PAs?",r:"Not really.",f:"Testing what he knows isn't the same as explaining. Give him the plain version, then ask."},
   {t:"advisory",x:"Not exactly. PAs can take longer, so plan your term carefully and don't overload.",r:"Okay.",f:"You told him what to do without telling him what a PA is or asking how he'd plan."}]},
  {skill:"Goal-Setting",ctx:"",said:"Alright, this was more useful than I thought.",opts:[
@@ -186,7 +187,7 @@ const SCEN=[
   {t:"advisory",x:"Most students do well with flashcards and practice tests. Try that.",r:"Okay.",f:"A generic method for a student you haven't learned about yet."}]},
  {skill:"Connecting Resources",ctx:"You know she learns through real examples and hesitates to ask for help.",said:"I don't really like asking for help.",opts:[
   {t:"deep",x:"What makes asking for help feel hard for you?",r:"I don't want to bother people. Or feel like I'm the only one who doesn't get it.",f:"Now you can share that WGU Connect is full of students asking the same questions (she's not the only one), and that helping students like her is a Peer Navigator's whole job. Resources land when they answer a fear she named."},
-  {t:"moderate",x:"Would you be open to meeting with a Peer Navigator?",r:"Maybe.",f:"A yes/no ask to a student who avoids asking. Find out what's in the way first."},
+  {t:"moderate",x:"If you want, we can continue meeting, and I'll be here anytime you need anything.",r:"Okay, thanks.",f:"While it is good to recommend continuing Peer Navigator meetings, there was a missed opportunity to explore her challenge a little deeper."},
   {t:"advisory",x:"You have to ask for help here, that's what we're for! Peer Navigators, Course Instructors, WGU Connect, all of it.",r:"Okay.",f:"Telling her to ask doesn't change why she doesn't. And the list adds pressure."}]},
  {skill:"Assessment Types",ctx:"",said:"What are the classes actually like? Are they all tests?",opts:[
   {t:"deep",x:"Good question! There are two kinds. Objective Assessments are proctored exams. Performance Assessments are projects, like lesson plans or papers, graded on a rubric, and you can revise if one comes back. Which sounds closer to that child development class you loved?",r:"The projects, definitely. Real examples? Yes. What if I don't understand the rubric, though?",f:"Plain explanation, then a callback to her own story. Her rubric question is the perfect moment for a Course Instructor appointment."},
@@ -200,16 +201,69 @@ const SCEN=[
 
 const TAGS={deep:"Deeply powerful",moderate:"Moderately powerful",advisory:"Too advisory"};
 const W={deep:[3,1],moderate:[1,1],advisory:[1,3]};
-let st={done:{}};
-try{const s=JSON.parse(localStorage.getItem("ocs-v1"));if(s)st=Object.assign(st,s)}catch(e){}
-function save(){try{localStorage.setItem("ocs-v1",JSON.stringify(st))}catch(e){}}
+const STORAGE_KEY="ocs-first-responses-v2";
+let st={done:{},first:{}};
+let storageAvailable=true;
+try{const stored=JSON.parse(localStorage.getItem(STORAGE_KEY));if(stored&&stored.first&&stored.done)st=stored;}catch(e){storageAvailable=false;}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(st))}catch(e){storageAvailable=false;}}
+function firstPicks(sc){return sc.rounds.map((rd,i)=>st.first[sc.id]?.[i]);}
+function completed(sc){return !!st.done[sc.id]&&firstPicks(sc).every(p=>p&&W[p.t]);}
+function recordFirst(sc,i,rd,o){
+  if(!st.first[sc.id])st.first[sc.id]={};
+  if(!Object.prototype.hasOwnProperty.call(st.first[sc.id],i)){
+    st.first[sc.id][i]={skill:rd.skill,said:rd.said,response:o.x,t:o.t};
+    save();
+  }
+}
+function talkEstimate(picks){let student=1,coach=1;for(const p of picks){student+=W[p.t][0];coach+=W[p.t][1];}const pct=Math.round(student/(student+coach)*100);return [pct,100-pct];}
+function updateReport(){
+  const n=SCEN.filter(completed).length;
+  $("reportArea").innerHTML=`<h2>Download your simulation responses</h2><p>Complete all three simulations, then download your simulation responses document. You will submit this document on the next Canvas page to show completion of the activity. Only your first response to each question is included; additional practice will not change your report.</p><p><b>${n} of 3 simulations complete</b></p>${storageAvailable?'<p>Your first responses are saved in this browser. Use the same browser until you download your report.</p>':'<p><b>Browser storage is unavailable.</b> Keep this page open until you download your report.</p>'}<button class="btn" id="downloadReport" ${n===3?'':'disabled'}>Download Simulation Responses (.docx)</button>`;
+  $("downloadReport").onclick=downloadReport;
+}
+// A self-contained Word export: no external libraries or network requests.
+function zipStored(files){
+  const enc=new TextEncoder(), parts=[], directory=[];let offset=0,dirLength=0;
+  function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+  for(const [path,content] of Object.entries(files)){
+    const name=enc.encode(path),data=enc.encode(content),crc=crc32(data);
+    const local=new Uint8Array(30+name.length),l=new DataView(local.buffer);
+    l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(12,33,true);l.setUint32(14,crc,true);l.setUint32(18,data.length,true);l.setUint32(22,data.length,true);l.setUint16(26,name.length,true);local.set(name,30);
+    const central=new Uint8Array(46+name.length),c=new DataView(central.buffer);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,33,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);central.set(name,46);
+    parts.push(local,data);directory.push(central);offset+=local.length+data.length;dirLength+=central.length;
+  }
+  const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,directory.length,true);e.setUint16(10,directory.length,true);e.setUint32(12,dirLength,true);e.setUint32(16,offset,true);
+  return new Blob([...parts,...directory,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function makeReport(){
+  const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const para=(s,opts={})=>`<w:p><w:pPr>${opts.heading?`<w:pStyle w:val="${opts.heading}"/>`:''}${opts.page?'<w:pageBreakBefore/>':''}${opts.keep?'<w:keepNext/>':''}<w:spacing w:after="${opts.after??100}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>${opts.bold?'<w:b/>':''}<w:color w:val="${opts.color||'243247'}"/><w:sz w:val="${opts.size||21}"/></w:rPr><w:t xml:space="preserve">${xml(s)}</w:t></w:r></w:p>`;
+  const widths=[2700,4200,2100];
+  const cell=(content,i,head=false)=>`<w:tc><w:tcPr><w:tcW w:w="${widths[i]}" w:type="dxa"/>${head?'<w:shd w:fill="0D2A4F"/>':''}<w:vAlign w:val="top"/></w:tcPr>${content}</w:tc>`;
+  const header=['Student statement / question','Peer intern response','Response classification'];
+  const table=picks=>`<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:color="C7D5E3"/>`).join('')}</w:tblBorders><w:tblCellMar>${['top','bottom','left','right'].map(x=>`<w:${x} w:w="100" w:type="dxa"/>`).join('')}</w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${header.map((h,i)=>cell(para(h,{bold:true,color:'FFFFFF',size:20,after:0}),i,true)).join('')}</w:tr>${picks.map((p,i)=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(para(`${i+1}. ${p.skill}`,{bold:true,size:19,after:60})+para(p.said,{after:0}),0)}${cell(para(p.response,{after:0}),1)}${cell(para(TAGS[p.t],{bold:true,color:({deep:'285B13',moderate:'855A00',advisory:'9B2A1F'})[p.t],size:20,after:0}),2)}</w:tr>`).join('')}</w:tbl>`;
+  const content=SCEN.map((sc,i)=>{const picks=firstPicks(sc),[student,coach]=talkEstimate(picks);return para('Coaching Orientation Students | Simulation Responses',{heading:'Title',bold:true,color:'021530',size:28,page:i>0,keep:true})+para(`${i+1} of 3 · ${sc.name}`,{heading:'Heading1',bold:true,color:'0070C0',size:30,keep:true})+para(`${sc.tag} · ${sc.bio}`,{size:20,keep:true})+para(`First responses only | Estimated talk time: Student ${student}% · Peer Navigator ${coach}%`,{bold:true,size:21,keep:true,after:180})+table(picks);}).join('');
+  const pre='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStored({
+    '[Content_Types].xml':pre+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>',
+    '_rels/.rels':pre+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    'word/_rels/document.xml.rels':pre+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+    'word/styles.xml':pre+'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style></w:styles>',
+    'word/document.xml':pre+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${content}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="900" w:right="1620" w:bottom="900" w:left="1620" w:header="450" w:footer="450" w:gutter="0"/></w:sectPr></w:body></w:document>`
+  });
+}
+function downloadReport(){
+  if(!SCEN.every(completed))return;
+  const url=URL.createObjectURL(makeReport()),a=document.createElement('a');a.href=url;a.download='Orientation-Simulation-Responses.docx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 let run=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 function tabsHTML(){
-  return '<div class="tabs">'+SCEN.map((s,i)=>{const d=st.done[s.id],on=run&&run.si===i;
+  return '<div class="tabs">'+SCEN.map((s,i)=>{const d=completed(s),on=run&&run.si===i;
     return `<button class="tab${on?" on":""}" data-si="${i}"><div class="nm">${s.name}</div><div class="tg">${s.tag}</div><div class="tg">${s.bio}</div><div class="st${d?" done":""}">${d?"✓ Complete":(on?"In progress":"Start")}</div></button>`}).join("")+"</div>";
 }
 function startRun(i){run={si:i,r:0,s:1,c:1,picks:[],chosen:null,orders:SCEN[i].rounds.map(()=>shuffle([0,1,2]))};renderSim();$("simSec").scrollIntoView({behavior:"smooth"})}
@@ -219,6 +273,7 @@ function meterHTML(){const p=Math.round(run.s/(run.s+run.c)*100);
 
 function renderSim(){
   const a=$("simArea");
+  updateReport();
   if(!run){a.innerHTML=tabsHTML()+'<div class="lockbox"><p style="margin:0">Pick a student above to start the orientation appointment.</p></div>';bindTabs();return}
   const sc=SCEN[run.si],tot=sc.rounds.length;
   if(run.r>=tot){a.innerHTML=tabsHTML()+summaryHTML();bindTabs();bindSummary();return}
@@ -238,7 +293,7 @@ function renderSim(){
     h+=`<div class="btns"><button class="btn" id="next">${run.r+1<tot?"Next →":"See how you did →"}</button></div>`;
   }
   h+="</div>";a.innerHTML=h;bindTabs();
-  a.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,o=rd.opts[k];run.chosen=k;run.s+=W[o.t][0];run.c+=W[o.t][1];run.picks.push({skill:rd.skill,t:o.t});renderSim()});
+  a.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,o=rd.opts[k];recordFirst(sc,run.r,rd,o);run.chosen=k;run.s+=W[o.t][0];run.c+=W[o.t][1];run.picks.push({skill:rd.skill,t:o.t});renderSim()});
   if($("next"))$("next").onclick=()=>{run.r++;run.chosen=null;if(run.r>=tot){st.done[sc.id]=true;save()}renderSim()};
 }
 function bindTabs(){document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>startRun(+b.dataset.si))}
@@ -247,7 +302,7 @@ function summaryHTML(){
   const sc=SCEN[run.si],p=Math.round(run.s/(run.s+run.c)*100),cnt={deep:0,moderate:0,advisory:0};
   run.picks.forEach(x=>cnt[x.t]++);
   const msg=p>=70?`You let ${sc.name} lead. That's the goal: the student did most of the talking and built their own plan.`:p>=55?`Close. ${sc.name} talked more than you, but a few closed or advisory moments cut the conversation short. Look at those rounds below.`:`You did a lot of the talking. Go back to the rounds marked advisory and try the open question instead.`;
-  const nxt=SCEN.findIndex((s,i)=>i!==run.si&&!st.done[s.id]);
+  const nxt=SCEN.findIndex((s,i)=>i!==run.si&&!completed(s));
   return `<div class="sim"><div class="simtop"><span>Orientation Coaching Simulation · ${sc.name}</span><span>100% complete</span></div><div class="bar"><i style="width:100%"></i></div>
   <h3 style="font-size:28px;margin:4px 0 8px">Appointment complete</h3>${meterHTML()}<p>${msg}</p>
   <div class="sumgrid"><div><b>${p}%</b><span>Student talk</span></div><div><b>${cnt.deep}</b><span>Deeply powerful</span></div><div><b>${cnt.moderate}</b><span>Moderately powerful</span></div><div><b>${cnt.advisory}</b><span>Too advisory</span></div></div>
@@ -256,7 +311,7 @@ function summaryHTML(){
 }
 function bindSummary(){
   if($("retry"))$("retry").onclick=()=>startRun(run.si);
-  if($("nextSc"))$("nextSc").onclick=()=>startRun(SCEN.findIndex((s,i)=>i!==run.si&&!st.done[s.id]));
+  if($("nextSc"))$("nextSc").onclick=()=>startRun(SCEN.findIndex((s,i)=>i!==run.si&&!completed(s)));
 }
 
 renderSim();
