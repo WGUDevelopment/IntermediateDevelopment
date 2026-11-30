@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Simulation Exercises</title><style>
+:root{
+  --navy:#021530; --navy2:#0b2346; --navy3:#132f57; --choice:#1d4a7c; --choice-h:#255a94;
+  --blue:#0070F0; --ink:#0d2a4f; --text:#1b1b1b; --lime:#8bd450; --bg:#edf4f8;
+  --line:#4aa3e3; --amber:#f2b33d; --red:#ef6b5e; --muted:#5b6b7f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.viewbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dbe4ec;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.viewbar span{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.seg{display:inline-flex;border:1px solid #c9d6e2;border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:7px 16px}
+.seg button.on{background:var(--navy);color:#fff}
+.wrap{max-width:908px;margin:0 auto;padding:24px 0 0}
+.hero{background:var(--navy);color:#fff;padding:42px 30px 64px}
+.badge{display:inline-block;border:1px solid var(--lime);color:var(--lime);font-weight:700;font-size:12px;letter-spacing:.04em;padding:8px 12px;border-radius:4px;text-transform:uppercase}
+h1{font-size:64px;line-height:1.05;letter-spacing:-1px;margin:20px 0 28px;font-weight:700}
+.dur{background:#1d2b40;border-left:4px solid var(--lime);border-radius:6px;padding:16px 22px;display:flex;gap:40px;font-size:14px}
+.dur b{display:block}
+.sec{padding:52px 30px}
+.sec.white{background:#fff}
+.sec.grey{background:#eef0f2}
+h2{color:var(--blue);font-size:60px;line-height:1.05;letter-spacing:-1px;margin:0 0 14px;font-weight:700}
+h3.sub{color:var(--ink);font-size:34px;line-height:1.15;margin:0 0 18px;font-weight:700}
+h4{color:var(--ink);font-size:17px;margin:0 0 10px}
+p{margin:0 0 12px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border-radius:10px;border-top:4px solid var(--line);box-shadow:0 2px 10px rgba(13,42,79,.08);padding:22px 20px}
+.card b{color:var(--ink)}
+.num{width:30px;height:30px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:14px}
+.table{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(13,42,79,.08);overflow:hidden;margin:20px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e3e9ef}
+.row>div{padding:16px 20px}
+.row.head{border-top:0;background:var(--navy);color:#fff;font-weight:700}
+.row .bad{color:#7a3b35}
+.row .good{color:var(--ink);font-weight:700}
+.levels .card{border-top-color:var(--lime)}
+.levels .card.m{border-top-color:var(--amber)}
+.levels .card.a{border-top-color:var(--red)}
+.res .card .ask{margin-top:12px;background:var(--bg);border-left:3px solid var(--lime);padding:10px 12px;border-radius:4px;font-size:14px}
+.res .card .ask i{color:var(--ink)}
+.banner{background:var(--navy);color:#fff;text-align:center;font-weight:700;padding:18px 24px;border-radius:8px;border-bottom:4px solid var(--lime);margin-top:28px}
+.ack{display:flex;gap:10px;align-items:center;background:#fff;border-radius:8px;padding:14px 18px;margin-top:20px;font-weight:700;color:var(--ink);box-shadow:0 2px 10px rgba(13,42,79,.08)}
+.ack input{width:18px;height:18px}
+/* scenarios */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.tab{background:#fff;border:2px solid transparent;border-radius:10px;padding:14px 16px;text-align:left;box-shadow:0 2px 10px rgba(13,42,79,.08)}
+.tab.on{border-color:var(--blue)}
+.tab .nm{font-weight:700;color:var(--ink);font-size:16px}
+.tab .tg{font-size:13px;color:var(--muted)}
+.tab .st{font-size:12px;font-weight:700;margin-top:6px;color:var(--blue)}
+.tab .st.done{color:#3f8a14}
+.tab:disabled{opacity:.5;cursor:not-allowed}
+.sim{background:var(--navy);color:#fff;border-radius:14px;padding:22px 24px 26px;position:relative}
+.simtop{display:flex;justify-content:space-between;font-size:13px}
+.bar{height:8px;background:#2a3b52;border-radius:99px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .4s}
+.meter{background:var(--navy3);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.mbar{position:relative;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.mbar i{position:absolute;left:0;top:0;bottom:0;background:var(--lime);transition:width .5s}
+.mbar .tgt{position:absolute;left:70%;top:-2px;bottom:-2px;width:2px;background:#fff}
+.meter small{display:block;margin-top:6px;color:#b9c7d8;font-size:12px}
+.pill{display:inline-block;border:1px solid var(--lime);color:var(--lime);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.ctx{color:#b9c7d8;font-style:italic;font-size:14px;margin-bottom:10px}
+.bub{background:#1d2b40;border-left:4px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:14px}
+.bub .who{color:#5db4ff;font-weight:700;margin-bottom:4px}
+.bub.you{border-left-color:var(--lime);background:#16304f}
+.bub.you .who{color:var(--lime)}
+.q{font-weight:700;font-size:16px;margin:16px 0 10px}
+.opt{display:block;width:100%;text-align:left;background:var(--choice);color:#fff;border:1px solid #2f6299;border-radius:8px;padding:13px 16px;font-weight:700;font-size:14px;margin-bottom:10px}
+.opt:hover:not(:disabled){background:var(--choice-h)}
+.opt:disabled{cursor:default;opacity:.45}
+.opt.pick{opacity:1;outline:2px solid var(--lime)}
+.peek{font-weight:400;font-size:13px;margin-top:8px;color:#d5e1ee}
+.fb{border-radius:8px;padding:14px 18px;margin:6px 0 14px;background:#fff;color:var(--text)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.tag.deep{background:#e6f6d9;color:#2f6b0c}.tag.moderate{background:#fdf0d3;color:#855a00}.tag.advisory{background:#fde3e0;color:#9b2a1f}
+.try{margin-top:8px;font-size:14px;color:var(--ink)}
+.btn{background:var(--lime);color:var(--navy);border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:14px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #6d86a5}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.lockbox{background:var(--navy);color:#fff;border-radius:14px;padding:40px 30px;text-align:center}
+.lockbox b{color:var(--lime)}
+.lead-tools{display:flex;align-items:center;gap:8px;font-size:13px;color:#d5e1ee;margin-bottom:12px}
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.sumgrid div{background:var(--navy3);border-radius:8px;padding:12px;text-align:center}
+.sumgrid b{display:block;font-size:26px;color:var(--lime)}
+.sumgrid span{font-size:12px;color:#b9c7d8}
+.sumlist{background:var(--navy3);border-radius:8px;padding:6px 16px;margin-bottom:14px}
+.sumlist div{border-top:1px solid #24426b;padding:10px 0;font-size:14px}
+.sumlist div:first-child{border-top:0}
+/* eval */
+.info{background:#fff;border-left:4px solid var(--line);border-radius:10px;padding:20px 24px;margin:20px 0;box-shadow:0 2px 10px rgba(13,42,79,.08)}
+.form{background:#062a55;color:#fff;border-radius:14px;padding:26px 24px}
+.form h3{font-size:28px;margin:0 0 16px}
+.note{background:#1d4a7c;border-left:4px solid var(--lime);border-radius:6px;padding:10px 16px;margin-bottom:18px;font-size:14px}
+.fq{font-weight:700;margin:18px 0 8px}
+textarea{width:100%;min-height:84px;background:#0d3a6e;border:1px solid #4d76a5;border-radius:6px;color:#fff;padding:10px;font:inherit}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rate button,.yn button{background:#21507f;color:#fff;border:0;border-radius:6px;padding:10px;font-weight:700}
+.rate button.sel,.yn button.sel{background:var(--lime);color:var(--navy)}
+.yn{display:grid;gap:8px}
+.yn button{text-align:left;padding:12px 14px}
+.congrats{text-align:center;padding:60px 30px 70px}
+.congrats .k{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.congrats h2{font-size:64px;margin:10px 0}
+.congrats h4{font-size:19px}
+.hide{display:none!important}
+@media (max-width:760px){
+  h1{font-size:44px}h2,.congrats h2{font-size:42px}h3.sub{font-size:26px}
+  .g2,.g3,.tabs,.row{grid-template-columns:1fr}.sumgrid{grid-template-columns:1fr 1fr}
+  .sec,.hero{padding-left:18px;padding-right:18px}.dur{flex-direction:column;gap:6px}
+}
+
+.wrap{max-width:1000px;padding:0 0 28px}.hero{padding:32px 30px;border-bottom:5px solid var(--lime)}h1{font-size:38px;margin:12px 0}.sec{padding:28px 30px}h2{font-size:28px;letter-spacing:0}h3.sub{font-size:24px}.card{line-height:1.6}.instructions{background:#fff;border-left:4px solid var(--lime);padding:18px 22px;border-radius:8px;margin-top:16px}.instructions li{margin:8px 0}.table table{width:100%;border-collapse:collapse}.table th,.table td{padding:16px 20px;text-align:left;border-bottom:1px solid #e3e9ef;vertical-align:top}.table th{background:var(--navy);color:#fff}.table td:first-child{color:#7a3b35}.table td:last-child{color:var(--ink);font-weight:700}button:focus-visible,input:focus-visible{outline:3px solid #0070F0;outline-offset:3px}.checkline{display:flex;align-items:flex-start;gap:10px;padding:10px;background:#21507f;border-radius:6px}.checkline input{width:18px;height:18px;flex-shrink:0}.checkline + .checkline{margin-top:8px}@media(max-width:760px){h1{font-size:30px}h2{font-size:24px}.sec,.hero{padding:22px 16px}.table th,.table td{padding:10px}}
+</style></head><body><main class="wrap"><header class="hero"><div class="badge">Intermediate learning path · Step 2</div><h1>Simulation Exercises</h1></header><section class="sec" id="simSec"><h2>Practice an Orientation Appointment</h2><p>Coach three new students through their orientation appointment. Each choice changes the simulated student talk time. Aim to keep the student talking <b>70% or more</b> of the time.</p><p>Choose any student to begin. Complete all three scenarios as practice; you may revisit any scenario at any time. The talk-time meter is a simulated estimate based on your choices, not a measurement of actual speaking time.</p><div id="simArea"></div></section></main><script>
+const SCEN=[
+{id:"maya",name:"Maya",tag:"Nervous first-gen student",bio:"34 · Business Management · store manager · two kids",rounds:[
+ {skill:"Powerful Questions",ctx:"Maya just finished her orientation modules and joins the call.",said:"Hi! So, um, I finished the orientation stuff. I guess I'm just supposed to check in with you?",opts:[
+  {t:"deep",x:"Yep, this is just a chance to get to know you. I'm curious: what made now the time to go after your degree?",r:"Honestly? My kids. My oldest asked me why I never went to college and I didn't have a good answer. And I've been a store manager for six years. I keep getting passed over for district roles because I don't have a degree.",f:"Open, curious, and it hands her the mic. Now you know her “why”: her kids and a promotion she's earned. Hold onto that for when her motivation dips."},
+  {t:"moderate",x:"Yep! You're doing the business degree, right?",r:"Yeah, Business Management.",f:"It's a yes/no question, so you got a fact, not her story. Ask what's behind the decision."},
+  {t:"advisory",x:"Yep! Before we start, let me walk you through what to expect in your first term.",r:"Oh, okay. Sure.",f:"You took the wheel in the first ten seconds. Now she'll wait for you to talk. Start with her, not the agenda."}]},
+ {skill:"Powerful Questions",ctx:"Maya pauses for a second.",said:"I'm excited, but I'm not gonna lie, I'm kind of nervous too. It's been like 15 years since I was in school.",opts:[
+  {t:"deep",x:"That makes total sense. When you picture it, what part feels the most nerve-wracking?",r:"I think the tests. I used to freeze up on tests in high school. And finding time. I work 45 hours a week.",f:"You named the feeling without fixing it, then asked her to get specific. Now you have two real concerns to work with: test anxiety and time."},
+  {t:"moderate",x:"Would you say you're more nervous or more excited?",r:"Both, I guess? Maybe more nervous.",f:"It's a this-or-that question. She picks one and stops. A “what” or “how” question gets you the reason behind it."},
+  {t:"advisory",x:"Don't worry, a lot of students feel that way. You'll do great!",r:"Yeah… I hope so.",f:"Reassuring her too fast shuts the feeling down. She never got to tell you what she's actually nervous about."}]},
+ {skill:"Learning Styles",ctx:"Maya is opening up now.",said:"I just don't want to fall behind. I've never done online school.",opts:[
+  {t:"deep",x:"Think back to a time you learned something new really well, at work or anywhere. What made it click?",r:"When I got promoted, my district manager showed me how to do the schedules, then let me try while she watched. I learn by doing. Reading a manual? Not so much.",f:"Instead of asking for a label, you had her pull from real experience. She just told you exactly how she learns."},
+  {t:"moderate",x:"Are you more of a visual learner or a hands-on learner?",r:"Um… hands-on, probably?",f:"On topic, but you handed her the labels. Her real answer is in a story, so ask for one."},
+  {t:"advisory",x:"Online school is different, so you'll want to set a schedule and block out study time every day.",r:"Okay. I'll try.",f:"Solid advice, but it's yours, not hers. She's more likely to stick to a plan she builds herself."}]},
+ {skill:"Connecting Resources",ctx:"You know she learns by doing, works 45 hours a week, and gets nervous on tests.",said:"I guess I'm just worried I'll get stuck and not know who to ask.",opts:[
+  {t:"deep",x:"When you've gotten stuck at work before, who helped you get unstuck?",r:"Other managers, honestly. Someone who's already been through it. Is there something like that here?",f:"She just told you she trusts people who've been there. That's your bridge to WGU Connect, where students share what worked, and to a Peer Navigator. She basically asked for it."},
+  {t:"moderate",x:"Have you heard of WGU Connect?",r:"No, what's that?",f:"Offering a resource is good, but you picked it for her. Find out what kind of help she reaches for first."},
+  {t:"advisory",x:"Great question! We have Peer Navigators, WGU Connect, the Course Resource Hub, and you can book Course Instructors. I'll send you all the links.",r:"Okay… that's a lot. I'll probably look at them later.",f:"The resource dump. All true, none of it tied to her. “Later” usually means never."}]},
+ {skill:"Assessment Types",ctx:"Maya circles back to her biggest worry.",said:"And the test thing still scares me. Is every class a big exam?",opts:[
+  {t:"deep",x:"Not every one! Some classes end with a proctored exam, called an Objective Assessment. Others end with a project or paper graded on a rubric, called a Performance Assessment. Since you learn by doing, which one sounds more like you?",r:"Ooh, the projects for sure. So I could have some classes with no exam? That actually makes me feel better. What helps with the exam ones, though?",f:"You gave the facts short and plain, then handed it back with a question tied to what she told you. Now she's asking for exam strategies, which leads right into a Peer Navigator."},
+  {t:"moderate",x:"There are OAs and PAs. Have you looked at your first course yet?",r:"No, not yet. What are OAs?",f:"Acronyms she doesn't know yet, plus a yes/no question. Explain in plain words, then ask how it lands for her."},
+  {t:"advisory",x:"Some are. Just take the pre-assessment, study what you miss, and you'll be fine.",r:"Okay.",f:"Good tip, wrong moment. She said she freezes on tests. You skipped past the feeling and never mentioned PAs."}]},
+ {skill:"Goal-Setting",ctx:"The call is winding down.",said:"Okay, I actually feel a lot better about this.",opts:[
+  {t:"deep",x:"I'm really glad. What's one thing you want to have done by the end of this week?",r:"Start my first course and post in WGU Connect for that class. And book a Peer Navigator about test stuff. Can I do that Thursday night after the kids are asleep?",f:"She set the goal, picked the timing, and chose the resources. That's peer coaching."},
+  {t:"moderate",x:"Awesome! Do you have any other questions for me?",r:"No, I think I'm good.",f:"Polite, but the call ends with no next step. Ask what she'll do, not whether she has questions."},
+  {t:"advisory",x:"Awesome! So this week, start your first course, post on Connect, and book a Navigator.",r:"Okay, sounds good.",f:"Right plan, wrong author. If she says it, she owns it."}]}
+]},
+{id:"derek",name:"Derek",tag:"Confident career-changer",bio:"46 · Cloud Computing · Army veteran, IT tech · wants to accelerate",rounds:[
+ {skill:"Powerful Questions",ctx:"Derek joins the call a few minutes early.",said:"Hey. Honestly, not sure I need this call. I've done online training for years. I'm ready to just get going.",opts:[
+  {t:"deep",x:"Love the energy. What's got you so ready to go right now?",r:"Twenty years of experience and no degree. I keep getting cut at the resume stage for senior cloud roles. I want to knock this out in a year.",f:"You didn't argue or defend the call. You got curious. Now you know his goal (finish fast) and his why (the resume filter)."},
+  {t:"moderate",x:"Totally get it. Have you done college before?",r:"Some community college, way back.",f:"A fact, not a reason. He's telling you he's motivated, so ask what's driving it."},
+  {t:"advisory",x:"I hear you, but this call is required, so let's get through a few things quick.",r:"…Fine.",f:"Leading with the rule makes this a checkbox for him. You lost him before you started."}]},
+ {skill:"Powerful Questions",ctx:"Derek leans back.",said:"Nervous? Nah. I've led teams in the field. I can handle some classes.",opts:[
+  {t:"deep",x:"I believe it. When you picture finishing in a year, what could slow you down?",r:"Hm. Writing, maybe. I'm good at doing the work, not writing about it. And I'm on call some weekends.",f:"You respected his confidence and still got him to look at the risks himself. He named two obstacles you'd never get from “are you nervous?”"},
+  {t:"moderate",x:"So mostly excited, then?",r:"Yeah.",f:"You're agreeing for him. A closed question here just confirms what he already said."},
+  {t:"advisory",x:"That's great, but a lot of confident students underestimate the workload, so be careful.",r:"Noted.",f:"A warning from you lands as doubt. Let him find the risks with a question instead."}]},
+ {skill:"Learning Styles",ctx:"",said:"I usually just figure it out as I go.",opts:[
+  {t:"deep",x:"When you learned a new system on the job, what did “figuring it out” actually look like?",r:"Spin up a lab, break it, fix it. Docs only when I'm stuck. Videos at 2x speed.",f:"You took his vague answer and asked him to unpack it. Now you know he learns hands-on and pulls in reference material only when he needs it."},
+  {t:"moderate",x:"Do you like videos or reading better?",r:"Videos, I guess.",f:"Narrow choices get narrow answers. His real process is richer than either one."},
+  {t:"advisory",x:"If you want to accelerate, make sure you read all the material carefully before you test.",r:"That's not really how I work.",f:"You prescribed a method before learning his. Now he's pushing back on you instead of planning."}]},
+ {skill:"Connecting Resources",ctx:"You know he's fast, hands-on, and worried about writing.",said:"I'm not really a study-group guy. I'll figure it out.",opts:[
+  {t:"deep",x:"Fair. When you need to move fast on something new, where do you go for shortcuts that actually work?",r:"Forums, honestly. Vendor docs. People who've already passed the cert.",f:"He just described WGU Connect without knowing it: students posting what worked, with instructors answering. The Course Resource Hub fits his “docs when stuck” style too. Bridge from his words."},
+  {t:"moderate",x:"Have you heard of Peer Navigators?",r:"Nope. Don't think I'll need one.",f:"You picked the resource he's least likely to want. Ask how he gets help first."},
+  {t:"advisory",x:"I'd still really recommend Peer Navigators, WGU Connect, and the Course Resource Hub. They help a lot.",r:"Sure.",f:"A list he's already tuned out. “Sure” means no."}]},
+ {skill:"Assessment Types",ctx:"",said:"So can I just test out of everything fast?",opts:[
+  {t:"deep",x:"Some courses, kind of! Objective Assessments are proctored exams, so if you know it, you can move fast. Performance Assessments are projects or papers graded on a rubric, and they can come back for revision. Since writing might slow you down, how do you want to handle those?",r:"Huh. Maybe knock out the exam courses early and get help on the writing ones. Who could look at my writing before I submit?",f:"Plain explanation, then a question tied to the risk he named. His last question is the perfect opening for a Course Instructor appointment."},
+  {t:"moderate",x:"Some of them. Do you know the difference between OAs and PAs?",r:"Not really.",f:"Testing what he knows isn't the same as explaining. Give him the plain version, then ask."},
+  {t:"advisory",x:"Not exactly. PAs can take longer, so plan your term carefully and don't overload.",r:"Okay.",f:"You told him what to do without telling him what a PA is or asking how he'd plan."}]},
+ {skill:"Goal-Setting",ctx:"",said:"Alright, this was more useful than I thought.",opts:[
+  {t:"deep",x:"Glad to hear it. What do you want your first two weeks to look like?",r:"Pass my first OA by next Friday. Bookmark the Connect board for my writing course, and book a Course Instructor appointment before I submit anything written.",f:"He built a plan with a deadline and two resources, all in his own words."},
+  {t:"moderate",x:"Cool. Anything else I can help with?",r:"Nope, I'm good.",f:"Easy exit, no next step. Ask him what he's going to do."},
+  {t:"advisory",x:"Great. Remember to pace yourself and reach out if you need anything.",r:"Will do.",f:"Generic advice, generic answer. He leaves without a plan he owns."}]}
+]},
+{id:"priya",name:"Priya",tag:"Quiet transfer student",bio:"23 · Elementary Education · left a state school after two years",rounds:[
+ {skill:"Powerful Questions",ctx:"Priya joins with her camera off. She's quiet.",said:"Hi.",opts:[
+  {t:"deep",x:"Hi Priya! Thanks for jumping on. I'd love to hear a little about you. What's bringing you to WGU?",r:"I was at a state school for two years for education. I kind of… fell behind and left. I still want to teach, though. Second grade, ideally.",f:"With a quiet student, you need a wide-open door. That one gave her room to share her history and her dream."},
+  {t:"moderate",x:"Hi! How's your day going?",r:"Fine.",f:"Warm, but closed. Quiet students answer exactly what you ask, so ask something bigger."},
+  {t:"advisory",x:"Hi! Okay, so I have a few things to go over with you today.",r:"Okay.",f:"Now she's the audience. A quiet student will happily let you talk the whole time."}]},
+ {skill:"Powerful Questions",ctx:"",said:"I'm nervous I'll fall behind again.",opts:[
+  {t:"deep",x:"That takes guts to say. What do you think got in the way last time?",r:"Big lectures. I never asked questions because I didn't want to look dumb. By the time I realized I was lost, it was too late.",f:"You honored the courage, then asked her to reflect, not blame herself. She told you the real issue: she waits too long to ask for help."},
+  {t:"moderate",x:"Was it hard at your last school?",r:"Yeah.",f:"She'll give you exactly one word. Ask “what” to get the story."},
+  {t:"advisory",x:"WGU is really different. You can go at your own pace, so you'll be fine here!",r:"I hope so.",f:"Reassurance before understanding. You still don't know what went wrong last time."}]},
+ {skill:"Learning Styles",ctx:"",said:"I don't really know how I learn best, to be honest.",opts:[
+  {t:"deep",x:"That's okay, let's figure it out together. Was there ever a class where things just made sense? What was different about it?",r:"My child development class. The professor used real classroom examples and we did small group stuff. I remember everything from that class.",f:"You turned “I don't know” into a story. Real examples and talking it through are how she learns."},
+  {t:"moderate",x:"No worries. There's a learning style quiz you could take.",r:"Okay.",f:"You outsourced the thinking. A question gets her there faster than a quiz."},
+  {t:"advisory",x:"Most students do well with flashcards and practice tests. Try that.",r:"Okay.",f:"A generic method for a student you haven't learned about yet."}]},
+ {skill:"Connecting Resources",ctx:"You know she learns through real examples and hesitates to ask for help.",said:"I don't really like asking for help.",opts:[
+  {t:"deep",x:"What makes asking for help feel hard for you?",r:"I don't want to bother people. Or feel like I'm the only one who doesn't get it.",f:"Now you can share that WGU Connect is full of students asking the same questions (she's not the only one), and that helping students like her is a Peer Navigator's whole job. Resources land when they answer a fear she named."},
+  {t:"moderate",x:"Would you be open to meeting with a Peer Navigator?",r:"Maybe.",f:"A yes/no ask to a student who avoids asking. Find out what's in the way first."},
+  {t:"advisory",x:"You have to ask for help here, that's what we're for! Peer Navigators, Course Instructors, WGU Connect, all of it.",r:"Okay.",f:"Telling her to ask doesn't change why she doesn't. And the list adds pressure."}]},
+ {skill:"Assessment Types",ctx:"",said:"What are the classes actually like? Are they all tests?",opts:[
+  {t:"deep",x:"Good question! There are two kinds. Objective Assessments are proctored exams. Performance Assessments are projects, like lesson plans or papers, graded on a rubric, and you can revise if one comes back. Which sounds closer to that child development class you loved?",r:"The projects, definitely. Real examples? Yes. What if I don't understand the rubric, though?",f:"Plain explanation, then a callback to her own story. Her rubric question is the perfect moment for a Course Instructor appointment."},
+  {t:"moderate",x:"Some are OAs and some are PAs.",r:"Oh. What are those?",f:"Jargon a brand-new student won't know yet. Say it in plain words."},
+  {t:"advisory",x:"It's a mix. Just read the rubric carefully for PAs and do the practice test for OAs.",r:"Okay.",f:"Tips before she even knows what the two types are, and no question back to her."}]},
+ {skill:"Goal-Setting",ctx:"",said:"Okay. I think I feel less scared.",opts:[
+  {t:"deep",x:"That's huge. What's one small thing you could do this week that future Priya would thank you for?",r:"Post one question on WGU Connect, even a small one. And book a Peer Navigator before I feel lost this time, not after.",f:"She named a goal that goes right at her old pattern. Small, specific, and hers."},
+  {t:"moderate",x:"Great! Let me know if you need anything.",r:"Okay.",f:"With her history, “let me know” won't happen. Help her set the step now."},
+  {t:"advisory",x:"Great! Just make sure you reach out early this time, okay?",r:"Okay.",f:"Right idea, but it's an instruction. Let her name what “early” looks like."}]}
+]}];
+
+const TAGS={deep:"Deeply powerful",moderate:"Moderately powerful",advisory:"Too advisory"};
+const W={deep:[3,1],moderate:[1,1],advisory:[1,3]};
+let st={done:{}};
+try{const s=JSON.parse(localStorage.getItem("ocs-v1"));if(s)st=Object.assign(st,s)}catch(e){}
+function save(){try{localStorage.setItem("ocs-v1",JSON.stringify(st))}catch(e){}}
+let run=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function tabsHTML(){
+  return '<div class="tabs">'+SCEN.map((s,i)=>{const d=st.done[s.id],on=run&&run.si===i;
+    return `<button class="tab${on?" on":""}" data-si="${i}"><div class="nm">${s.name}</div><div class="tg">${s.tag}</div><div class="tg">${s.bio}</div><div class="st${d?" done":""}">${d?"✓ Complete":(on?"In progress":"Start")}</div></button>`}).join("")+"</div>";
+}
+function startRun(i){run={si:i,r:0,s:1,c:1,picks:[],chosen:null,orders:SCEN[i].rounds.map(()=>shuffle([0,1,2]))};renderSim();$("simSec").scrollIntoView({behavior:"smooth"})}
+
+function meterHTML(){const p=Math.round(run.s/(run.s+run.c)*100);
+  return `<div class="meter"><div class="lbl"><span>Who's talking?</span><span>Student ${p}% · You ${100-p}%</span></div><div class="mbar"><i style="width:${p}%"></i><span class="tgt"></span></div><small>Green = student talking. White line = 70% target.</small></div>`}
+
+function renderSim(){
+  const a=$("simArea");
+  if(!run){a.innerHTML=tabsHTML()+'<div class="lockbox"><p style="margin:0">Pick a student above to start the orientation appointment.</p></div>';bindTabs();return}
+  const sc=SCEN[run.si],tot=sc.rounds.length;
+  if(run.r>=tot){a.innerHTML=tabsHTML()+summaryHTML();bindTabs();bindSummary();return}
+  const rd=sc.rounds[run.r],pct=Math.round(run.r/tot*100);
+  let h=tabsHTML()+`<div class="sim"><div class="simtop"><span>Orientation Coaching Simulation · ${sc.name}</span><span>${pct}% complete</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+  h+=meterHTML();
+  h+=`<div class="pill">Skill Focus: ${rd.skill}</div>`;
+  if(rd.ctx)h+=`<div class="ctx">${esc(rd.ctx)}</div>`;
+  h+=`<div class="bub"><div class="who">${sc.name}</div>${esc(rd.said)}</div>`;
+  if(run.chosen===null){
+    h+='<div class="q">What do you say?</div>';
+    run.orders[run.r].forEach(k=>{const o=rd.opts[k];h+=`<button class="opt" data-k="${k}">${esc(o.x)}</button>`});
+  }else{
+    const o=rd.opts[run.chosen],best=rd.opts.find(x=>x.t==="deep");
+    h+=`<div class="bub you"><div class="who">You</div>${esc(o.x)}</div><div class="bub"><div class="who">${sc.name}</div>${esc(o.r)}</div>`;
+    h+=`<div class="fb"><span class="tag ${o.t}">${TAGS[o.t]}</span><div>${esc(o.f)}</div>${o.t!=="deep"?`<div class="try"><b>Try instead:</b> “${esc(best.x)}”</div>`:""}</div>`;
+    h+=`<div class="btns"><button class="btn" id="next">${run.r+1<tot?"Next →":"See how you did →"}</button></div>`;
+  }
+  h+="</div>";a.innerHTML=h;bindTabs();
+  a.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,o=rd.opts[k];run.chosen=k;run.s+=W[o.t][0];run.c+=W[o.t][1];run.picks.push({skill:rd.skill,t:o.t});renderSim()});
+  if($("next"))$("next").onclick=()=>{run.r++;run.chosen=null;if(run.r>=tot){st.done[sc.id]=true;save()}renderSim()};
+}
+function bindTabs(){document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>startRun(+b.dataset.si))}
+
+function summaryHTML(){
+  const sc=SCEN[run.si],p=Math.round(run.s/(run.s+run.c)*100),cnt={deep:0,moderate:0,advisory:0};
+  run.picks.forEach(x=>cnt[x.t]++);
+  const msg=p>=70?`You let ${sc.name} lead. That's the goal: the student did most of the talking and built their own plan.`:p>=55?`Close. ${sc.name} talked more than you, but a few closed or advisory moments cut the conversation short. Look at those rounds below.`:`You did a lot of the talking. Go back to the rounds marked advisory and try the open question instead.`;
+  const nxt=SCEN.findIndex((s,i)=>i!==run.si&&!st.done[s.id]);
+  return `<div class="sim"><div class="simtop"><span>Orientation Coaching Simulation · ${sc.name}</span><span>100% complete</span></div><div class="bar"><i style="width:100%"></i></div>
+  <h3 style="font-size:28px;margin:4px 0 8px">Appointment complete</h3>${meterHTML()}<p>${msg}</p>
+  <div class="sumgrid"><div><b>${p}%</b><span>Student talk</span></div><div><b>${cnt.deep}</b><span>Deeply powerful</span></div><div><b>${cnt.moderate}</b><span>Moderately powerful</span></div><div><b>${cnt.advisory}</b><span>Too advisory</span></div></div>
+  <div class="sumlist">${run.picks.map((x,i)=>`<div>Round ${i+1} · ${x.skill} — <span class="tag ${x.t}">${TAGS[x.t]}</span></div>`).join("")}</div>
+  <div class="btns"><button class="btn ghost" id="retry">Try ${sc.name} again</button>${nxt>=0?`<button class="btn" id="nextSc">Next student: ${SCEN[nxt].name} →</button>`:""}</div></div>`;
+}
+function bindSummary(){
+  if($("retry"))$("retry").onclick=()=>startRun(run.si);
+  if($("nextSc"))$("nextSc").onclick=()=>startRun(SCEN.findIndex((s,i)=>i!==run.si&&!st.done[s.id]));
+}
+
+renderSim();
+
+</script></body></html>
