@@ -1,0 +1,881 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Step: Case Study Review</title>
+
+<style>
+:root {
+  --navy: #172b4d;
+  --blue: #2457a7;
+  --bright-blue: #0070F0;
+  --lime: #A4CD55;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f4f7fb;
+  --light-blue: #edf5ff;
+  --light-green: #f1f7e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(
+    120deg,
+    var(--navy),
+    var(--blue)
+  );
+  color: white;
+  padding: 38px 24px;
+  border-bottom: 5px solid var(--lime);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #d8edb0;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+header p {
+  margin: 0;
+  color: #e1ebfa;
+  font-size: 15px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 26px 20px 36px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(23,43,77,.05);
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 23px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 15px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.completion-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  border-left: 5px solid var(--lime);
+}
+
+.completion-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  border-radius: 50%;
+  background: var(--light-green);
+  color: #36591b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #005bb8;
+  margin-bottom: 8px;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.review-item {
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.review-item h3 {
+  font-size: 16px;
+}
+
+.review-item p {
+  font-size: 15px;
+  margin: 0;
+}
+
+.highlight {
+  background: var(--light-blue);
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 0 8px 8px 0;
+  padding: 18px 20px;
+  margin-top: 22px;
+}
+
+.highlight strong {
+  color: var(--navy);
+}
+
+.highlight p {
+  margin-top: 6px;
+}
+
+.preparation-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+
+.preparation-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.preparation-list li:last-child {
+  margin-bottom: 0;
+}
+
+.check-marker {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--light-green);
+  border-radius: 50%;
+  color: #36591b;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.meeting-card {
+  text-align: center;
+  border-top: 4px solid var(--lime);
+  padding: 30px 26px;
+}
+
+.meeting-label {
+  display: inline-block;
+  background: var(--light-blue);
+  color: #005dbd;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.meeting-card p {
+  max-width: 700px;
+  margin: 0 auto 18px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: background .2s;
+}
+
+.primary-btn {
+  background: #005fcb;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+}
+
+.primary-btn:hover {
+  background: #004ca3;
+}
+
+.secondary-btn {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  padding: 12px 18px;
+}
+
+.secondary-btn:hover {
+  background: #edf2f7;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--bright-blue);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+dialog {
+  width: calc(100% - 32px);
+  max-width: 460px;
+  border: none;
+  border-top: 5px solid var(--lime);
+  border-radius: 14px;
+  padding: 26px;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+}
+
+dialog::backdrop {
+  background: rgba(23,43,77,.65);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 18px 0 6px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #b8c6d8;
+  border-radius: 7px;
+  padding: 12px;
+  font: inherit;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.status {
+  font-size: 14px;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.success {
+  color: #32651c;
+}
+
+.status.error {
+  color: #b42318;
+}
+
+@media (max-width: 650px) {
+
+  main {
+    padding: 18px 12px 28px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .completion-card {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="eyebrow">
+      Make Intentional Practice Meaningful
+    </div>
+
+    <h1>Final Step: Case Study Review</h1>
+
+    <p>Intermediate Learning Path | Leadership Review</p>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- COMPLETION MESSAGE -->
+
+  <section class="card completion-card">
+
+    <div class="completion-icon" aria-hidden="true">
+      &#10003;
+    </div>
+
+    <div>
+
+      <h2>Congratulations!</h2>
+
+      <p>
+        You've reached the final step of the Make Intentional
+        Practice Meaningful learning path!
+      </p>
+
+      <p>
+        Throughout this learning path, you've explored how
+        powerful questioning, intentional question scaffolding,
+        productive struggle, and cognitive ownership can
+        contribute to more meaningful learning experiences
+        for your students.
+      </p>
+
+      <p>
+        You've also had an opportunity to apply these concepts
+        by completing three case studies, each presenting a
+        student with unique learning needs and challenges.
+      </p>
+
+      <p>
+        Your final step is to meet with leadership to review
+        your case studies and discuss the intentional
+        coaching decisions you made for each student.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- MEETING PURPOSE -->
+
+  <section class="card">
+
+    <span class="section-label">
+      Purpose of the Meeting
+    </span>
+
+    <h2>Case Study Review</h2>
+
+    <p>
+      During your case study review meeting, you will walk
+      through your completed case studies with leadership,
+      explaining the decisions you made and the reasoning
+      behind your selected coaching approaches.
+    </p>
+
+    <p>
+      The purpose of this meeting is to explore how you
+      applied the concepts from this learning path to
+      each student's individual needs and to identify
+      opportunities to further strengthen your ability
+      to facilitate meaningful intentional practice.
+    </p>
+
+    <div class="review-grid">
+
+      <article class="review-item">
+
+        <h3>Student Needs</h3>
+
+        <p>
+          Discuss how each student's experiences, challenges,
+          and statements influenced your coaching decisions.
+        </p>
+
+      </article>
+
+      <article class="review-item">
+
+        <h3>Intentional Decision-Making</h3>
+
+        <p>
+          Explain the reasoning behind your selected
+          coaching questions, strategies, and approaches.
+        </p>
+
+      </article>
+
+      <article class="review-item">
+
+        <h3>Application of Learning</h3>
+
+        <p>
+          Explore how you incorporated concepts from
+          this learning path into your case study responses.
+        </p>
+
+      </article>
+
+      <article class="review-item">
+
+        <h3>Student Independence</h3>
+
+        <p>
+          Discuss how your coaching decisions create
+          opportunities for meaningful thinking, discovery,
+          and independent application.
+        </p>
+
+      </article>
+
+    </div>
+
+    <div class="highlight">
+
+      <strong>Focus on the reasoning behind your decisions.</strong>
+
+      <p>
+        There may be multiple effective ways to approach
+        each student's situation. Be prepared to explain
+        why you selected your approach, how it addresses
+        the student's individual needs, and how you might
+        adjust your approach as those needs change.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- MEETING PREPARATION -->
+
+  <section class="card">
+
+    <span class="section-label">
+      Before Your Meeting
+    </span>
+
+    <h2>Preparing for Your Case Study Review</h2>
+
+    <p>
+      Before requesting your case study review meeting,
+      ensure you have completed the following:
+    </p>
+
+    <ul class="preparation-list">
+
+      <li>
+        <span class="check-marker" aria-hidden="true">
+          &#10003;
+        </span>
+
+        <span>
+          Complete all previous steps and required
+          activities within this learning path.
+        </span>
+      </li>
+
+      <li>
+        <span class="check-marker" aria-hidden="true">
+          &#10003;
+        </span>
+
+        <span>
+          Complete and submit all three case studies
+          in the Canvas course.
+        </span>
+      </li>
+
+      <li>
+        <span class="check-marker" aria-hidden="true">
+          &#10003;
+        </span>
+
+        <span>
+          Review your case study responses and be prepared
+          to discuss the reasoning behind your decisions.
+        </span>
+      </li>
+
+      <li>
+        <span class="check-marker" aria-hidden="true">
+          &#10003;
+        </span>
+
+        <span>
+          Reflect on how you can apply the concepts
+          explored throughout this learning path to
+          your future coaching interactions.
+        </span>
+      </li>
+
+    </ul>
+
+    <div class="highlight">
+
+      <strong>During your meeting</strong>
+
+      <p>
+        Have your completed case studies available so
+        you can reference your responses throughout
+        the discussion. You do not need to prepare
+        an additional presentation.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- REQUEST MEETING -->
+
+  <section class="card meeting-card">
+
+    <span class="meeting-label">
+      Final Competency Review
+    </span>
+
+    <h2>Request Your Case Study Review Meeting</h2>
+
+    <p>
+      Once you have completed all required learning path
+      activities and submitted your case studies, select
+      the button below to notify leadership that you are
+      ready for your case study review meeting.
+    </p>
+
+    <p>
+      Leadership will coordinate scheduling and provide
+      additional information.
+    </p>
+
+    <button
+      class="primary-btn"
+      id="openRequest"
+      type="button">
+      Request Case Study Review Meeting
+    </button>
+
+    <p
+      id="pageStatus"
+      class="status"
+      role="status"
+      aria-live="polite">
+    </p>
+
+  </section>
+
+</main>
+
+
+<!-- REQUEST DIALOG -->
+
+<dialog
+  id="requestModal"
+  aria-labelledby="modalTitle"
+  aria-describedby="modalDescription">
+
+  <h2 id="modalTitle">
+    Request Case Study Review
+  </h2>
+
+  <p id="modalDescription">
+    Enter your name to notify leadership that you have
+    completed your case studies and are ready for your
+    review meeting.
+  </p>
+
+  <form id="requestForm">
+
+    <label for="coachName">
+      Peer Navigator Name
+    </label>
+
+    <input
+      type="text"
+      id="coachName"
+      name="coachName"
+      placeholder="Enter your full name"
+      autocomplete="name"
+      maxlength="120"
+      required
+      autofocus>
+
+    <div
+      id="formStatus"
+      class="status"
+      role="status"
+      aria-live="polite">
+    </div>
+
+    <div class="modal-actions">
+
+      <button
+        class="secondary-btn"
+        id="cancelRequest"
+        type="button">
+        Cancel
+      </button>
+
+      <button
+        class="primary-btn"
+        id="submitRequest"
+        type="submit">
+        Submit Request
+      </button>
+
+    </div>
+
+  </form>
+
+</dialog>
+
+
+<script>
+
+// Replace this placeholder with the Cloudflare
+// Worker URL after the Teams webhook is configured.
+
+const WEBHOOK_URL = "https://intentional-practice-case-study-review.breanna-evenson.workers.dev/";
+
+const modal = document.getElementById("requestModal");
+const openButton = document.getElementById("openRequest");
+const cancelButton = document.getElementById("cancelRequest");
+const form = document.getElementById("requestForm");
+const nameInput = document.getElementById("coachName");
+const submitButton = document.getElementById("submitRequest");
+const formStatus = document.getElementById("formStatus");
+const pageStatus = document.getElementById("pageStatus");
+
+let submitting = false;
+
+function openModal() {
+
+  formStatus.textContent = "";
+  formStatus.className = "status";
+
+  modal.showModal();
+  nameInput.focus();
+
+}
+
+function closeModal() {
+
+  modal.close();
+
+}
+
+openButton.addEventListener("click", openModal);
+
+cancelButton.addEventListener("click", function() {
+
+  if (!submitting) {
+    closeModal();
+  }
+
+});
+
+modal.addEventListener("cancel", function(event) {
+
+  if (submitting) {
+    event.preventDefault();
+  }
+
+});
+
+modal.addEventListener("close", function() {
+
+  if (!openButton.disabled) {
+    openButton.focus();
+  }
+
+});
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (submitting) return;
+
+  const coachName = nameInput.value.trim();
+
+  if (!coachName) {
+
+    formStatus.textContent =
+      "Please enter your name.";
+
+    formStatus.className = "status error";
+
+    nameInput.focus();
+
+    return;
+
+  }
+
+  if (WEBHOOK_URL === "YOUR_CLOUDFLARE_WORKER_URL") {
+
+    formStatus.textContent =
+      "Meeting requests have not yet been configured.";
+
+    formStatus.className = "status error";
+
+    return;
+
+  }
+
+  submitting = true;
+
+  submitButton.disabled = true;
+  cancelButton.disabled = true;
+  nameInput.readOnly = true;
+
+  submitButton.textContent = "Submitting...";
+
+  formStatus.textContent = "";
+
+  try {
+
+    const response = await fetch(WEBHOOK_URL, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+
+        coachName: coachName,
+
+        learningPath:
+          "Make Intentional Practice Meaningful",
+
+        level:
+          "Intermediate",
+
+        meeting:
+          "Case Study Review",
+
+        requestType:
+          "Case Study Review Meeting Request"
+
+      })
+
+    });
+
+    if (!response.ok) {
+
+      throw new Error("Request failed");
+
+    }
+
+    const result = await response.json();
+
+    if (result.success !== true) {
+
+      throw new Error("Request was not confirmed");
+
+    }
+
+    openButton.textContent =
+      "Case Study Review Requested";
+
+    openButton.disabled = true;
+
+    closeModal();
+
+    pageStatus.textContent =
+      "Your request has been submitted successfully. " +
+      "Leadership will coordinate scheduling for your " +
+      "case study review meeting.";
+
+    pageStatus.className = "status success";
+
+    pageStatus.tabIndex = -1;
+    pageStatus.focus();
+
+    form.reset();
+
+  } catch (error) {
+
+    formStatus.textContent =
+      "Your request could not be submitted. " +
+      "Please try again or contact leadership.";
+
+    formStatus.className = "status error";
+
+  } finally {
+
+    submitting = false;
+
+    submitButton.disabled = false;
+    cancelButton.disabled = false;
+    nameInput.readOnly = false;
+
+    submitButton.textContent = "Submit Request";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
