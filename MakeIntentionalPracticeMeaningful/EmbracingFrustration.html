@@ -1,0 +1,1500 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 4: Helping Students Embrace Frustration</title>
+
+<style>
+:root {
+  --navy: #172b4d;
+  --blue: #2457a7;
+  --bright-blue: #0070F0;
+  --teal: #087e8b;
+  --lime: #A4CD55;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f4f7fb;
+  --light-blue: #edf5ff;
+  --light-green: #f1f7e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(
+    120deg,
+    var(--navy),
+    var(--blue)
+  );
+  color: white;
+  padding: 38px 24px;
+  border-bottom: 5px solid var(--lime);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #d8edb0;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+header p {
+  margin: 0;
+  color: #e1ebfa;
+  font-size: 15px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 26px 20px 36px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(23,43,77,.05);
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 23px;
+  line-height: 1.35;
+  margin: 0 0 16px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 22px 0 10px;
+}
+
+p {
+  margin: 0 0 15px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.section-label {
+  display: inline-block;
+  color: #005bb8;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.highlight {
+  background: var(--light-blue);
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 0 9px 9px 0;
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+
+.green-highlight {
+  background: var(--light-green);
+  border-left: 4px solid #719b32;
+  border-radius: 0 9px 9px 0;
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+
+.highlight strong,
+.green-highlight strong {
+  color: var(--navy);
+}
+
+.highlight p,
+.green-highlight p {
+  margin-top: 7px;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.comparison-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafd;
+}
+
+.comparison-heading {
+  padding: 15px 18px;
+  background: var(--navy);
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.comparison-content {
+  padding: 18px;
+}
+
+.comparison-content ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.comparison-content li {
+  margin-bottom: 9px;
+}
+
+.student-quote {
+  background: var(--light-blue);
+  padding: 15px;
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: bold;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.question {
+  position: relative;
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 8px;
+  padding: 16px 18px;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.question:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.session-flow {
+  margin-top: 24px;
+}
+
+.phase {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafd;
+}
+
+.phase-header {
+  padding: 18px 22px;
+  color: white;
+}
+
+.phase-header.frame {
+  background: var(--navy);
+}
+
+.phase-header.practice {
+  background: #005fcb;
+}
+
+.phase-header.reflect {
+  background: var(--teal);
+}
+
+.phase-number {
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  opacity: .9;
+  margin-bottom: 4px;
+}
+
+.phase-header h3 {
+  margin: 0;
+  color: white;
+  font-size: 21px;
+}
+
+.phase-content {
+  padding: 22px;
+}
+
+.phase-content h4 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.phase-content ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.phase-content li {
+  margin-bottom: 7px;
+}
+
+.phase-content li:last-child {
+  margin-bottom: 0;
+}
+
+.connector {
+  text-align: center;
+  color: var(--blue);
+  font-size: 28px;
+  font-weight: bold;
+  padding: 4px;
+  line-height: 1.4;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+}
+
+caption {
+  text-align: left;
+  padding: 12px 15px;
+  background: var(--light-blue);
+  color: var(--navy);
+  font-weight: bold;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+  padding: 14px 16px;
+  vertical-align: top;
+}
+
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #f5f8fc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.skill-table td:first-child {
+  width: 30%;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+.subtle-note {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 12px;
+}
+
+.mindset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.mindset-card {
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #f7f9fc;
+}
+
+.mindset-card.effort {
+  background: var(--light-green);
+  border-color: #c7dda7;
+}
+
+.mindset-card h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.mindset-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.mindset-card li {
+  margin-bottom: 8px;
+}
+
+.definition {
+  background: var(--navy);
+  border-radius: 10px;
+  padding: 22px;
+  color: white;
+  margin: 18px 0;
+  border-left: 5px solid var(--lime);
+}
+
+.definition h3 {
+  color: #d8edb0;
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+
+.definition p {
+  font-size: 17px;
+}
+
+.reflection {
+  border: 1px solid #c7dced;
+  border-radius: 10px;
+  padding: 20px;
+  background: var(--light-blue);
+  margin-top: 20px;
+}
+
+.reflection h3 {
+  margin: 0 0 10px;
+}
+
+.summary-card {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-top: 5px solid var(--lime);
+}
+
+.summary-card h2 {
+  color: white;
+}
+
+.summary-card strong {
+  color: #d8edb0;
+}
+
+.summary-card p {
+  color: #edf3fb;
+}
+
+@media (max-width: 650px) {
+
+  main {
+    padding: 18px 12px 28px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .comparison-grid,
+  .question-grid,
+  .mindset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-content {
+    padding: 18px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="eyebrow">
+      Make Intentional Practice Meaningful
+    </div>
+
+    <h1>Step 4: Helping Students Embrace Frustration</h1>
+
+    <p>Intermediate Learning Path | Lesson Content</p>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- INTRODUCTION -->
+
+  <section class="card">
+
+    <span class="section-label">Introduction</span>
+
+    <h2>Moving Beyond the Discomfort</h2>
+
+    <p>
+      In the previous workshop, you explored how productive
+      struggle can contribute to meaningful learning,
+      independent thinking, and confidence. You also examined
+      the importance of becoming comfortable with student
+      discomfort and recognizing when your desire to intervene
+      may be driven by your own discomfort rather than the
+      student's need for support.
+    </p>
+
+    <p>
+      However, creating opportunities for productive struggle
+      is only part of the process. We also need to help students
+      develop the ability to navigate frustration when they
+      encounter challenges independently.
+    </p>
+
+    <p>
+      As Peer Navigators, we can support students in developing
+      a healthier relationship with frustration by helping them
+      recognize its role in learning, evaluate their approaches,
+      and become more intentional about how they respond to
+      challenges.
+    </p>
+
+  </section>
+
+
+  <!-- NORMALIZING FRUSTRATION -->
+
+  <section class="card">
+
+    <span class="section-label">Recognizing the Role of Frustration</span>
+
+    <h2>Normalizing Frustration</h2>
+
+    <p>
+      Students may interpret frustration as an indication that
+      they are failing, that they lack the ability to understand
+      something, or that their study efforts are unsuccessful.
+    </p>
+
+    <p>
+      However, frustration is not necessarily an indication of
+      failure or inability. It can simply be an indication that
+      the student is engaging with something challenging.
+    </p>
+
+    <p>
+      When students understand that uncertainty, mistakes, and
+      unsuccessful attempts can be normal parts of learning,
+      they may become more willing to experiment with unfamiliar
+      approaches rather than avoid experiences that challenge
+      them.
+    </p>
+
+    <div class="highlight">
+
+      <strong>Normalizing does not mean minimizing.</strong>
+
+      <p>
+        Acknowledging frustration as a normal part of learning
+        does not mean dismissing what the student is experiencing
+        or expecting them to continue struggling without support.
+        Instead, we can validate their experience while helping
+        them explore how they might respond to it.
+      </p>
+
+    </div>
+
+    <h3>The Bicycle Analogy</h3>
+
+    <p>
+      Imagine helping someone learn how to ride a bicycle.
+      If you hold onto the bicycle the entire time, you may
+      significantly reduce the possibility that the learner
+      will fall.
+    </p>
+
+    <p>
+      However, if you never gradually release your support,
+      the learner may not develop the ability to independently
+      maintain their balance, make adjustments, or recover
+      when they begin to lose control.
+    </p>
+
+    <div class="comparison-grid">
+
+      <article class="comparison-card">
+
+        <div class="comparison-heading">
+          Removing the Possibility of Failure
+        </div>
+
+        <div class="comparison-content">
+
+          <p>
+            The person providing support continually holds
+            onto the bicycle and makes adjustments for
+            the learner.
+          </p>
+
+          <ul>
+            <li>Immediate difficulty may be reduced.</li>
+            <li>The learner may feel temporarily secure.</li>
+            <li>Opportunities to independently adjust are limited.</li>
+            <li>Confidence may remain dependent on outside support.</li>
+          </ul>
+
+        </div>
+
+      </article>
+
+      <article class="comparison-card">
+
+        <div class="comparison-heading" style="background:#005fcb;">
+          Developing the Ability to Recover
+        </div>
+
+        <div class="comparison-content">
+
+          <p>
+            The person providing support gradually releases
+            their assistance while maintaining appropriate
+            safety and encouragement.
+          </p>
+
+          <ul>
+            <li>The learner experiences manageable challenges.</li>
+            <li>They discover how to make adjustments.</li>
+            <li>They practice recovering when they lose balance.</li>
+            <li>Confidence can develop through independent success.</li>
+          </ul>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <p>
+      This same principle applies to coaching. If we continually
+      remove challenges or intervene before students have an
+      opportunity to respond to them, we may unintentionally
+      limit their ability to navigate similar experiences
+      independently.
+    </p>
+
+    <div class="green-highlight">
+
+      <strong>
+        Our goal is not to eliminate the possibility of failure.
+      </strong>
+
+      <p>
+        Our goal is to help students develop the skills and
+        confidence to respond when things do not go as expected.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- DIFFERENT PRESENTATIONS -->
+
+  <section class="card">
+
+    <span class="section-label">Recognizing Student Needs</span>
+
+    <h2>Different Presentations of Low Frustration Tolerance</h2>
+
+    <p>
+      A student's willingness to engage with challenges can be
+      influenced by their previous learning experiences,
+      expectations, confidence, and perceptions of their
+      own abilities.
+    </p>
+
+    <p>
+      Low frustration tolerance does not look the same for
+      every student. Two students may both become discouraged
+      when they encounter difficulty, but the beliefs
+      contributing to that discouragement may be very different.
+    </p>
+
+    <div class="comparison-grid">
+
+      <article class="comparison-card">
+
+        <div class="comparison-heading">
+          The High-Achieving Student
+        </div>
+
+        <div class="comparison-content">
+
+          <div class="student-quote">
+            &ldquo;I've never struggled with a class before.&rdquo;
+          </div>
+
+          <ul>
+            <li>Expects to excel quickly.</li>
+
+            <li>
+              May interpret difficulty as a threat to their
+              identity as a successful student.
+            </li>
+
+            <li>
+              May become discouraged when success requires
+              more effort than anticipated.
+            </li>
+
+            <li>
+              May avoid tasks they cannot immediately master.
+            </li>
+          </ul>
+
+          <div class="green-highlight">
+
+            <strong>Coaching opportunity</strong>
+
+            <p>
+              Help the student redefine success around effort,
+              persistence, experimentation, and growth rather
+              than immediate mastery.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="comparison-card">
+
+        <div class="comparison-heading" style="background:#005fcb;">
+          The Student With Low Confidence
+        </div>
+
+        <div class="comparison-content">
+
+          <div class="student-quote">
+            &ldquo;I've never been good at this.&rdquo;
+          </div>
+
+          <ul>
+            <li>Expects to struggle or fail.</li>
+
+            <li>
+              May interpret difficulty as confirmation of
+              their perceived inability.
+            </li>
+
+            <li>
+              May question whether continued effort will
+              lead to meaningful progress.
+            </li>
+
+            <li>
+              May give up before fully engaging with
+              the challenge.
+            </li>
+          </ul>
+
+          <div class="green-highlight">
+
+            <strong>Coaching opportunity</strong>
+
+            <p>
+              Help the student recognize incremental progress,
+              identify evidence of their capabilities, and
+              develop confidence through manageable challenges.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <p class="subtle-note">
+      These are two possible presentations of low frustration
+      tolerance rather than fixed student categories. A student
+      may demonstrate characteristics of both, neither, or
+      different presentations depending on the situation.
+    </p>
+
+    <h3>Explore Rather Than Assume</h3>
+
+    <p>
+      Rather than making assumptions about why a student is
+      struggling to tolerate frustration, approach their
+      experience with curiosity.
+    </p>
+
+    <div class="question-grid">
+
+      <div class="question">
+        What expectations did you have for yourself when
+        you started this course?
+      </div>
+
+      <div class="question">
+        What does encountering difficulty in this course
+        mean to you?
+      </div>
+
+      <div class="question">
+        How have you typically responded when something
+        hasn't come easily to you?
+      </div>
+
+      <div class="question">
+        What experiences have influenced the way you view
+        your abilities in this subject?
+      </div>
+
+    </div>
+
+    <p>
+      Developing a better understanding of the student's
+      relationship with frustration can help you determine
+      how to provide support that is meaningful to their
+      individual experience.
+    </p>
+
+  </section>
+
+
+  <!-- EFFORT MINDSET -->
+
+  <section class="card">
+
+    <span class="section-label">Redefining Success</span>
+
+    <h2>Nurturing an Effort Mindset</h2>
+
+    <p>
+      Students often measure their success through outcomes:
+      passing an assessment, answering a practice question
+      correctly, completing a chapter, or mastering a concept.
+    </p>
+
+    <p>
+      While these outcomes are important, measuring success
+      exclusively through outcomes can make it difficult for
+      students to recognize the learning that occurs before
+      they achieve those outcomes.
+    </p>
+
+    <p>
+      When students encounter challenges, we can help them
+      recognize the value of persistence, experimentation,
+      strategic adjustments, and incremental progress.
+    </p>
+
+    <div class="mindset-grid">
+
+      <div class="mindset-card">
+
+        <h3>Outcome-Focused Thinking</h3>
+
+        <ul>
+          <li>Did I get the answer right?</li>
+          <li>Did I finish the activity?</li>
+          <li>Did I master the concept?</li>
+          <li>Did I pass the assessment?</li>
+        </ul>
+
+      </div>
+
+      <div class="mindset-card effort">
+
+        <h3>Effort-Focused Thinking</h3>
+
+        <ul>
+          <li>What did I learn from my attempts?</li>
+          <li>How did I adjust my approach?</li>
+          <li>What progress have I made?</li>
+          <li>What am I becoming more capable of doing?</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+    <p>
+      Nurturing an effort mindset does not mean that outcomes
+      are unimportant. It means helping students recognize
+      that there are additional indicators of meaningful
+      learning and progress.
+    </p>
+
+    <p>
+      It also means recognizing that effort alone is not always
+      enough. Students may need to evaluate the effectiveness
+      of their strategies, make adjustments, or access
+      additional resources.
+    </p>
+
+    <h3>Coaching Questions That Nurture an Effort Mindset</h3>
+
+    <div class="question-grid">
+
+      <div class="question">
+        What did you do differently when your first
+        approach didn't work?
+      </div>
+
+      <div class="question">
+        What have you learned from the attempts
+        you've made so far?
+      </div>
+
+      <div class="question">
+        What would meaningful progress look like today,
+        even if you don't master this concept?
+      </div>
+
+      <div class="question">
+        What effort are you willing and able
+        to commit to this?
+      </div>
+
+      <div class="question">
+        What is something you can do now that
+        you couldn't do before?
+      </div>
+
+    </div>
+
+    <div class="highlight">
+
+      <strong>Be intentional about what you acknowledge.</strong>
+
+      <p>
+        Rather than only celebrating correct answers or
+        completed activities, recognize when students persist
+        through challenges, evaluate unsuccessful approaches,
+        make intentional adjustments, and independently
+        identify opportunities for improvement.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- SESSION FRAMEWORK -->
+
+  <section class="card">
+
+    <span class="section-label">Applying These Concepts</span>
+
+    <h2>
+      Supporting Intentional Practice Throughout the Coaching Session
+    </h2>
+
+    <p>
+      Helping students embrace frustration is not something
+      that only occurs when a student becomes frustrated.
+      Opportunities to support the student's ability to
+      navigate challenges exist throughout the entire
+      coaching interaction.
+    </p>
+
+    <p>
+      From framing the session to facilitating intentional
+      practice and reflecting on the experience, we can
+      help students develop the skills they need to
+      independently navigate future learning challenges.
+    </p>
+
+    <div class="session-flow">
+
+
+      <!-- FRAME THE SESSION -->
+
+      <article class="phase">
+
+        <div class="phase-header frame">
+
+          <div class="phase-number">Phase 1</div>
+
+          <h3>Frame the Session</h3>
+
+        </div>
+
+        <div class="phase-content">
+
+          <h4>Prepare the student to engage with challenges.</h4>
+
+          <p>
+            Before transitioning into intentional practice,
+            take time to understand the student's current
+            experience and collaboratively establish
+            expectations for the session.
+          </p>
+
+          <ul>
+
+            <li>
+              Explore the student's relationship with frustration.
+            </li>
+
+            <li>
+              Identify potential distractions and barriers.
+            </li>
+
+            <li>
+              Establish realistic, effort-based expectations.
+            </li>
+
+            <li>
+              Explore feelings associated with the course or task.
+            </li>
+
+            <li>
+              Create psychological safety.
+            </li>
+
+          </ul>
+
+          <div class="highlight">
+
+            <strong>Example coaching question</strong>
+
+            <p>
+              When you think about working through this
+              material today, what challenges do you
+              anticipate encountering?
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <div class="connector" aria-hidden="true">
+        &#8595;
+      </div>
+
+
+      <!-- INTENTIONAL PRACTICE -->
+
+      <article class="phase">
+
+        <div class="phase-header practice">
+
+          <div class="phase-number">Phase 2</div>
+
+          <h3>Intentional Practice</h3>
+
+        </div>
+
+        <div class="phase-content">
+
+          <h4>Create meaningful learning experiences.</h4>
+
+          <p>
+            As you facilitate intentional practice, create
+            opportunities for students to independently
+            think, experiment, make decisions, and work
+            through manageable challenges.
+          </p>
+
+          <ul>
+
+            <li>Ask powerful questions.</li>
+
+            <li>Promote productive struggle.</li>
+
+            <li>Scaffold questions and support.</li>
+
+            <li>Allow adequate processing time.</li>
+
+            <li>Encourage experimentation and discovery.</li>
+
+            <li>Gradually release cognitive responsibility.</li>
+
+          </ul>
+
+          <div class="highlight">
+
+            <strong>Example coaching question</strong>
+
+            <p>
+              What have you discovered through the
+              approaches you've tried so far?
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <div class="connector" aria-hidden="true">
+        &#8595;
+      </div>
+
+
+      <!-- REFLECT AND REVIEW -->
+
+      <article class="phase">
+
+        <div class="phase-header reflect">
+
+          <div class="phase-number">Phase 3</div>
+
+          <h3>Reflect &amp; Review</h3>
+
+        </div>
+
+        <div class="phase-content">
+
+          <h4>
+            Prepare the student to navigate future challenges.
+          </h4>
+
+          <p>
+            Before concluding the session, help the student
+            reflect on their learning experience and consider
+            how they will navigate similar challenges when
+            applying the strategy independently.
+          </p>
+
+          <ul>
+
+            <li>Recognize effort and progress.</li>
+
+            <li>Evaluate the effectiveness of the strategy.</li>
+
+            <li>Anticipate future frustration.</li>
+
+            <li>Establish alternative approaches.</li>
+
+            <li>
+              Build confidence in independent problem-solving.
+            </li>
+
+          </ul>
+
+          <div class="highlight">
+
+            <strong>Example coaching question</strong>
+
+            <p>
+              If you encounter a similar challenge when
+              applying this strategy independently,
+              how might you respond?
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="green-highlight">
+
+      <strong>Prepare students for more than the strategy itself.</strong>
+
+      <p>
+        A student may leave a coaching session understanding
+        how to apply a study strategy but still be uncertain
+        about what to do when that strategy becomes challenging.
+        Exploring potential obstacles and alternative approaches
+        can help prepare them to continue independently.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- EXECUTIVE FUNCTIONING -->
+
+  <section class="card">
+
+    <span class="section-label">Supporting Independent Learning</span>
+
+    <h2>Developing Executive Functioning Skills</h2>
+
+    <p>
+      Executive functioning skills support our ability to
+      direct attention, organize information, initiate tasks,
+      regulate responses, monitor progress, and adjust our
+      approaches when circumstances change.
+    </p>
+
+    <p>
+      These skills can influence a student's ability to
+      persist through frustration and independently navigate
+      learning challenges.
+    </p>
+
+    <p>
+      As Peer Navigators, we can create opportunities for
+      students to strengthen these skills through intentional
+      coaching conversations.
+    </p>
+
+    <div class="table-wrapper">
+
+      <table class="skill-table">
+
+        <caption>
+          Executive Functioning Skills and Coaching Questions
+        </caption>
+
+        <thead>
+
+          <tr>
+            <th scope="col">Executive Functioning Skill</th>
+            <th scope="col">Example Coaching Question</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Focus and Attention</td>
+            <td>
+              What might pull your attention away from this task?
+            </td>
+          </tr>
+
+          <tr>
+            <td>Planning and Organization</td>
+            <td>
+              How could you break this into more manageable pieces?
+            </td>
+          </tr>
+
+          <tr>
+            <td>Cognitive Flexibility</td>
+            <td>
+              What is your plan B if your first approach
+              doesn't work?
+            </td>
+          </tr>
+
+          <tr>
+            <td>Emotional Regulation</td>
+            <td>
+              When you think about attempting this independently,
+              what feelings come up for you?
+            </td>
+          </tr>
+
+          <tr>
+            <td>Task Initiation</td>
+            <td>
+              What would make it easier to take that first step?
+            </td>
+          </tr>
+
+          <tr>
+            <td>Self-Monitoring</td>
+            <td>
+              How will you recognize when you need to adjust
+              your approach?
+            </td>
+          </tr>
+
+          <tr>
+            <td>Persistence</td>
+            <td>
+              What could help you keep going when you
+              encounter another challenge?
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      These questions are not intended to be used as a checklist
+      during every coaching appointment. Instead, they represent
+      potential opportunities to explore skills that may
+      influence the student's ability to navigate their
+      individual learning experience.
+    </p>
+
+    <div class="highlight">
+
+      <strong>Support the skill without taking ownership of it.</strong>
+
+      <p>
+        Rather than identifying every potential distraction,
+        creating a plan B, or determining when the student
+        should adjust their approach, create opportunities
+        for the student to make those discoveries and
+        decisions themselves.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- METACOGNITION -->
+
+  <section class="card">
+
+    <span class="section-label">Thinking About Thinking</span>
+
+    <h2>Metacognition</h2>
+
+    <div class="definition">
+
+      <h3>Metacognition</h3>
+
+      <p>
+        Becoming aware of how we think, learn, and make
+        decisions, and using that awareness to monitor
+        and adjust our learning.
+      </p>
+
+    </div>
+
+    <p>
+      Throughout this learning path, you have explored
+      strategies that create opportunities for students
+      to engage in meaningful thinking. Metacognition
+      takes this process a step further by encouraging
+      students to reflect on their own thinking.
+    </p>
+
+    <p>
+      When students develop greater awareness of how they
+      learn, they may become better equipped to recognize
+      when they are struggling, evaluate the effectiveness
+      of their approaches, and determine when adjustments
+      are necessary.
+    </p>
+
+    <p>
+      Rather than simply helping a student work through
+      a challenging experience, we can help them develop
+      an awareness of what is happening within that
+      experience.
+    </p>
+
+    <h3>Creating Opportunities for Metacognition</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th scope="col">Area of Awareness</th>
+            <th scope="col">Example Coaching Question</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td><strong>Awareness of Understanding</strong></td>
+
+            <td>
+              How did you determine which parts of this
+              concept you understood and which parts
+              needed additional attention?
+            </td>
+
+          </tr>
+
+          <tr>
+
+            <td><strong>Awareness of Thinking</strong></td>
+
+            <td>
+              What was going through your mind as
+              you worked through that challenge?
+            </td>
+
+          </tr>
+
+          <tr>
+
+            <td><strong>Awareness of Strategy Effectiveness</strong></td>
+
+            <td>
+              What about this approach contributed
+              to your ability to understand the information?
+            </td>
+
+          </tr>
+
+          <tr>
+
+            <td><strong>Awareness of Responses to Frustration</strong></td>
+
+            <td>
+              What did you notice about the way you
+              responded when your first approach
+              didn't work?
+            </td>
+
+          </tr>
+
+          <tr>
+
+            <td><strong>Awareness of Future Adjustments</strong></td>
+
+            <td>
+              Based on what you've discovered about
+              your learning, what might you do
+              differently next time?
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      These opportunities for reflection can help students
+      move beyond simply experiencing productive struggle
+      toward developing an understanding of how to
+      independently navigate it.
+    </p>
+
+    <div class="reflection">
+
+      <h3>Consider the Difference</h3>
+
+      <p>
+        A student successfully works through a challenging
+        practice activity during a coaching appointment.
+      </p>
+
+      <p>
+        At the end of the session, the Peer Navigator could
+        simply ask whether the student feels more confident
+        applying the strategy independently.
+      </p>
+
+      <p>
+        Alternatively, the Peer Navigator could create
+        opportunities for the student to reflect on what
+        made the experience challenging, how they responded
+        to frustration, what helped them make progress, and
+        how they might respond to a similar challenge in
+        the future.
+      </p>
+
+      <p>
+        <strong>
+          Which experience provides the student with a
+          greater opportunity to understand their own
+          learning process?
+        </strong>
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- KEY TAKEAWAY -->
+
+  <section class="card summary-card">
+
+    <h2>Supporting Students Beyond the Coaching Session</h2>
+
+    <p>
+      Productive struggle creates opportunities for students
+      to develop their understanding, confidence, and
+      independence. Helping students embrace frustration
+      extends those opportunities beyond the individual
+      coaching interaction.
+    </p>
+
+    <p>
+      By normalizing challenges, nurturing an effort mindset,
+      supporting executive functioning skills, and creating
+      opportunities for metacognition, we can help students
+      become more intentional about how they respond to
+      difficulties.
+    </p>
+
+    <p>
+      <strong>
+        Our goal is not simply to help students overcome
+        the challenges they encounter while working with us.
+        It is to help them develop the skills, awareness,
+        and confidence to navigate future challenges
+        independently.
+      </strong>
+    </p>
+
+  </section>
+
+</main>
+
+</body>
+</html>
