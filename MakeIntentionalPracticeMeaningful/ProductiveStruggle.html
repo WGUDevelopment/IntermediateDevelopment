@@ -1,0 +1,626 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 3: Understanding Productive Struggle</title>
+
+<style>
+:root {
+  --navy: #172b4d;
+  --blue: #2457a7;
+  --bright-blue: #0070F0;
+  --lime: #A4CD55;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(
+    120deg,
+    var(--navy),
+    var(--blue)
+  );
+  color: white;
+  padding: 38px 24px;
+  border-bottom: 5px solid var(--lime);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #d8edb0;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+header p {
+  margin: 0;
+  color: #e1ebfa;
+  font-size: 15px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 26px 20px 36px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(23,43,77,.05);
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.highlight {
+  background: #edf5ff;
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.topic {
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.topic-marker {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  margin-top: 8px;
+}
+
+.topic strong {
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.workshop-card {
+  text-align: center;
+  border-top: 4px solid var(--lime);
+  padding: 30px 26px;
+}
+
+.workshop-label {
+  display: inline-block;
+  background: #edf5ff;
+  color: #005dbd;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.workshop-card p {
+  max-width: 680px;
+  margin: 0 auto 18px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: background .2s;
+}
+
+.primary-btn {
+  background: var(--bright-blue);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+}
+
+.primary-btn:hover {
+  background: #005dc9;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(23,43,77,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 460px;
+  background: white;
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+  border-top: 5px solid var(--lime);
+}
+
+.modal-content h2 {
+  margin-bottom: 8px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 18px 0 6px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #b8c6d8;
+  border-radius: 7px;
+  padding: 12px;
+  font: inherit;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.secondary-btn {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  padding: 12px 18px;
+}
+
+.secondary-btn:hover {
+  background: #edf2f7;
+}
+
+.status {
+  font-size: 14px;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+.status.success {
+  color: #32651c;
+}
+
+.status.error {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .topics {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">
+      Make Intentional Practice Meaningful
+    </div>
+
+    <h1>Step 3: Understanding Productive Struggle</h1>
+
+    <p>Intermediate Learning Path | Live Workshop</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Understanding Productive Struggle</h2>
+
+    <p>
+      Meaningful learning often occurs in the space
+      between knowing and not knowing. While this
+      space can feel uncomfortable for both the
+      student and the Peer Navigator, discomfort
+      does not necessarily indicate that something
+      is going wrong.
+    </p>
+
+    <p>
+      During this interactive workshop, you will
+      explore how to embrace productive struggle
+      and intentionally create opportunities for
+      student discovery, independent thinking,
+      and meaningful learning.
+    </p>
+
+    <h2 style="margin-top:24px;">
+      Workshop Topics
+    </h2>
+
+    <div class="topics">
+
+      <div class="topic">
+        <span class="topic-marker"></span>
+        <strong>
+          Recognizing the three learning zones
+        </strong>
+      </div>
+
+      <div class="topic">
+        <span class="topic-marker"></span>
+        <strong>
+          Benefits of productive struggle
+        </strong>
+      </div>
+
+      <div class="topic">
+        <span class="topic-marker"></span>
+        <strong>
+          Recognizing premature intervention
+        </strong>
+      </div>
+
+      <div class="topic">
+        <span class="topic-marker"></span>
+        <strong>
+          Becoming comfortable with student
+          discomfort
+        </strong>
+      </div>
+
+      <div class="topic">
+        <span class="topic-marker"></span>
+        <strong>
+          Creating an environment where
+          mistakes are safe
+        </strong>
+      </div>
+
+      <div class="topic">
+        <span class="topic-marker"></span>
+        <strong>
+          Transferring cognitive ownership
+          to students
+        </strong>
+      </div>
+
+    </div>
+
+    <div class="highlight">
+      <strong>Building on Previous Learning</strong>
+
+      <p style="margin-top:6px;">
+        This workshop builds upon the powerful
+        questioning, intentional question
+        scaffolding, and wait time techniques
+        explored earlier in this learning path.
+      </p>
+    </div>
+  </section>
+
+  <section class="card workshop-card">
+
+    <span class="workshop-label">
+      Live Workshop
+    </span>
+
+    <h2>Request Workshop Scheduling</h2>
+
+    <p>
+      Select the button below to notify leadership
+      that you are ready to participate in the
+      Understanding Productive Struggle workshop.
+      Leadership will coordinate scheduling and
+      provide additional information.
+    </p>
+
+    <button
+      class="primary-btn"
+      id="openRequest"
+      type="button">
+      Request to Be Added to Workshop
+    </button>
+
+    <p
+      id="pageStatus"
+      class="status"
+      role="status"
+      aria-live="polite">
+    </p>
+
+  </section>
+
+</main>
+
+<div
+  class="modal"
+  id="requestModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  hidden>
+
+  <div class="modal-content">
+
+    <h2 id="modalTitle">
+      Request Workshop Scheduling
+    </h2>
+
+    <p>
+      Enter your name to notify leadership that
+      you are ready to participate in this workshop.
+    </p>
+
+    <form id="requestForm">
+
+      <label for="coachName">
+        Peer Navigator Name
+      </label>
+
+      <input
+        type="text"
+        id="coachName"
+        name="coachName"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        maxlength="120"
+        required>
+
+      <div
+        id="formStatus"
+        class="status"
+        role="status"
+        aria-live="polite">
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          class="secondary-btn"
+          id="cancelRequest"
+          type="button">
+          Cancel
+        </button>
+
+        <button
+          class="primary-btn"
+          id="submitRequest"
+          type="submit">
+          Submit Request
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+
+// Replace this placeholder with the Cloudflare
+// Worker URL once the Teams workflow is configured.
+
+const WEBHOOK_URL = "YOUR_CLOUDFLARE_WORKER_URL";
+
+const modal = document.getElementById("requestModal");
+const openButton = document.getElementById("openRequest");
+const cancelButton = document.getElementById("cancelRequest");
+const form = document.getElementById("requestForm");
+const nameInput = document.getElementById("coachName");
+const submitButton = document.getElementById("submitRequest");
+const formStatus = document.getElementById("formStatus");
+const pageStatus = document.getElementById("pageStatus");
+
+function openModal() {
+  formStatus.textContent = "";
+  formStatus.className = "status";
+  modal.hidden = false;
+  nameInput.focus();
+}
+
+function closeModal() {
+  modal.hidden = true;
+  openButton.focus();
+}
+
+openButton.addEventListener("click", openModal);
+
+cancelButton.addEventListener("click", closeModal);
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal && !submitButton.disabled) {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (modal.hidden) return;
+
+  if (event.key === "Escape" && !submitButton.disabled) {
+    closeModal();
+  }
+
+  if (event.key === "Tab") {
+    const focusable = Array.from(
+      modal.querySelectorAll(
+        "input:not([disabled]), button:not([disabled])"
+      )
+    );
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (
+      !event.shiftKey &&
+      document.activeElement === last
+    ) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const coachName = nameInput.value.trim();
+
+  if (!coachName) {
+    formStatus.textContent = "Please enter your name.";
+    formStatus.className = "status error";
+    return;
+  }
+
+  if (WEBHOOK_URL === "YOUR_CLOUDFLARE_WORKER_URL") {
+    formStatus.textContent =
+      "Workshop request scheduling has not yet been configured.";
+    formStatus.className = "status error";
+    return;
+  }
+
+  submitButton.disabled = true;
+  cancelButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+  formStatus.textContent = "";
+
+  try {
+
+    const response = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        coachName: coachName,
+        learningPath: "Make Intentional Practice Meaningful",
+        workshop: "Understanding Productive Struggle",
+        requestType: "Workshop Scheduling Request"
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Request failed");
+    }
+
+    closeModal();
+
+    pageStatus.textContent =
+      "Your request has been submitted successfully. " +
+      "Leadership will coordinate workshop scheduling.";
+
+    pageStatus.className = "status success";
+
+    openButton.textContent = "Workshop Request Submitted";
+    openButton.disabled = true;
+
+    form.reset();
+
+  } catch (error) {
+
+    formStatus.textContent =
+      "Your request could not be submitted. " +
+      "Please try again or contact leadership.";
+
+    formStatus.className = "status error";
+
+  } finally {
+
+    submitButton.disabled = false;
+    cancelButton.disabled = false;
+    submitButton.textContent = "Submit Request";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
