@@ -344,24 +344,21 @@ input {
       <div class="topic">
         <span class="topic-marker"></span>
         <strong>
-          Becoming comfortable with student
-          discomfort
+          Becoming comfortable with student discomfort
         </strong>
       </div>
 
       <div class="topic">
         <span class="topic-marker"></span>
         <strong>
-          Creating an environment where
-          mistakes are safe
+          Creating an environment where mistakes are safe
         </strong>
       </div>
 
       <div class="topic">
         <span class="topic-marker"></span>
         <strong>
-          Transferring cognitive ownership
-          to students
+          Transferring cognitive ownership to students
         </strong>
       </div>
 
@@ -480,10 +477,8 @@ input {
 
 <script>
 
-// Replace this placeholder with the Cloudflare
-// Worker URL once the Teams workflow is configured.
-
-const WEBHOOK_URL = "YOUR_CLOUDFLARE_WORKER_URL";
+const WEBHOOK_URL =
+  "https://productive-struggle-workshop-request.breanna-evenson.workers.dev/";
 
 const modal = document.getElementById("requestModal");
 const openButton = document.getElementById("openRequest");
@@ -558,13 +553,6 @@ form.addEventListener("submit", async function(event) {
     return;
   }
 
-  if (WEBHOOK_URL === "YOUR_CLOUDFLARE_WORKER_URL") {
-    formStatus.textContent =
-      "Workshop request scheduling has not yet been configured.";
-    formStatus.className = "status error";
-    return;
-  }
-
   submitButton.disabled = true;
   cancelButton.disabled = true;
   submitButton.textContent = "Submitting...";
@@ -587,6 +575,12 @@ form.addEventListener("submit", async function(event) {
 
     if (!response.ok) {
       throw new Error("Request failed");
+    }
+
+    const result = await response.json();
+
+    if (result.success !== true) {
+      throw new Error("Request was not confirmed");
     }
 
     closeModal();
