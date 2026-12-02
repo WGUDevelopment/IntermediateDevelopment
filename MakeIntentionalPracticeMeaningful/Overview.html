@@ -1,0 +1,1008 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Intentional Practice Meaningful | Overview</title>
+
+<style>
+:root {
+  --navy: #002b54;
+  --blue: #2457a7;
+  --bright-blue: #0070F0;
+  --sky: #40a8df;
+  --lime: #a4cd55;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f4f7fb;
+  --light-blue: #edf6fb;
+  --light-green: #f1f7e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(
+    120deg,
+    var(--sky),
+    var(--navy)
+  );
+  color: white;
+  padding: 38px 24px;
+  border-bottom: 5px solid var(--lime);
+}
+
+.header-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+header p {
+  color: #edf6ff;
+  margin: 0;
+  font-size: 16px;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 26px 20px 36px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(23,43,77,.05);
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 0 0 16px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: #005bb8;
+  margin-bottom: 8px;
+}
+
+/* LEARNING PATH SUMMARY */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.summary-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.panel-heading {
+  background: var(--navy);
+  color: white;
+  padding: 13px 18px;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.panel-content {
+  padding: 20px;
+}
+
+.duration-panel {
+  background: var(--light-blue);
+}
+
+.duration-panel .panel-content {
+  text-align: center;
+  padding: 25px 16px;
+}
+
+.duration-value {
+  color: var(--navy);
+  font-weight: bold;
+  font-size: 35px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+.duration-label {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.duration-period {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+.objectives-list {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.objectives-list li {
+  margin-bottom: 10px;
+}
+
+.objectives-list li:last-child {
+  margin-bottom: 0;
+}
+
+.objectives-list li::marker {
+  color: #005fcb;
+}
+
+/* LEARNING PATH STEPS */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.step {
+  background: #f8fafd;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.step-header {
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+}
+
+.step-number {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  background: var(--lime);
+  color: var(--navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.step-header h3 {
+  color: white;
+  font-size: 18px;
+  margin: 0;
+}
+
+.step-content {
+  padding: 20px;
+}
+
+.step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.activity-type,
+.time-label {
+  display: inline-block;
+  background: #e6eef8;
+  color: var(--navy);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.time-label {
+  background: var(--light-green);
+  color: #36591b;
+}
+
+.assignment-box {
+  background: var(--light-blue);
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+
+.assignment-box h4 {
+  color: var(--navy);
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.assignment-box p {
+  margin: 0;
+}
+
+.case-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.case-card {
+  border: 1px solid var(--line);
+  background: white;
+  border-top: 4px solid var(--bright-blue);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.case-card h4 {
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.case-card p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.case-number {
+  color: #005fcb;
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 6px;
+}
+
+.review-box {
+  background: var(--light-green);
+  border-left: 4px solid #719b32;
+  border-radius: 0 8px 8px 0;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.review-box h4 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+/* ADDITIONAL INFORMATION */
+
+.info-box {
+  background: var(--light-blue);
+  border-left: 5px solid var(--lime);
+  border-radius: 9px;
+  padding: 20px 24px;
+  margin-bottom: 15px;
+}
+
+.info-box:last-child {
+  margin-bottom: 0;
+}
+
+.info-box h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.info-box p {
+  margin: 0;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 750px) {
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-list {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  main {
+    padding: 18px 12px 28px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .step-header {
+    padding: 14px 16px;
+  }
+
+  .step-header h3 {
+    font-size: 16px;
+  }
+
+  .step-content {
+    padding: 16px;
+  }
+
+  .info-box {
+    padding: 18px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="header-inner">
+
+    <div class="eyebrow">
+      Peer Navigator Development Program
+    </div>
+
+    <h1>Make Intentional Practice Meaningful</h1>
+
+    <p>Level 2 | Intermediate Learning Path</p>
+
+  </div>
+
+</header>
+
+<main>
+
+
+  <!-- LEARNING PATH INTRODUCTION -->
+
+  <section class="card">
+
+    <span class="section-label">
+      Learning Path Overview
+    </span>
+
+    <h2>Welcome to Make Intentional Practice Meaningful</h2>
+
+    <p>
+      In the Foundational learning path,
+      <strong>I Do / We Do / You Do for Beginners</strong>,
+      you explored how to facilitate intentional practice
+      and create opportunities for students to actively
+      participate in coaching interactions.
+    </p>
+
+    <p>
+      This learning path builds upon those foundational
+      skills by exploring how to move beyond simple
+      engagement and create opportunities for meaningful
+      thinking, discovery, and independent learning.
+    </p>
+
+    <p>
+      Through powerful questioning, intentional question
+      scaffolding, productive struggle, and metacognition,
+      you will develop skills that help students take
+      greater ownership of their learning while building
+      the confidence and ability to independently navigate
+      future challenges.
+    </p>
+
+  </section>
+
+
+  <!-- DURATION AND LEARNING OBJECTIVES -->
+
+  <section class="summary-grid"
+           aria-label="Learning path duration and objectives">
+
+    <div class="summary-panel duration-panel">
+
+      <div class="panel-heading">
+        Estimated Duration
+      </div>
+
+      <div class="panel-content">
+
+        <div class="duration-value">
+          8.25
+        </div>
+
+        <div class="duration-label">
+          Hours
+        </div>
+
+        <div class="duration-period">
+          Over a 9-week period
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="summary-panel">
+
+      <div class="panel-heading">
+        Learning Objectives
+      </div>
+
+      <div class="panel-content">
+
+        <ul class="objectives-list">
+
+          <li>
+            Formulate powerful questions that promote
+            critical thinking, reflection, and discovery.
+          </li>
+
+          <li>
+            Apply question scaffolding to support students
+            without removing cognitive responsibility.
+          </li>
+
+          <li>
+            Explain the relationship between productive
+            struggle, frustration, and learning.
+          </li>
+
+          <li>
+            Normalize and reframe frustration as a natural
+            part of engaging with challenging material.
+          </li>
+
+          <li>
+            Facilitate metacognition during and after
+            intentional practice.
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- LEARNING PATH ACTIVITIES -->
+
+  <section class="card">
+
+    <span class="section-label">
+      Your Learning Experience
+    </span>
+
+    <h2>Learning Path Activities</h2>
+
+    <p>
+      Complete the following steps in order. Each step
+      builds upon the concepts and skills introduced
+      in the previous activities, preparing you to apply
+      your learning through the final case studies
+      and case study review meeting.
+    </p>
+
+    <div class="steps">
+
+
+      <!-- STEP 1 -->
+
+      <article class="step">
+
+        <div class="step-header">
+
+          <span class="step-number" aria-hidden="true">
+            1
+          </span>
+
+          <h3>
+            Step 1: Turning Simple Engagement into
+            Impactful Participation
+          </h3>
+
+        </div>
+
+        <div class="step-content">
+
+          <div class="step-meta">
+
+            <span class="activity-type">
+              Short Animation Video
+            </span>
+
+            <span class="time-label">
+              15 minutes
+            </span>
+
+          </div>
+
+          <p>
+            Explore the difference between simply engaging
+            students in a coaching interaction and creating
+            opportunities for impactful participation.
+          </p>
+
+          <p>
+            Consider how powerful questions can encourage
+            students to think critically, explore their
+            understanding, make meaningful decisions,
+            and take greater ownership of their learning
+            during intentional practice.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- STEP 2 -->
+
+      <article class="step">
+
+        <div class="step-header">
+
+          <span class="step-number" aria-hidden="true">
+            2
+          </span>
+
+          <h3>Step 2: Question Structure</h3>
+
+        </div>
+
+        <div class="step-content">
+
+          <div class="step-meta">
+
+            <span class="activity-type">
+              Reading &amp; Written Responses
+            </span>
+
+            <span class="time-label">
+              1.25 hours
+            </span>
+
+          </div>
+
+          <p>
+            Examine how the structure and timing of your
+            questions can influence student engagement,
+            processing, and cognitive responsibility.
+          </p>
+
+          <p>
+            Explore the difference between question
+            stacking and question scaffolding, and learn
+            how to intentionally adjust the level of
+            support provided through your questions
+            while allowing adequate processing time.
+          </p>
+
+          <div class="assignment-box">
+
+            <h4>Question Scaffolding Challenge</h4>
+
+            <p>
+              Apply your understanding of question
+              scaffolding by developing questions that
+              progressively adjust the level of support
+              while maintaining the student's ownership
+              of the thinking process. Complete and submit
+              your responses in Canvas.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- STEP 3 -->
+
+      <article class="step">
+
+        <div class="step-header">
+
+          <span class="step-number" aria-hidden="true">
+            3
+          </span>
+
+          <h3>
+            Step 3: Understanding Productive Struggle
+          </h3>
+
+        </div>
+
+        <div class="step-content">
+
+          <div class="step-meta">
+
+            <span class="activity-type">
+              Live Workshop &amp; Independent Activity
+            </span>
+
+            <span class="time-label">
+              2 hours
+            </span>
+
+          </div>
+
+          <p>
+            Participate in an interactive workshop
+            exploring the relationship between challenge,
+            frustration, discovery, and meaningful learning.
+          </p>
+
+          <p>
+            You will examine the three learning zones,
+            recognize the difference between productive
+            and unproductive struggle, explore the impact
+            of premature intervention, and consider how
+            to create an environment where students feel
+            safe making mistakes.
+          </p>
+
+          <p>
+            You will also explore cognitive ownership
+            and evaluate how your coaching decisions
+            can influence the amount of meaningful thinking
+            occurring during intentional practice.
+          </p>
+
+          <div class="assignment-box">
+
+            <h4>Workshop Scheduling</h4>
+
+            <p>
+              Use the request button on the Understanding
+              Productive Struggle page to notify leadership
+              that you are ready to participate in the
+              workshop. Leadership will coordinate
+              scheduling.
+            </p>
+
+          </div>
+
+          <div class="assignment-box">
+
+            <h4>Who Is Doing the Thinking?</h4>
+
+            <p>
+              Following the workshop, independently
+              analyze two coaching conversations to
+              determine where cognitive ownership lies
+              throughout each interaction. Complete the
+              cognitive ownership analysis in Canva and
+              submit your completed activity link in Canvas.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- STEP 4 -->
+
+      <article class="step">
+
+        <div class="step-header">
+
+          <span class="step-number" aria-hidden="true">
+            4
+          </span>
+
+          <h3>
+            Step 4: Helping Students Embrace Frustration
+          </h3>
+
+        </div>
+
+        <div class="step-content">
+
+          <div class="step-meta">
+
+            <span class="activity-type">
+              Lesson Reading
+            </span>
+
+            <span class="time-label">
+              1 hour
+            </span>
+
+          </div>
+
+          <p>
+            Explore how to help students develop a
+            healthier relationship with frustration by
+            normalizing challenges, recognizing different
+            presentations of low frustration tolerance,
+            and nurturing an effort mindset.
+          </p>
+
+          <p>
+            Examine opportunities to support students
+            throughout the coaching session, from framing
+            the interaction to facilitating intentional
+            practice and reflecting on the learning
+            experience.
+          </p>
+
+          <p>
+            Learn how executive functioning skills and
+            metacognition can contribute to a student's
+            ability to independently navigate learning
+            challenges and respond to frustration.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- FINAL APPLICATION -->
+
+      <article class="step">
+
+        <div class="step-header">
+
+          <span class="step-number" aria-hidden="true">
+            &#10003;
+          </span>
+
+          <h3>
+            Final Application: Case Studies &amp; Review
+          </h3>
+
+        </div>
+
+        <div class="step-content">
+
+          <div class="step-meta">
+
+            <span class="activity-type">
+              Case Studies &amp; Leadership Meeting
+            </span>
+
+            <span class="time-label">
+              3.75 hours
+            </span>
+
+          </div>
+
+          <p>
+            Apply the concepts and skills explored
+            throughout this learning path by completing
+            three case studies. Each case study presents
+            a student with unique learning needs,
+            experiences, and challenges.
+          </p>
+
+          <p>
+            You will develop intentional coaching
+            approaches that respond to each student's
+            individual needs while promoting meaningful
+            participation, productive struggle,
+            cognitive ownership, and independence.
+          </p>
+
+          <div class="case-list">
+
+            <article class="case-card">
+
+              <div class="case-number">
+                Case Study 1
+              </div>
+
+              <h4>The High Achiever</h4>
+
+              <p>
+                Explore how to support a student who
+                is accustomed to academic success
+                but struggles to navigate frustration
+                when learning becomes challenging.
+              </p>
+
+            </article>
+
+            <article class="case-card">
+
+              <div class="case-number">
+                Case Study 2
+              </div>
+
+              <h4>The Comfort Seeker</h4>
+
+              <p>
+                Develop approaches that help a student
+                move beyond familiar learning activities
+                and maintain an appropriate level
+                of challenge within the learning zone.
+              </p>
+
+            </article>
+
+            <article class="case-card">
+
+              <div class="case-number">
+                Case Study 3
+              </div>
+
+              <h4>The Dependent Learner</h4>
+
+              <p>
+                Identify opportunities to transfer
+                cognitive ownership to a student
+                who struggles to independently
+                apply study strategies.
+              </p>
+
+            </article>
+
+          </div>
+
+          <p>
+            Complete and submit all three case studies
+            in Canvas before requesting your final
+            case study review meeting.
+          </p>
+
+          <div class="review-box">
+
+            <h4>Case Study Review Meeting</h4>
+
+            <p>
+              Meet with leadership to discuss your
+              completed case studies and the intentional
+              coaching decisions you made for each
+              student.
+            </p>
+
+            <p>
+              Be prepared to explain your reasoning,
+              discuss how you applied concepts from
+              this learning path, and explore opportunities
+              to further strengthen your facilitation
+              of intentional practice.
+            </p>
+
+            <p>
+              Use the request button on the Case Study
+              Review page to notify leadership that
+              you are ready to schedule your meeting.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- ADDITIONAL THINGS TO KNOW -->
+
+  <section class="card">
+
+    <h2>Additional Things to Know</h2>
+
+    <div class="info-box">
+
+      <h3>Required Assignment</h3>
+
+      <p>
+        If you have been added to this learning path,
+        your leadership has assigned it as a required
+        development activity.
+      </p>
+
+    </div>
+
+    <div class="info-box">
+
+      <h3>Complete in Order</h3>
+
+      <p>
+        Complete each step before moving on to the next.
+        Complete the Question Scaffolding Challenge
+        before participating in the Understanding
+        Productive Struggle workshop, and complete
+        the Who Is Doing the Thinking activity before
+        moving on to Step 4. Finish the lesson reading
+        before completing the three case studies, and
+        submit all three case studies before requesting
+        your final case study review meeting.
+      </p>
+
+    </div>
+
+    <div class="info-box">
+
+      <h3>Prioritize Direct-Leader Tasks</h3>
+
+      <p>
+        Tasks assigned by your direct leader take
+        priority over Development Program learning
+        path activities. Plan your learning path
+        work around those responsibilities.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+</body>
+</html>
