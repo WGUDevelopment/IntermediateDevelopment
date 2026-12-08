@@ -1,0 +1,863 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securing a Follow-Up | Sustaining Student Momentum</title>
+
+<style>
+:root {
+  --navy: #003057;
+  --dark-navy: #00213f;
+  --blue: #0070F0;
+  --lime: #A4D65E;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f0f5fc;
+  --white: #ffffff;
+  --success: #216b39;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+
+header {
+  background: linear-gradient(
+    120deg,
+    var(--dark-navy),
+    var(--navy) 65%,
+    #005aaf
+  );
+  color: white;
+  padding: 38px 28px;
+  border-bottom: 5px solid var(--lime);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+header p {
+  color: #e1ecfa;
+  max-width: 760px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.workshop-badge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 30px;
+  background: rgba(255,255,255,.10);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+/* MAIN LAYOUT */
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 28px 24px 36px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(0,48,87,.05);
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 0 0 16px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 19px;
+  margin: 0 0 15px;
+}
+
+p {
+  margin: 0 0 15px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-heading::before {
+  content: "";
+  width: 5px;
+  height: 25px;
+  border-radius: 4px;
+  background: var(--lime);
+  flex-shrink: 0;
+}
+
+/* EMPHASIS BOX */
+
+.callout {
+  background: #edf5ff;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 20px;
+  margin-top: 22px;
+}
+
+.callout strong {
+  color: var(--navy);
+}
+
+/* WORKSHOP TOPICS */
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.topic-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fafcff;
+}
+
+.topic-header {
+  background: var(--navy);
+  color: white;
+  padding: 17px 20px;
+  border-bottom: 4px solid var(--lime);
+}
+
+.topic-header h3 {
+  color: white;
+  margin: 0;
+  font-size: 19px;
+}
+
+.topic-header p {
+  color: #d7e5f6;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.topic-body {
+  padding: 20px;
+}
+
+.topic-item {
+  padding: 0 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topic-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.topic-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.topic-title::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.topic-item p {
+  color: var(--ink);
+  font-size: 14px;
+  margin: 0 0 0 17px;
+}
+
+/* LEARNING OUTCOMES */
+
+.outcomes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.outcomes li {
+  position: relative;
+  padding: 12px 0 12px 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.outcomes li:last-child {
+  border-bottom: none;
+}
+
+.outcomes li::before {
+  content: "\2713";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 23px;
+  height: 23px;
+  line-height: 23px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--navy);
+  background: #e8f4d8;
+  border-radius: 50%;
+}
+
+/* WORKSHOP REQUEST */
+
+.request-card {
+  border-top: 5px solid var(--blue);
+}
+
+.request-intro {
+  margin-bottom: 22px;
+}
+
+.request-form {
+  max-width: 550px;
+  margin: 25px auto 0;
+}
+
+.form-field {
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  display: block;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #b8c8db;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0,112,240,.14);
+}
+
+.request-button {
+  display: block;
+  width: 100%;
+  padding: 15px 22px;
+  border: none;
+  border-radius: 9px;
+  background: var(--navy);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.request-button:hover {
+  background: #0057bd;
+  transform: translateY(-1px);
+}
+
+.request-button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.request-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.request-note {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* SUBMISSION STATUS */
+
+.status {
+  border-radius: 9px;
+}
+
+.status:empty {
+  padding: 0;
+  margin: 0;
+}
+
+.status.success {
+  padding: 16px 18px;
+  margin-top: 18px;
+  background: #eaf6ed;
+  border: 1px solid #acd7b6;
+  color: var(--success);
+}
+
+.status.error {
+  padding: 16px 18px;
+  margin-top: 18px;
+  background: #fff1f1;
+  border: 1px solid #e7baba;
+  color: #9c2626;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 20px 25px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 20px 14px;
+  }
+
+  header {
+    padding: 30px 22px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="eyebrow">
+      Advanced Level &bull; Sustaining Student Momentum
+    </div>
+
+    <h1>Securing a Follow-Up</h1>
+
+    <p>
+      Explore intentional strategies for encouraging continued
+      engagement and helping students build on the progress
+      they make during their interactions with Peer Navigators.
+    </p>
+
+    <span class="workshop-badge">
+      LIVE WORKSHOP
+    </span>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- WORKSHOP OVERVIEW -->
+
+  <section class="card">
+
+    <h2 class="section-heading">Workshop Overview</h2>
+
+    <p>
+      A meaningful coaching appointment or live event can
+      help a student overcome a challenge, discover a new
+      strategy, or regain confidence. However, the progress
+      a student makes during a single interaction does not
+      always translate into sustained momentum.
+    </p>
+
+    <p>
+      As Peer Navigators, we have opportunities to encourage
+      continued engagement by creating meaningful connections,
+      establishing clear next steps, and helping students
+      recognize the value of reconnecting with us.
+    </p>
+
+    <p>
+      During the <strong>Securing a Follow-Up</strong>
+      workshop, you will explore practical techniques that
+      can be incorporated into both individual coaching
+      appointments and live events to encourage students
+      to continue engaging with Peer Navigator services.
+    </p>
+
+    <div class="callout">
+
+      <strong>
+        Our goal extends beyond securing another
+        appointment or increasing live event attendance.
+      </strong>
+
+      It is about helping students maintain momentum,
+      recognize their progress, and experience continuity
+      in the support they receive.
+
+    </div>
+
+  </section>
+
+  <!-- WORKSHOP TOPICS -->
+
+  <section class="card">
+
+    <h2 class="section-heading">What Will We Explore?</h2>
+
+    <p>
+      Throughout this workshop, we will examine strategies
+      for creating opportunities for continued engagement
+      across two different types of student interactions.
+    </p>
+
+    <div class="topic-grid">
+
+      <!-- LIVE EVENTS -->
+
+      <article class="topic-card">
+
+        <div class="topic-header">
+
+          <h3>Live Events</h3>
+
+          <p>Encouraging continued participation</p>
+
+        </div>
+
+        <div class="topic-body">
+
+          <div class="topic-item">
+
+            <div class="topic-title">
+              Building Community &amp; Connection
+            </div>
+
+            <p>
+              Explore small, intentional behaviors that
+              personalize the live event experience,
+              strengthen students' sense of belonging,
+              and encourage repeat attendance.
+            </p>
+
+          </div>
+
+          <div class="topic-item">
+
+            <div class="topic-title">
+              Utilizing Takeaway Documents
+            </div>
+
+            <p>
+              Discover how takeaway documents can provide
+              students with actionable next steps and
+              support continued application of strategies
+              after a live event concludes.
+            </p>
+
+          </div>
+
+          <div class="topic-item">
+
+            <div class="topic-title">
+              Sending Follow-Up Emails
+            </div>
+
+            <p>
+              Examine how intentional communication
+              following a live event can reinforce learning,
+              encourage follow-through, and create
+              opportunities for continued engagement.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- INDIVIDUAL APPOINTMENTS -->
+
+      <article class="topic-card">
+
+        <div class="topic-header">
+
+          <h3>Individual Appointments</h3>
+
+          <p>Building continuity in coaching relationships</p>
+
+        </div>
+
+        <div class="topic-body">
+
+          <div class="topic-item">
+
+            <div class="topic-title">
+              Setting Future Expectations
+            </div>
+
+            <p>
+              Explore how to introduce the possibility of
+              continued support naturally throughout a
+              coaching conversation rather than waiting
+              until the appointment concludes.
+            </p>
+
+          </div>
+
+          <div class="topic-item">
+
+            <div class="topic-title">
+              Using Progressive Narratives
+            </div>
+
+            <p>
+              Learn how to connect what a student has
+              accomplished with their next milestone,
+              helping them recognize how a follow-up
+              appointment can build on their progress.
+            </p>
+
+          </div>
+
+          <div class="topic-item">
+
+            <div class="topic-title">
+              Developing Rebooking Language
+            </div>
+
+            <p>
+              Develop intentional and natural language
+              for inviting students to schedule follow-up
+              appointments while reinforcing the value
+              of continued support.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- LEARNING OUTCOMES -->
+
+  <section class="card">
+
+    <h2 class="section-heading">Workshop Takeaways</h2>
+
+    <p>
+      By participating in this workshop, you will have
+      opportunities to:
+    </p>
+
+    <ul class="outcomes">
+
+      <li>
+        Identify opportunities to encourage continued
+        student engagement during appointments and
+        live events.
+      </li>
+
+      <li>
+        Recognize how community, connection, and
+        intentional follow-up contribute to sustained
+        student momentum.
+      </li>
+
+      <li>
+        Connect students' accomplishments and future
+        goals through progressive narratives.
+      </li>
+
+      <li>
+        Develop natural rebooking language that
+        communicates the value of continued support.
+      </li>
+
+      <li>
+        Identify strategies you can immediately begin
+        incorporating into your own coaching practices.
+      </li>
+
+    </ul>
+
+  </section>
+
+  <!-- REQUEST WORKSHOP -->
+
+  <section class="card request-card">
+
+    <h2 class="section-heading">
+      Request to Join the Workshop
+    </h2>
+
+    <div class="request-intro">
+
+      <p>
+        When you are ready to complete this activity,
+        submit a request to participate in the
+        <strong>Securing a Follow-Up</strong> workshop.
+      </p>
+
+      <p>
+        Your request will notify Development Program
+        leadership that you are ready to participate.
+        Workshop scheduling information will be
+        communicated to you once arrangements have
+        been made.
+      </p>
+
+    </div>
+
+    <form id="workshopForm" class="request-form">
+
+      <div class="form-field">
+
+        <label for="internName">Full Name</label>
+
+        <input
+          type="text"
+          id="internName"
+          name="internName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          maxlength="150"
+          required
+        >
+
+      </div>
+
+      <button
+        type="submit"
+        class="request-button"
+        id="requestButton"
+      >
+        Request to Join Workshop
+      </button>
+
+      <p class="request-note">
+        Please submit your request only once.
+      </p>
+
+      <div
+        id="statusMessage"
+        class="status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+    </form>
+
+  </section>
+
+</main>
+
+<footer>
+  Peer Navigator Development Program
+  &bull; Advanced Level
+  &bull; Sustaining Student Momentum
+</footer>
+
+<script>
+
+const WEBHOOK_URL =
+  "https://securing-follow-up-workshop.breanna-evenson.workers.dev/";
+
+const form = document.getElementById("workshopForm");
+
+const button = document.getElementById("requestButton");
+
+const statusMessage =
+  document.getElementById("statusMessage");
+
+const nameInput = document.getElementById("internName");
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (button.disabled) {
+    return;
+  }
+
+  const name = nameInput.value.trim();
+
+  statusMessage.className = "status";
+  statusMessage.textContent = "";
+
+  if (!name) {
+
+    statusMessage.className = "status error";
+
+    statusMessage.textContent =
+      "Please enter your full name.";
+
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting Request...";
+  nameInput.readOnly = true;
+
+  const payload = {
+
+    name: name,
+
+    developmentLevel: "Advanced",
+
+    learningPath: "Sustaining Student Momentum",
+
+    activity: "Securing a Follow-Up",
+
+    requestType: "Schedule Workshop",
+
+    message:
+      name + " has requested to participate in the " +
+      "Securing a Follow-Up workshop.",
+
+    submittedAt: new Date().toISOString()
+
+  };
+
+  try {
+
+    const response = await fetch(WEBHOOK_URL, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify(payload)
+
+    });
+
+    if (!response.ok) {
+      throw new Error("Request failed.");
+    }
+
+    const result = await response.json();
+
+    if (result.success !== true) {
+      throw new Error("Request was not confirmed.");
+    }
+
+    statusMessage.className = "status success";
+
+    statusMessage.textContent =
+      "Your workshop request has been successfully submitted! " +
+      "Please watch for additional scheduling information " +
+      "from Development Program leadership.";
+
+    button.textContent = "Workshop Request Submitted";
+
+  } catch (error) {
+
+    statusMessage.className = "status error";
+
+    statusMessage.textContent =
+      "We were unable to confirm your workshop request. " +
+      "Please contact Development Program leadership " +
+      "before submitting another request.";
+
+    button.disabled = false;
+
+    button.textContent = "Request to Join Workshop";
+
+    nameInput.readOnly = false;
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
