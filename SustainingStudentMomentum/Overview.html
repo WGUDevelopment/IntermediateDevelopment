@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustaining Student Momentum | Learning Path Overview</title>
+<style>
+:root {
+  --navy: #003057;
+  --dark-navy: #00213f;
+  --blue: #0070F0;
+  --lime: #A4D65E;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f0f5fc;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 Arial, Helvetica, sans-serif; }
+header { background: linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf); color: white; padding: 38px 28px; border-bottom: 5px solid var(--lime); }
+.header-inner { max-width: 1100px; margin: auto; }
+.eyebrow { color: var(--lime); font-size: 12px; font-weight: bold; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 10px; }
+header h1 { font-size: clamp(28px,4vw,36px); line-height: 1.25; margin: 0 0 14px; }
+header p { color: #e1ecfa; max-width: 850px; margin: 0; font-size: 17px; }
+.lesson-badge { display: inline-block; margin-top: 20px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 30px; background: rgba(255,255,255,.10); font-size: 12px; font-weight: bold; letter-spacing: .5px; }
+main { max-width: 1150px; margin: auto; padding: 28px 24px 36px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 15px; padding: 28px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(0,48,87,.05); }
+h2 { color: var(--navy); font-size: 23px; line-height: 1.3; margin: 0 0 18px; }
+h3 { color: var(--navy); font-size: 18px; line-height: 1.4; margin: 0 0 8px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.section-heading { display: flex; align-items: center; gap: 12px; }
+.section-heading::before { content: ""; width: 5px; height: 25px; border-radius: 4px; background: var(--lime); flex-shrink: 0; }
+/* DURATION AND LEARNING OBJECTIVES */
+.overview-grid { display: grid; grid-template-columns: minmax(220px,1fr) minmax(0,2.5fr); gap: 20px; margin-bottom: 24px; }
+.overview-panel { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: white; box-shadow: 0 4px 14px rgba(0,48,87,.05); }
+.panel-heading { background: var(--navy); border-bottom: 4px solid var(--lime); padding: 15px 22px; }
+.panel-heading h2 { color: white; font-size: 19px; margin: 0; }
+.duration-body { padding: 24px 22px; text-align: center; }
+.duration-body svg { width: 32px; height: 32px; stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.duration-value { color: var(--navy); font-size: 42px; font-weight: bold; line-height: 1.15; margin-top: 8px; }
+.duration-unit { color: var(--navy); font-weight: bold; font-size: 16px; }
+.duration-period { color: var(--muted); border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; font-size: 16px; }
+.objectives { list-style: none; margin: 0; padding: 12px 24px; }
+.objectives li { position: relative; padding: 12px 0 12px 32px; border-bottom: 1px solid var(--line); }
+.objectives li:last-child { border-bottom: 0; }
+.objectives li::before { content: "\2713"; position: absolute; left: 0; top: 13px; background: #e8f4d8; color: var(--navy); width: 22px; height: 22px; line-height: 22px; border-radius: 50%; text-align: center; font-weight: bold; }
+/* LEARNING PATH ACTIVITIES */
+.activity-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 15px; }
+.activity { display: grid; grid-template-columns: 52px minmax(0,1fr) 120px; gap: 18px; align-items: start; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 11px; background: #f8fbff; padding: 20px; }
+.step-number { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--navy); color: white; font-size: 18px; font-weight: bold; border-radius: 50%; }
+.activity-type { color: #0058b8; font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.activity h3 { font-size: 19px; margin: 0 0 6px; }
+.activity p { font-size: 15px; margin: 0; }
+.activity-time { align-self: center; border-left: 1px solid var(--line); padding-left: 16px; text-align: center; }
+.activity-time strong { display: block; color: var(--navy); font-size: 19px; line-height: 1.3; }
+.activity-time span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.total { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding: 15px 20px; border-radius: 9px; color: white; background: var(--navy); border-bottom: 4px solid var(--lime); font-weight: bold; }
+/* ADDITIONAL INFORMATION */
+.guidance { background: #edf5fa; border-left: 5px solid var(--lime); border-radius: 9px; padding: 20px 22px; margin-bottom: 16px; }
+.guidance:last-child { margin-bottom: 0; }
+.guidance h3 { margin-bottom: 8px; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 20px 25px; }
+@media (max-width: 760px) {
+  .overview-grid { grid-template-columns: 1fr; }
+  main { padding: 20px 14px; }
+  header { padding: 30px 22px; }
+  .card { padding: 20px; }
+  .activity { grid-template-columns: 40px minmax(0,1fr); gap: 12px; padding: 16px; }
+  .step-number { width: 36px; height: 36px; font-size: 16px; }
+  .activity-time { grid-column: 2; border-left: 0; border-top: 1px solid var(--line); text-align: left; padding: 9px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .activity-time span { margin: 0; }
+  .activity-time strong { font-size: 16px; }
+  .guidance { padding: 16px 18px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Peer Navigator Development Program &bull; Advanced Level</div>
+    <h1>Sustaining Student Momentum</h1>
+    <p>Build on the progress students make during coaching interactions by maintaining meaningful connections, personalizing follow-up communication, and proactively creating opportunities for continued support.</p>
+    <span class="lesson-badge">LEARNING PATH OVERVIEW</span>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2 class="section-heading">Learning Path Overview</h2>
+    <p>A successful coaching appointment or live event can help a student feel motivated, confident, and prepared to move forward. However, creating momentum and sustaining momentum are two different things. What happens after an interaction ends is just as important as what happens during it.</p>
+    <p>Throughout this learning path, you will explore ways to extend the value of your student interactions through intentional follow-ups, personalized check-ins, and unscheduled calls. The goal is to help students maintain or regain momentum while supporting their ability to navigate their learning experiences independently.</p>
+  </section>
+  <div class="overview-grid">
+    <section class="overview-panel">
+      <div class="panel-heading"><h2>Duration</h2></div>
+      <div class="duration-body">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div class="duration-value">7.25</div>
+        <div class="duration-unit">Estimated hours</div>
+        <div class="duration-period">Over an <strong>8-week period</strong></div>
+      </div>
+    </section>
+    <section class="overview-panel">
+      <div class="panel-heading"><h2>Learning Objectives</h2></div>
+      <ul class="objectives">
+        <li>Identify opportunities for continued support during and after student interactions.</li>
+        <li>Develop personalized follow-up communications that build upon previous coaching experiences.</li>
+        <li>Facilitate brief, unscheduled check-in calls that promote continued engagement.</li>
+        <li>Understand how to use progressive narratives and intentional rebooking language.</li>
+      </ul>
+    </section>
+  </div>
+  <section class="card">
+    <h2 class="section-heading">Learning Path Activities</h2>
+    <p>Complete the following five steps in order. Each activity builds on concepts introduced in the previous steps, moving from understanding student momentum to applying intentional follow-up practices in your own coaching.</p>
+    <ol class="activity-list">
+      <li class="activity">
+        <div class="step-number" aria-hidden="true">1</div>
+        <div>
+          <div class="activity-type">Video</div>
+          <h3>Understanding Student Momentum</h3>
+          <p>Explore the difference between creating and sustaining momentum, the forgetting curve, the intention-action gap, and the role of connection and belonging in continued student progress.</p>
+        </div>
+        <div class="activity-time"><strong>30 min</strong><span>Estimated time</span></div>
+      </li>
+      <li class="activity">
+        <div class="step-number" aria-hidden="true">2</div>
+        <div>
+          <div class="activity-type">Live Workshop</div>
+          <h3>Securing a Follow-Up</h3>
+          <p>Participate in a workshop exploring strategies for encouraging continued engagement during appointments and live events, including progressive narratives and intentional rebooking language.</p>
+        </div>
+        <div class="activity-time"><strong>1.5 hr</strong><span>Estimated time</span></div>
+      </li>
+      <li class="activity">
+        <div class="step-number" aria-hidden="true">3</div>
+        <div>
+          <div class="activity-type">Reading Lesson</div>
+          <h3>Different Types of Student Contact</h3>
+          <p>Identify the purposes of different types of student contact and explore opportunities to initiate meaningful interactions, including during open appointment or available support time.</p>
+        </div>
+        <div class="activity-time"><strong>1 hr</strong><span>Estimated time</span></div>
+      </li>
+      <li class="activity">
+        <div class="step-number" aria-hidden="true">4</div>
+        <div>
+          <div class="activity-type">Call Analysis &amp; Email Draft</div>
+          <h3>Personalized Check-Ins</h3>
+          <p>Listen to a coaching call, capture meaningful details that could support future interactions, and draft a personalized check-in email as though two weeks have passed. Download and submit your responses in the corresponding assignment.</p>
+        </div>
+        <div class="activity-time"><strong>2 hr</strong><span>Estimated time</span></div>
+      </li>
+      <li class="activity">
+        <div class="step-number" aria-hidden="true">5</div>
+        <div>
+          <div class="activity-type">Reading &amp; Check-In Calls</div>
+          <h3>Unscheduled Check-In Calls</h3>
+          <p>Explore a possible structure for unscheduled check-in calls, initiate calls with students you have previously supported, and complete the accompanying call log assignment.</p>
+        </div>
+        <div class="activity-time"><strong>2.25 hr</strong><span>Estimated time</span></div>
+      </li>
+    </ol>
+    <div class="total"><span>Total Estimated Time Commitment</span><span>7.25 hours</span></div>
+  </section>
+  <section class="card">
+    <h2 class="section-heading">Additional Things to Know</h2>
+    <div class="guidance">
+      <h3>Required Assignment</h3>
+      <p>If you have been added to this learning path, your leadership has assigned it as a required development activity.</p>
+    </div>
+    <div class="guidance">
+      <h3>Complete in Order</h3>
+      <p>Complete each step before moving on to the next. Watch the introductory video and participate in the workshop before moving on to the reading lessons and application activities. Complete the Personalized Check-Ins activity and its corresponding assignment before beginning Unscheduled Check-In Calls. Review the call guidance before completing the call log assignment.</p>
+    </div>
+    <div class="guidance">
+      <h3>Prioritize Direct-Leader Tasks</h3>
+      <p>Tasks assigned by your direct leader take priority over Development Program learning path activities. Plan your learning path work around those responsibilities.</p>
+    </div>
+  </section>
+</main>
+<footer>Peer Navigator Development Program &bull; Advanced Level &bull; Sustaining Student Momentum</footer>
+</body>
+</html>
