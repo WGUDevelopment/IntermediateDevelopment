@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1: Understanding Student Momentum | Sustaining Student Momentum</title>
+<style>
+:root {
+  --navy: #003057;
+  --dark-navy: #00213f;
+  --blue: #0070F0;
+  --lime: #A4D65E;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f0f5fc;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 Arial, Helvetica, sans-serif;
+}
+header {
+  background: linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf);
+  color: white;
+  padding: 38px 28px;
+  border-bottom: 5px solid var(--lime);
+}
+.header-inner { max-width: 1100px; margin: auto; }
+.eyebrow {
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+header h1 { font-size: clamp(28px,4vw,36px); line-height: 1.25; margin: 0 0 14px; }
+header p { color: #e1ecfa; max-width: 850px; font-size: 17px; margin: 0; }
+.lesson-badge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 30px;
+  background: rgba(255,255,255,.10);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+main { max-width: 1150px; margin: auto; padding: 28px 24px 36px; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(0,48,87,.05);
+}
+h2 { color: var(--navy); font-size: 23px; line-height: 1.3; margin: 0 0 16px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.section-heading { display: flex; align-items: center; gap: 12px; }
+.section-heading::before {
+  content: "";
+  width: 5px;
+  height: 25px;
+  border-radius: 4px;
+  background: var(--lime);
+  flex-shrink: 0;
+}
+/* VIDEO TOPIC CARDS */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.topic-card {
+  background: #f8fbff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+}
+.topic-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e2efff;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+.topic-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.topic-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.topic-card h3 {
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+.topic-card p { font-size: 15px; line-height: 1.6; margin: 0; }
+/* VIDEO */
+.video-card { border-top: 5px solid var(--blue); }
+.video-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: var(--dark-navy);
+  margin-top: 22px;
+}
+.video-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.video-fallback span { color: var(--muted); font-size: 14px; flex: 1 1 230px; }
+.link-button {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--navy);
+  color: white;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.link-button:hover { background: #0057bd; }
+.link-button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 20px 25px; }
+@media (max-width: 800px) {
+  .topic-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  main { padding: 20px 14px; }
+  header { padding: 30px 22px; }
+  .card { padding: 20px; }
+  .topic-card { padding: 18px; }
+}
+@media (max-width: 520px) {
+  .topic-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Advanced Level &bull; Sustaining Student Momentum</div>
+    <h1>Step 1: Understanding Student Momentum</h1>
+    <p>Explore what influences student momentum and how intentional connections beyond individual coaching interactions can support continued progress.</p>
+    <span class="lesson-badge">VIDEO LESSON</span>
+  </div>
+</header>
+<main>
+  <!-- VIDEO OVERVIEW -->
+  <section class="card">
+    <h2 class="section-heading">What You'll Explore</h2>
+    <p>Throughout this video, we will explore six concepts that influence our ability to help students sustain momentum.</p>
+    <div class="topic-grid">
+      <article class="topic-card">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <div class="topic-label">Part 1</div>
+        <h3>Creating vs. Sustaining Momentum</h3>
+        <p>Recognize the difference between helping students gain momentum and helping them maintain or regain it beyond a single coaching interaction.</p>
+      </article>
+      <article class="topic-card">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M5 5c1 6 3 9 7 11s6 2 9 2"/></svg></div>
+        <div class="topic-label">Part 2</div>
+        <h3>The Forgetting Curve</h3>
+        <p>Explore how forgetting can affect independent application of new strategies and how timely follow-ups create opportunities to revisit learning.</p>
+      </article>
+      <article class="topic-card">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h7a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h8"/></svg></div>
+        <div class="topic-label">Part 3</div>
+        <h3>Beyond the Coaching Session</h3>
+        <p>Consider what happens when students independently apply the strategies explored during coaching and why a successful session does not guarantee successful follow-through.</p>
+      </article>
+      <article class="topic-card">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h6m6 0h6m-4-4 4 4-4 4M10 5l4 14"/></svg></div>
+        <div class="topic-label">Part 4</div>
+        <h3>The Intention-Action Gap</h3>
+        <p>Understand why genuine motivation and the intention to follow through do not always translate into action, and approach setbacks with curiosity.</p>
+      </article>
+      <article class="topic-card">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-6 4 3 7-8M15 5h5v5"/><path d="M9 3v3m-1.5-1.5h3"/></svg></div>
+        <div class="topic-label">Part 5</div>
+        <h3>Barriers to Student Momentum</h3>
+        <p>Explore how competing priorities, frustration, and fluctuating motivation can interact to disrupt progress, and how timely check-ins can help students reflect and adjust.</p>
+      </article>
+      <article class="topic-card">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"/></svg></div>
+        <div class="topic-label">Part 6</div>
+        <h3>Connection &amp; Belonging</h3>
+        <p>Recognize how continued, meaningful connections can reinforce students' sense of belonging and help them feel supported throughout their online learning experience.</p>
+      </article>
+    </div>
+  </section>
+  <!-- PANOPTO VIDEO -->
+  <section class="card video-card">
+    <h2 class="section-heading">Understanding Student Momentum</h2>
+    <p>Watch the following video as you consider opportunities to sustain momentum with students you have previously supported.</p>
+    <iframe
+      class="video-frame"
+      title="Understanding Student Momentum video"
+      src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=10b82e26-09c7-4230-84f9-b51a011a2a69&amp;autoplay=false&amp;offerviewer=true"
+      allow="autoplay; fullscreen"
+      allowfullscreen
+      loading="lazy"></iframe>
+    <div class="video-fallback">
+      <span>If the video does not load within this page, open it in a separate tab and sign in with your WGU account if prompted.</span>
+      <a class="link-button" href="https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=10b82e26-09c7-4230-84f9-b51a011a2a69" target="_blank" rel="noopener noreferrer">Open Video in Panopto &#8599;</a>
+    </div>
+  </section>
+</main>
+<footer>Peer Navigator Development Program &bull; Advanced Level &bull; Sustaining Student Momentum</footer>
+</body>
+</html>
