@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 4: Personalized Check-Ins | Sustaining Student Momentum</title>
+<style>
+:root {
+  --navy: #003057;
+  --dark-navy: #00213f;
+  --blue: #0070F0;
+  --lime: #A4D65E;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f0f5fc;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 Arial, Helvetica, sans-serif; }
+header { background: linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf); color: white; padding: 38px 28px; border-bottom: 5px solid var(--lime); }
+.header-inner { max-width: 1100px; margin: auto; }
+.eyebrow { color: var(--lime); font-size: 12px; font-weight: bold; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 10px; }
+header h1 { font-size: clamp(28px,4vw,36px); line-height: 1.25; margin: 0 0 14px; }
+header p { color: #e1ecfa; max-width: 850px; margin: 0; font-size: 17px; }
+.lesson-badge { display: inline-block; margin-top: 20px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 30px; background: rgba(255,255,255,.10); font-size: 12px; font-weight: bold; letter-spacing: .5px; }
+main { max-width: 1150px; margin: auto; padding: 28px 24px 36px; }
+.card { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 28px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(0,48,87,.05); }
+h2 { color: var(--navy); font-size: 23px; line-height: 1.3; margin: 0 0 18px; }
+h3 { color: var(--navy); font-size: 19px; line-height: 1.4; margin: 0 0 12px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.section-heading { display: flex; align-items: center; gap: 12px; }
+.section-heading::before { content: ""; width: 5px; height: 25px; border-radius: 4px; background: var(--lime); flex-shrink: 0; }
+.callout { background: #edf5ff; border-left: 5px solid var(--blue); border-radius: 0 10px 10px 0; padding: 20px 22px; margin-top: 22px; }
+.green-callout { background: #f1f8e8; border-left: 5px solid var(--lime); border-radius: 0 10px 10px 0; padding: 20px 22px; margin-top: 22px; }
+.callout strong, .green-callout strong { color: var(--navy); }
+/* SIDE-BY-SIDE EMAIL EXAMPLES */
+.comparison-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 22px; }
+.comparison-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fafcff; }
+.comparison-header { padding: 16px 20px; background: #e6edf5; border-bottom: 4px solid #b8c8db; }
+.comparison-header h3 { margin: 0; font-size: 18px; }
+.intentional .comparison-header { background: var(--navy); border-bottom-color: var(--lime); }
+.intentional .comparison-header h3 { color: white; }
+.comparison-body { padding: 22px; }
+.email-example { background: white; border: 1px solid var(--line); border-radius: 9px; padding: 18px; margin-bottom: 16px; font-size: 15px; }
+.email-subject { color: var(--navy); font-weight: bold; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+.example-note { color: var(--muted); font-size: 14px; }
+/* THREE PRACTICES */
+.practice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 20px; }
+.practice { background: #f8fbff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 11px; padding: 20px; }
+.practice-number { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: white; display: grid; place-items: center; font-weight: bold; margin-bottom: 12px; }
+.practice h3 { font-size: 17px; }
+.practice p { font-size: 15px; }
+.practice .phrase { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; color: var(--navy); font-style: italic; }
+/* NOTEBOOK */
+.notebook { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px; align-items: start; margin-top: 20px; }
+.notebook ul { margin: 0; padding-left: 22px; }
+.notebook li { margin-bottom: 8px; }
+.notebook li::marker { color: #0058b8; }
+.note-example { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #f8fbff; }
+.note-header { background: var(--navy); color: white; padding: 14px 18px; border-bottom: 4px solid var(--lime); font-weight: bold; }
+.note-row { padding: 11px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.note-row:last-child { border-bottom: 0; }
+.note-row strong { display: block; color: var(--navy); }
+/* RECORDING */
+.recording-card { border-top: 5px solid var(--blue); }
+.recording-frame { width: 100%; height: 410px; border: 1px solid var(--line); border-radius: 10px; background: #f8fbff; display: block; margin-top: 20px; }
+.recording-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.recording-fallback span { color: var(--muted); font-size: 14px; flex: 1 1 230px; }
+.link-button { display: inline-block; text-decoration: none; background: var(--navy); color: white; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: bold; }
+.link-button:hover { background: #0057bd; }
+/* RESPONSE ACTIVITY */
+.activity-banner { background: linear-gradient(120deg,var(--dark-navy),var(--navy)); border-bottom: 4px solid var(--lime); border-radius: 11px; padding: 20px 22px; color: white; margin-bottom: 24px; }
+.activity-banner h3 { color: white; margin: 0 0 7px; }
+.activity-banner p { color: #e1ecfa; }
+.response-block { margin: 0 0 24px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.response-heading { background: #edf4fc; padding: 16px 20px; display: flex; gap: 12px; align-items: center; }
+.response-heading .practice-number { flex: 0 0 32px; margin: 0; }
+.response-heading h3 { margin: 0; }
+.response-body { padding: 22px; }
+.response-body ul { padding-left: 22px; margin: 0 0 18px; }
+.response-body li { margin-bottom: 6px; }
+.response-body li::marker { color: #0058b8; }
+label { display: block; font-size: 14px; font-weight: bold; color: var(--navy); margin: 0 0 8px; }
+textarea { display: block; width: 100%; min-height: 235px; resize: vertical; padding: 15px 17px; border: 1px solid #b8c8db; border-radius: 9px; font: inherit; color: var(--ink); background: white; line-height: 1.65; }
+textarea:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+textarea::placeholder { color: #627187; }
+.download-panel { border: 1px solid var(--line); border-left: 5px solid var(--lime); background: #f1f8e8; padding: 22px; border-radius: 10px; }
+.download-panel h3 { margin-bottom: 8px; }
+.download-button { display: block; width: 100%; max-width: 420px; margin: 20px auto 0; padding: 15px 22px; background: var(--navy); color: white; border: 0; border-radius: 9px; font: inherit; font-weight: bold; cursor: pointer; }
+.download-button:hover { background: #0057bd; }
+.download-button:focus-visible, .link-button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.download-status { margin: 12px 0 0; font-size: 14px; text-align: center; color: #216b39; }
+.download-status.error { color: #9c2626; }
+.download-status:empty { margin: 0; }
+.small-note { color: var(--muted); font-size: 13px; margin-top: 12px; text-align: center; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 20px 25px; }
+@media(max-width: 800px) {
+  .comparison-grid,.practice-grid,.notebook { grid-template-columns: 1fr; }
+  main { padding: 20px 14px; }
+  header { padding: 30px 22px; }
+  .card { padding: 20px; }
+  .recording-frame { height: 330px; }
+  .response-body { padding: 16px; }
+  .response-heading { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Advanced Level &bull; Sustaining Student Momentum</div>
+    <h1>Step 4: Personalized Check-Ins</h1>
+    <p>Strengthen connection and sustain student momentum through thoughtful, intentional follow-up communication.</p>
+    <span class="lesson-badge">READING &amp; APPLICATION ACTIVITY</span>
+  </div>
+</header>
+<main>
+  <!-- READING LESSON -->
+  <section class="card">
+    <h2 class="section-heading">Moving Beyond Generic Check-Ins</h2>
+    <p>Think about a time someone remembered something you shared in an earlier conversation. Perhaps they asked how a goal was coming along, remembered a challenge you were navigating, or followed up on something you were excited about. The fact that they remembered may have made you feel seen, valued, and supported.</p>
+    <p>As Peer Navigators, we have opportunities to create that same experience for students. A generic check-in communicates that support is available. An intentional, personalized check-in communicates something more: that we were listening, that we remember the student's experience, and that we are interested in their continued progress.</p>
+    <p>Consider the difference between these two emails. Both offer support, but notice how the second creates a more meaningful opportunity for the student to reconnect.</p>
+    <div class="comparison-grid">
+      <article class="comparison-card">
+        <div class="comparison-header"><h3>Generic Check-In</h3></div>
+        <div class="comparison-body">
+          <div class="email-example">
+            <div class="email-subject">Subject: Checking in</div>
+            <p>Hi Taylor,</p>
+            <p>I just wanted to check in and see how things are going with your course. Let me know if you need anything or would like to meet again.</p>
+            <p>Have a great week!<br>Your Peer Navigator</p>
+          </div>
+          <p class="example-note">Friendly and supportive, but it could have been sent to almost any student. It does not acknowledge anything specific from the previous conversation.</p>
+        </div>
+      </article>
+      <article class="comparison-card intentional">
+        <div class="comparison-header"><h3>Intentional, Personalized Check-In</h3></div>
+        <div class="comparison-body">
+          <div class="email-example">
+            <div class="email-subject">Subject: How are your evening study sessions going?</div>
+            <p>Hi Taylor,</p>
+            <p>I remember you were planning to try shorter evening study sessions after work. I was thinking about our conversation and wondered how that routine has been working for you.</p>
+            <p>Have you noticed anything that makes it easier to get started? I'd love to hear how things are going whenever you have a chance.</p>
+            <p>I'm here if you ever want to talk through what is or isn't working.</p>
+            <p>Your Peer Navigator</p>
+          </div>
+          <p class="example-note">References a specific goal, invites reflection, and communicates availability without making the student feel obligated to respond or book another appointment.</p>
+        </div>
+      </article>
+    </div>
+    <div class="green-callout"><strong>A personalized email does not have to be long.</strong> It simply needs to communicate that there is a reason you are reaching out to this particular student.</div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">What Makes a Check-In Intentional?</h2>
+    <p>When drafting a check-in, think about how your message might help a student feel connected to their progress and supported in their next steps.</p>
+    <div class="practice-grid">
+      <article class="practice">
+        <div class="practice-number">1</div>
+        <h3>Reference Previous Conversations</h3>
+        <p>Recall a goal, strategy, challenge, milestone, or other relevant detail the student previously shared. This shows that the conversation mattered beyond the appointment itself.</p>
+        <p class="phrase">“You mentioned that you were hoping to finish your study guide before the weekend. I was wondering how that went.”</p>
+      </article>
+      <article class="practice">
+        <div class="practice-number">2</div>
+        <h3>Provide Opportunities for Reflection</h3>
+        <p>Invite students to consider their own experience, recognize progress, or identify what they are learning about themselves. A thoughtful question can open the door to a meaningful conversation.</p>
+        <p class="phrase">“What have you noticed about your study routine since we last talked?”</p>
+      </article>
+      <article class="practice">
+        <div class="practice-number">3</div>
+        <h3>Communicate Availability Without Pressure</h3>
+        <p>Remind students that you are available to support them while allowing them to decide if, when, and how they want to reconnect. Avoid making the message feel like another task they need to complete.</p>
+        <p class="phrase">“If you ever want to explore what is working or talk through a new challenge, I would love to reconnect.”</p>
+      </article>
+    </div>
+    <div class="callout">
+      <h3>Not Every Email Needs a Resource or Booking Link</h3>
+      <p>It is natural to want to provide resources, strategies, or appointment links whenever we contact students. But a check-in does not always need to include extensive information or a call to action.</p>
+      <p>Sometimes, simply demonstrating that someone remembers the student and cares about their progress is valuable on its own. A short, genuine message can reinforce a sense of connection and belonging without placing additional expectations on the student.</p>
+      <p>Include a resource or booking link when it genuinely supports the purpose of the interaction, not simply because you feel an email should contain one.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">Using OneNote to Remember Meaningful Details</h2>
+    <p>We meet with a lot of students. Even when we are fully engaged during each conversation, it can be difficult to remember the specific details, goals, and commitments of every student several weeks later.</p>
+    <p>Consider maintaining a OneNote notebook in an approved WGU work environment to capture brief, relevant details that will help you personalize future interactions. This is not about recording everything a student tells you. It is about remembering the things that may matter when you reconnect.</p>
+    <div class="notebook">
+      <div>
+        <h3>What Might You Capture?</h3>
+        <ul>
+          <li>A goal or commitment the student established.</li>
+          <li>A strategy they planned to try.</li>
+          <li>An upcoming assessment or meaningful milestone.</li>
+          <li>A challenge or barrier relevant to their coaching goal.</li>
+          <li>A strength, accomplishment, or success they shared.</li>
+          <li>A specific question you might ask when checking in.</li>
+        </ul>
+      </div>
+      <div class="note-example">
+        <div class="note-header">Example: Brief Follow-Up Notes</div>
+        <div class="note-row"><strong>Student reference</strong> Taylor (fictional example)</div>
+        <div class="note-row"><strong>Goal</strong> Complete three shorter study sessions each week.</div>
+        <div class="note-row"><strong>Strategy</strong> Try 25-minute study sessions after work.</div>
+        <div class="note-row"><strong>Barrier</strong> Difficulty getting started after a long workday.</div>
+        <div class="note-row"><strong>Future check-in</strong> Ask how the evening routine is working and what has helped them get started.</div>
+      </div>
+    </div>
+    <div class="green-callout"><strong>Keep it simple and intentional.</strong> Use only approved tools and follow student privacy and documentation requirements. Capture the minimum information necessary for the coaching purpose; these reminders should not replace required student notes.</div>
+  </section>
+
+  <!-- RECORDING -->
+  <section class="card recording-card">
+    <h2 class="section-heading">Listen to a Coaching Conversation</h2>
+    <p>As you listen to the call recording below, imagine that you are the Peer Navigator conducting the session. Pay attention not only to what is happening in the moment, but also to details that might help you reconnect with the student in a meaningful way in the future.</p>
+    <p>Listen for goals, commitments, challenges, milestones, and anything else that could help you write a personalized check-in. You can take notes in the first response field below while listening or immediately after the recording.</p>
+    <!-- Replace this iframe source with a Panopto embed URL if needed. -->
+    <iframe class="recording-frame" title="Coaching call recording" src="https://westerngovernorsuniversity.sharepoint.com/:u:/s/PeerLeadership/IQDfmTtsfRCbSZN7cPI43O6QASd_WJdoj_WBwqvwAbN5pE0?e=RYFrHq" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+    <div class="recording-fallback">
+      <span>If the recording does not load within this page, open it in a separate tab and sign in with your WGU account if prompted.</span>
+      <a class="link-button" href="https://westerngovernorsuniversity.sharepoint.com/:u:/s/PeerLeadership/IQDfmTtsfRCbSZN7cPI43O6QASd_WJdoj_WBwqvwAbN5pE0?e=RYFrHq" target="_blank" rel="noopener noreferrer">Open Call Recording &#8599;</a>
+    </div>
+  </section>
+
+  <!-- APPLICATION ACTIVITY -->
+  <section class="card">
+    <h2 class="section-heading">Application Activity</h2>
+    <div class="activity-banner">
+      <h3>From Listening to Personalized Connection</h3>
+      <p>Complete both parts of the activity using the coaching conversation you just listened to. When you are finished, download your responses and upload the document to the assignment on the next page.</p>
+    </div>
+    <form id="responseForm">
+      <article class="response-block">
+        <div class="response-heading"><div class="practice-number">1</div><h3>Capture Meaningful Student Details</h3></div>
+        <div class="response-body">
+          <p>Imagine you are the Peer Navigator in the recording. During or immediately following the call, capture the specific details you would want to remember for future student interactions.</p>
+          <p>These should be brief, usable notes rather than a summary of the entire conversation. Consider what the student shared about their goals, planned actions, experiences, challenges, and progress.</p>
+          <label for="studentNotes">Your Notes</label>
+          <textarea id="studentNotes" name="studentNotes" required placeholder="Capture specific details from the call that could help you personalize a future check-in..."></textarea>
+        </div>
+      </article>
+      <article class="response-block">
+        <div class="response-heading"><div class="practice-number">2</div><h3>Draft a Personalized Check-In Email</h3></div>
+        <div class="response-body">
+          <p>Imagine it has been two weeks since you had this conversation with the student. Using the notes you captured in Part 1, draft a check-in email that communicates your genuine interest in the student's continued progress.</p>
+          <p>As you write, consider whether your email:</p>
+          <ul>
+            <li>References meaningful details from the previous interaction.</li>
+            <li>Provides an opportunity for the student to reflect on their experience or progress.</li>
+            <li>Communicates availability without creating pressure to respond or rebook.</li>
+            <li>Feels natural, supportive, and specific to this student.</li>
+          </ul>
+          <p>You do not need to include resources or a booking link unless they serve a meaningful purpose in your email.</p>
+          <label for="checkInEmail">Your Personalized Email</label>
+          <textarea id="checkInEmail" name="checkInEmail" required placeholder="Subject:&#10;&#10;Hi ..."></textarea>
+        </div>
+      </article>
+      <div class="download-panel">
+        <h3>Download Your Responses</h3>
+        <p>Once both sections are complete, select the button below to download a Word document containing your notes and personalized check-in email. Upload that document to the assignment on the next page.</p>
+        <button type="submit" class="download-button">Download Responses (.docx)</button>
+        <p id="downloadStatus" class="download-status" role="status" aria-live="polite"></p>
+        <p class="small-note">Responses are not sent or saved by this page. Download your work before leaving or refreshing.</p>
+      </div>
+    </form>
+  </section>
+</main>
+<footer>Peer Navigator Development Program &bull; Advanced Level &bull; Sustaining Student Momentum</footer>
+<script>
+/* The Word document is built locally in the browser, without external libraries. */
+const encoder = new TextEncoder();
+function xmlEscape(value) {
+  return String(value)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+function wordParagraph(text, kind = "body") {
+  const formats = {
+    title: { size: 40, color: "003057", bold: true, before: 0, after: 120, keep: true },
+    subtitle: { size: 22, color: "52657D", bold: false, before: 0, after: 260, keep: true },
+    heading: { size: 28, color: "003057", bold: true, before: 300, after: 140, keep: true },
+    body: { size: 22, color: "243247", bold: false, before: 0, after: 100, keep: false }
+  };
+  const f = formats[kind];
+  const runs = String(text).split("\t").map((part, i) => `${i ? "<w:tab/>" : ""}<w:t xml:space="preserve">${xmlEscape(part)}</w:t>`).join("");
+  return `<w:p><w:pPr>${f.keep ? "<w:keepNext/>" : ""}<w:spacing w:before="${f.before}" w:after="${f.after}" w:line="290" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${f.bold ? "<w:b/>" : ""}<w:color w:val="${f.color}"/><w:sz w:val="${f.size}"/></w:rPr>${runs}</w:r></w:p>`;
+}
+function responseParagraphs(text) {
+  return text.replace(/\r\n?/g, "\n").split("\n").map(line => wordParagraph(line)).join("");
+}
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function zipStore(files) {
+  const chunks = [], directory = [];
+  let offset = 0, directorySize = 0;
+  for (const [name, content] of Object.entries(files)) {
+    const fileName = encoder.encode(name), bytes = encoder.encode(content), crc = crc32(bytes);
+    const local = new Uint8Array(30 + fileName.length), l = new DataView(local.buffer);
+    l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true);
+    l.setUint16(12, 33, true); l.setUint32(14, crc, true);
+    l.setUint32(18, bytes.length, true); l.setUint32(22, bytes.length, true);
+    l.setUint16(26, fileName.length, true); local.set(fileName, 30);
+    chunks.push(local, bytes);
+    const central = new Uint8Array(46 + fileName.length), c = new DataView(central.buffer);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true);
+    c.setUint16(14, 33, true); c.setUint32(16, crc, true);
+    c.setUint32(20, bytes.length, true); c.setUint32(24, bytes.length, true);
+    c.setUint16(28, fileName.length, true); c.setUint32(42, offset, true); central.set(fileName, 46);
+    directory.push(central); directorySize += central.length; offset += local.length + bytes.length;
+  }
+  const end = new Uint8Array(22), e = new DataView(end.buffer);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, directory.length, true); e.setUint16(10, directory.length, true);
+  e.setUint32(12, directorySize, true); e.setUint32(16, offset, true);
+  return new Blob([...chunks, ...directory, end], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+}
+function buildWordDocument(notes, email) {
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+${wordParagraph("Personalized Check-Ins", "title")}
+${wordParagraph("Peer Navigator Development Program | Advanced Level | Sustaining Student Momentum", "subtitle")}
+${wordParagraph("Part 1: Student Notes", "heading")}
+${responseParagraphs(notes)}
+${wordParagraph("Part 2: Personalized Check-In Email", "heading")}
+${responseParagraphs(email)}
+<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>
+</w:body></w:document>`;
+  return zipStore({
+    "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`,
+    "_rels/.rels": `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
+    "word/document.xml": doc
+  });
+}
+const form = document.getElementById("responseForm");
+const status = document.getElementById("downloadStatus");
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const notesField = document.getElementById("studentNotes");
+  const emailField = document.getElementById("checkInEmail");
+  const notes = notesField.value.trim(), email = emailField.value.trim();
+  status.className = "download-status";
+  if (!notes || !email) {
+    status.classList.add("error");
+    status.textContent = "Please complete both response sections before downloading.";
+    (!notes ? notesField : emailField).focus();
+    return;
+  }
+  try {
+    const file = buildWordDocument(notes, email);
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url; link.download = "Personalized-Check-Ins-Responses.docx";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    status.textContent = "Your download has been started. Locate the Word document in your downloads and upload it to the assignment on the next page.";
+  } catch (error) {
+    status.classList.add("error");
+    status.textContent = "The document could not be created. Please copy your responses before leaving this page and try again.";
+    console.error(error);
+  }
+});
+</script>
+</body>
+</html>
