@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 3: Contributing to Team Culture | Becoming a Peer Leader</title>
+<style>
+:root {
+  --navy: #003057;
+  --dark-navy: #00213f;
+  --blue: #0070F0;
+  --lime: #A4D65E;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f0f5fc;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 Arial, Helvetica, sans-serif; }
+header { background: linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf); color: white; padding: 38px 28px; border-bottom: 5px solid var(--lime); }
+.header-inner { max-width: 1100px; margin: auto; }
+.eyebrow { color: var(--lime); font-size: 12px; font-weight: bold; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 10px; }
+header h1 { font-size: clamp(28px,4vw,36px); line-height: 1.25; margin: 0 0 14px; }
+header p { color: #e1ecfa; max-width: 850px; margin: 0; font-size: 17px; }
+.lesson-badge { display: inline-block; margin-top: 20px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 30px; background: rgba(255,255,255,.10); font-size: 12px; font-weight: bold; letter-spacing: .5px; }
+main { max-width: 1150px; margin: auto; padding: 28px 24px 36px; }
+.card { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 28px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(0,48,87,.05); }
+h2 { color: var(--navy); font-size: 23px; line-height: 1.3; margin: 0 0 18px; }
+h3 { color: var(--navy); font-size: 19px; line-height: 1.4; margin: 0 0 10px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.section-heading { display: flex; align-items: center; gap: 12px; }
+.section-heading::before { content: ""; width: 5px; height: 25px; border-radius: 4px; background: var(--lime); flex-shrink: 0; }
+.callout { background: #edf5ff; border-left: 5px solid var(--blue); border-radius: 0 10px 10px 0; padding: 20px 22px; margin-top: 22px; }
+.green-callout { background: #f1f8e8; border-left: 5px solid var(--lime); border-radius: 0 10px 10px 0; padding: 20px 22px; margin-top: 22px; }
+.callout strong,.green-callout strong { color: var(--navy); }
+/* ILLUSTRATIVE CHAT EXAMPLES */
+.chat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 24px 0; }
+.chat-card { border: 1px solid var(--line); border-radius: 12px; background: #f8fbff; overflow: hidden; min-width: 0; }
+.chat-header { background: #e6edf5; color: var(--navy); border-bottom: 4px solid #b8c8db; font-size: 16px; font-weight: bold; padding: 14px 20px; }
+.chat-card.connected .chat-header { background: var(--navy); color: white; border-bottom-color: var(--lime); }
+.chat-body { padding: 20px; }
+.chat-message { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+.avatar { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 50%; background: #dce9f8; color: var(--navy); font-size: 12px; font-weight: bold; }
+.avatar.peer { background: #e5f1d5; }
+.chat-name { font-size: 12px; color: var(--muted); font-weight: bold; margin-bottom: 5px; }
+.chat-bubble { padding: 12px 14px; border-radius: 0 10px 10px 10px; background: white; border: 1px solid var(--line); font-size: 14px; }
+.chat-empty { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 14px; font-style: italic; }
+.chat-caption { padding: 13px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+/* READING CONTENT */
+.behavior-list { display: grid; gap: 16px; margin-top: 22px; }
+.behavior { display: flex; align-items: flex-start; gap: 18px; background: #f8fbff; border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: 11px; padding: 22px; }
+.behavior:nth-child(even) { background: #f1f7fc; border-left-color: var(--lime); }
+.symbol { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; background: #e2efff; border-radius: 11px; color: var(--navy); }
+.behavior:nth-child(even) .symbol { background: #e7f2d9; }
+.symbol svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.behavior-content { min-width: 0; flex: 1; }
+.behavior-content p { margin: 0; }
+/* POSTING ACTIVITY */
+.activity-banner { background: linear-gradient(120deg,var(--dark-navy),var(--navy)); color: white; border-radius: 12px; border-bottom: 5px solid var(--lime); padding: 26px; margin-bottom: 24px; }
+.activity-banner h2 { color: white; margin-bottom: 10px; }
+.activity-banner p { color: #e1ecfa; }
+.activity-label { color: var(--lime); text-transform: uppercase; font-size: 12px; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 8px; }
+.post-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 22px 0; }
+.post-card { min-width: 0; border: 1px solid var(--line); border-top: 4px solid var(--blue); background: #f8fbff; border-radius: 11px; padding: 20px; }
+.post-card .symbol { margin-bottom: 14px; }
+.post-card h3 { font-size: 18px; }
+.post-card p { font-size: 15px; }
+.post-example { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; color: var(--navy); font-style: italic; }
+.example-label { display: block; color: #0058b8; font-size: 11px; font-weight: bold; letter-spacing: .8px; text-transform: uppercase; font-style: normal; margin-bottom: 5px; }
+.instructions { display: grid; gap: 14px; list-style: none; margin: 20px 0 0; padding: 0; }
+.instructions li { display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--line); background: #f8fbff; border-radius: 10px; padding: 17px; }
+.step-number { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; background: var(--navy); color: white; display: grid; place-items: center; font-weight: bold; }
+.instructions h3 { font-size: 17px; margin-bottom: 4px; }
+.instructions p { margin: 0; }
+/* TRANSITION */
+.next-activity { background: linear-gradient(120deg,var(--dark-navy),var(--navy)); color: white; border-radius: 14px; padding: 30px; border-bottom: 5px solid var(--lime); }
+.next-activity h2 { color: white; }
+.next-activity p { color: #e1ecfa; }
+.next-direction { display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 18px 20px; margin-top: 20px; }
+.next-arrow { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; background: var(--lime); color: var(--dark-navy); border-radius: 50%; font-size: 24px; font-weight: bold; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 20px 25px; }
+@media (max-width: 900px) { .post-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 650px) { .chat-grid,.post-grid { grid-template-columns: 1fr; } main { padding: 20px 14px; } header { padding: 30px 22px; } .card,.activity-banner,.next-activity { padding: 20px; } .behavior { flex-direction: column; gap: 12px; padding: 18px; } .next-direction { padding: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Advanced Level &bull; Becoming a Peer Leader</div>
+    <h1>Step 3: Contributing to Team Culture</h1>
+    <p>Recognize how intentional communication, meaningful participation, and everyday interactions can create a more connected and supportive Peer Navigator team.</p>
+    <span class="lesson-badge">READING &amp; APPLICATION ACTIVITY</span>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2 class="section-heading">Creating a Sense of Belonging in a Remote Team</h2>
+    <p>Working remotely offers many benefits, but it can also make it difficult for newer peer interns to develop a sense of belonging. We do not have the same opportunities for spontaneous conversations, informal introductions, or everyday interactions that might naturally occur in a shared office. Many of our opportunities to develop relationships with one another happen through Teams chats, channels, and virtual meetings.</p>
+    <p>Imagine being a brand-new peer intern, posting something in a team group chat, and receiving no response. Even if everyone is simply busy, you might begin to wonder whether your contribution was valuable, whether you fit in with the team, or whether you should participate in future conversations.</p>
+    <p>Now imagine how that experience might feel if even one experienced peer intern acknowledged your message, responded to your question, or invited you into a conversation.</p>
+    <div class="chat-grid">
+      <article class="chat-card">
+        <div class="chat-header">When a contribution goes unnoticed</div>
+        <div class="chat-body">
+          <div class="chat-message"><div class="avatar" aria-hidden="true">NI</div><div><div class="chat-name">New Peer Intern</div><div class="chat-bubble">I facilitated my first live event today! I was pretty nervous, but it went better than I expected.</div></div></div>
+          <div class="chat-empty">No responses yet...</div>
+          <div class="chat-caption">The intern may be less comfortable sharing future experiences, even when the silence was unintentional.</div>
+        </div>
+      </article>
+      <article class="chat-card connected">
+        <div class="chat-header">When someone creates connection</div>
+        <div class="chat-body">
+          <div class="chat-message"><div class="avatar" aria-hidden="true">NI</div><div><div class="chat-name">New Peer Intern</div><div class="chat-bubble">I facilitated my first live event today! I was pretty nervous, but it went better than I expected.</div></div></div>
+          <div class="chat-message"><div class="avatar peer" aria-hidden="true">PN</div><div><div class="chat-name">Fellow Peer Navigator</div><div class="chat-bubble">That's exciting! I remember how nervous I was for my first event, too. What went particularly well for you?</div></div></div>
+          <div class="chat-caption">A simple response acknowledges the accomplishment and opens the door to a meaningful conversation.</div>
+        </div>
+      </article>
+    </div>
+    <div class="green-callout"><strong>Experienced peer interns can significantly influence the experience of newer team members.</strong> Creating a welcoming environment does not require a formal leadership role or a significant time commitment. Often, it begins with small, intentional interactions that help others feel included.</div>
+  </section>
+  <section class="card">
+    <h2 class="section-heading">Everyday Opportunities to Strengthen Team Culture</h2>
+    <p>Team culture is shaped by the behaviors we demonstrate repeatedly, not just by organized team-building activities. Consider how the following practices can influence the experiences of your colleagues.</p>
+    <div class="behavior-list">
+      <article class="behavior"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2"/></svg></div><div class="behavior-content"><h3>Creating a Sense of Belonging</h3><p>Be intentional about connecting with colleagues outside of the group of peers you already know well. Welcome newer interns into conversations, acknowledge their contributions, and show interest in their experiences. Small interactions can make the role feel less isolating and more enjoyable, particularly for those who are still finding their place on the team.</p></div></article>
+      <article class="behavior"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 1-8 8 8 8 0 0 1-3-.6L3 20l1.8-5A8 8 0 1 1 20 10zM9 8a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg></div><div class="behavior-content"><h3>Responding When Peers Ask Questions</h3><p>When a peer asks a question in Teams, consider whether you have knowledge or experience that could be helpful. Rather than assuming someone else will respond, contribute when you are available. You do not need to have the entire answer; sharing an approved resource, offering a relevant perspective, or helping the intern identify who to contact can make a difference. A responsive team encourages people to continue asking questions.</p></div></article>
+      <article class="behavior"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H3v2a5 5 0 0 0 5 5m8-7h5v2a5 5 0 0 1-5 5M12 13v5M7 21h10M9 18h6"/></svg></div><div class="behavior-content"><h3>Celebrating Team Members' Accomplishments</h3><p>Take time to recognize the progress and accomplishments other peer interns share, including the smaller wins that might otherwise go unnoticed. A genuine congratulations, a thoughtful reaction, or a question about what contributed to their success can help reinforce a culture of encouragement rather than competition. When we celebrate one another, individual successes become opportunities for collective connection and learning.</p></div></article>
+      <article class="behavior"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div><div class="behavior-content"><h3>Normalizing Vulnerability and Uncertainty</h3><p>Be willing to acknowledge when you are unsure about something, share a challenge you are navigating, or describe a mistake and what you learned from it. Respond to others' uncertainty with patience and curiosity rather than judgment. When experienced interns demonstrate that they are still learning, they can help newer colleagues feel safer asking questions, discussing challenges, and seeking support.</p></div></article>
+      <article class="behavior"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h15v11H9l-5 4v-4H3zM10 18h6l4 3v-3h1V8M7 8h7m-7 3h4"/></svg></div><div class="behavior-content"><h3>Initiating Conversations</h3><p>A connected team does not develop if everyone waits for someone else to initiate a conversation. Consider starting a discussion in the Team Breakroom channel, asking peers about their experiences, or inviting others to share their perspectives. Conversations do not always need to be about coaching; appropriate informal conversations can help us get to know one another and make the remote work environment feel more connected.</p></div></article>
+      <article class="behavior"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 21h6m-5-3v3m4-3v3"/></svg></div><div class="behavior-content"><h3>Creating Opportunities for Informal Knowledge Sharing</h3><p>Not every learning opportunity needs to come from a formal training or workshop. A brief Teams post about a strategy you discovered, a question that worked particularly well, or an adjustment you made to a live event can provide valuable insights for your peers. By sharing what we learn through everyday experiences, we create more opportunities to learn from one another and strengthen our collective coaching practices.</p></div></article>
+      <article class="behavior"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 9v5m0 3h.01"/></svg></div><div class="behavior-content"><h3>Recognizing the Influence of Humor and Negativity</h3><p>Humor can strengthen relationships, but jokes at someone else's expense, sarcasm that is easily misunderstood in writing, or repeated negative commentary can unintentionally influence how others experience the team. This is especially important when newer interns are forming their initial impressions of the role. It is okay to acknowledge frustrations and raise legitimate concerns. As a peer leader, consider whether your response encourages constructive discussion, supports others, or contributes to a pattern of unproductive complaining. When appropriate, help connect peers with the right person to address their concerns.</p></div></article>
+    </div>
+    <div class="callout"><strong>Participation does not mean being available at every moment.</strong> Continue to prioritize student interactions and assigned responsibilities. When you have appropriate time to engage, be intentional about how your contributions can positively influence the team.</div>
+  </section>
+  <section class="card">
+    <div class="activity-banner">
+      <div class="activity-label">Application Activity</div>
+      <h2>Strengthening Our Peer Community</h2>
+      <p>Put peer leadership into practice by initiating a meaningful conversation or sharing something of value with your fellow Peer Navigators in the Team Breakroom channel.</p>
+    </div>
+    <h2 class="section-heading">Choose a Type of Post</h2>
+    <p>Select one of the following six options for your post. Choose something that reflects your own experiences or interests and creates an opportunity for knowledge sharing, encouragement, or connection.</p>
+    <div class="post-grid">
+      <article class="post-card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 21h6"/></svg></div><h3>Share a Coaching Tip</h3><p>Share something you have discovered that has improved your coaching practices. Explain how it has helped you and invite others to share approaches that work for them.</p><p class="post-example"><span class="example-label">Example starter</span>“One small change I've made to my coaching sessions that has made a difference is...”</p></article>
+      <article class="post-card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H3v2a5 5 0 0 0 5 5m8-7h5v2a5 5 0 0 1-5 5M12 13v5M7 21h10M9 18h6"/></svg></div><h3>Celebrate a Win</h3><p>Share a meaningful coaching accomplishment and what contributed to it. Help others see what they might take away from your experience.</p><p class="post-example"><span class="example-label">Example starter</span>“I had a coaching win this week that reminded me how valuable it can be to...”</p></article>
+      <article class="post-card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 9 9M3 5v7h7m-1 2 3 3 5-6"/></svg></div><h3>Share a Lesson Learned</h3><p>Describe a mistake or challenge you encountered and what you learned from it. Share how that experience influenced your approach.</p><p class="post-example"><span class="example-label">Example starter</span>“Something I used to struggle with as a Peer Navigator was... Here's what I've learned.”</p></article>
+      <article class="post-card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h15v11H9l-5 4v-4H3zM10 18h6l4 3v-3h1V8M7 8h7m-7 3h4"/></svg></div><h3>Start a Conversation</h3><p>Ask a question that encourages peers to share experiences, strategies, or perspectives. Choose a topic that others can meaningfully contribute to.</p><p class="post-example"><span class="example-label">Example starter</span>“What's one coaching strategy you wish you had discovered earlier?”</p></article>
+      <article class="post-card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div><h3>Recognize a Peer</h3><p>Acknowledge something another peer intern has done that positively influenced you. Be specific about what they did and why it mattered.</p><p class="post-example"><span class="example-label">Example starter</span>“I wanted to recognize a fellow Peer Navigator for sharing something that helped me...”</p></article>
+      <article class="post-card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 2h2a3 3 0 0 1 0 6h-2M3 22h17M8 2v3m5-3v3"/></svg></div><h3>Create Connection</h3><p>Initiate a conversation that helps team members get to know one another. Choose an inclusive, appropriate topic that does not require others to share personal information.</p><p class="post-example"><span class="example-label">Example starter</span>“What's a hobby, small daily routine, or fun interest that you've been enjoying lately?”</p></article>
+    </div>
+    <div class="green-callout"><strong>Make your post authentic.</strong> The examples above are starting points, not scripts to copy. Your contribution does not need to be long or formal. Focus on creating something meaningful, and avoid including student-identifying details or other confidential information.</div>
+  </section>
+  <section class="card">
+    <h2 class="section-heading">Assignment Instructions</h2>
+    <ol class="instructions">
+      <li><div class="step-number" aria-hidden="true">1</div><div><h3>Select your post topic</h3><p>Choose one of the six post options above and consider what you would like to contribute to the peer community.</p></div></li>
+      <li><div class="step-number" aria-hidden="true">2</div><div><h3>Create your post</h3><p>Navigate to the <strong>Team Breakroom</strong> channel in Microsoft Teams and publish your own meaningful post. Use a conversational tone and make it relevant to your fellow Peer Navigators.</p></div></li>
+      <li><div class="step-number" aria-hidden="true">3</div><div><h3>Stay engaged with the conversation</h3><p>If other peer interns respond to your post, respond back! Acknowledge their contributions, ask follow-up questions when appropriate, and help the conversation continue naturally. The goal is not simply to publish a message, but to create opportunities for connection.</p></div></li>
+      <li><div class="step-number" aria-hidden="true">4</div><div><h3>Copy the link to your post</h3><p>Open the More options (&hellip;) menu on your published Teams post and select the option to copy its link. Make sure you copy the link to your specific post, not the link to the entire Team Breakroom channel.</p></div></li>
+    </ol>
+  </section>
+  <section class="next-activity">
+    <div class="activity-label">Coming Up Next</div>
+    <h2 class="section-heading">Submit Your Team Breakroom Post</h2>
+    <p>Once you have published your post and copied its link, you are ready to submit your assignment. You do not need to wait for others to respond before submitting; continue to engage with any responses you receive afterward.</p>
+    <div class="next-direction"><div class="next-arrow" aria-hidden="true">&rarr;</div><strong>Move forward to the next page and submit the link to your Team Breakroom post.</strong></div>
+  </section>
+</main>
+<footer>Peer Navigator Development Program &bull; Advanced Level &bull; Becoming a Peer Leader</footer>
+</body>
+</html>
