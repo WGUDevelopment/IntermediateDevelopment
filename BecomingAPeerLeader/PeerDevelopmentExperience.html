@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer Development Experience | Becoming a Peer Leader</title>
+<style>
+:root {
+  --navy: #003057;
+  --dark-navy: #00213f;
+  --blue: #0070F0;
+  --lime: #A4D65E;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f0f5fc;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 Arial, Helvetica, sans-serif; }
+header { background: linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf); color: white; padding: 38px 28px; border-bottom: 5px solid var(--lime); }
+.header-inner { max-width: 1100px; margin: auto; }
+.eyebrow { color: var(--lime); font-size: 12px; font-weight: bold; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 10px; }
+header h1 { font-size: clamp(28px,4vw,36px); line-height: 1.25; margin: 0 0 14px; }
+header p { color: #e1ecfa; max-width: 850px; margin: 0; font-size: 17px; }
+.lesson-badge { display: inline-block; margin-top: 20px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 30px; background: rgba(255,255,255,.10); font-size: 12px; font-weight: bold; letter-spacing: .5px; }
+main { max-width: 1150px; margin: auto; padding: 28px 24px 36px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 15px; padding: 28px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(0,48,87,.05); }
+h2 { color: var(--navy); font-size: 23px; line-height: 1.3; margin: 0 0 18px; }
+h3 { color: var(--navy); font-size: 20px; line-height: 1.4; margin: 0 0 12px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.section-heading { display: flex; align-items: center; gap: 12px; }
+.section-heading::before { content: ""; width: 5px; height: 25px; border-radius: 4px; background: var(--lime); flex-shrink: 0; }
+.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+.stat { background: #f8fbff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 11px; padding: 20px 12px; text-align: center; }
+.stat strong { display: block; color: var(--navy); font-size: 30px; line-height: 1.2; margin-bottom: 6px; }
+.stat span { color: var(--muted); font-size: 14px; }
+.callout { background: #edf5ff; border-left: 5px solid var(--blue); border-radius: 0 10px 10px 0; padding: 20px 22px; margin-top: 22px; }
+.callout strong { color: var(--navy); }
+.preparation { margin: 0; padding-left: 22px; }
+.preparation li { margin-bottom: 10px; }
+.preparation li:last-child { margin-bottom: 0; }
+li::marker { color: #0058b8; }
+/* Four-week meeting guide */
+.timeline { position: relative; margin-top: 26px; }
+.timeline::before { content: ""; position: absolute; top: 26px; bottom: 26px; left: 23px; width: 3px; background: #dce8f6; }
+.meeting { display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: start; gap: 20px; position: relative; margin-bottom: 24px; }
+.meeting:last-child { margin-bottom: 0; }
+.week-number { display: grid; place-items: center; position: relative; z-index: 1; width: 48px; height: 48px; border: 4px solid #e5effa; background: var(--navy); color: white; border-radius: 50%; font-size: 19px; font-weight: bold; }
+.meeting-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #f8fbff; }
+.meeting-header { background: linear-gradient(120deg,var(--dark-navy),var(--navy)); color: white; padding: 20px 24px; border-bottom: 4px solid var(--lime); }
+.meeting-label { color: var(--lime); font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 7px; }
+.meeting-header h3 { color: white; margin: 0; font-size: 22px; line-height: 1.3; }
+.meeting-body { padding: 24px; }
+.mini-heading { color: var(--navy); font-size: 15px; font-weight: bold; margin: 0 0 8px; }
+.purpose { padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.purpose p { margin: 0; }
+.meeting-body ul { padding-left: 22px; margin: 0 0 20px; }
+.meeting-body li { margin-bottom: 7px; }
+.outcome { background: #f1f8e8; border-left: 4px solid var(--lime); border-radius: 0 8px 8px 0; padding: 15px 18px; }
+.outcome strong { display: block; color: var(--navy); margin-bottom: 5px; font-size: 14px; }
+.outcome p { margin: 0; }
+.example { background: white; border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 0 0 20px; font-style: italic; }
+.example span { display: block; color: #0058b8; font-size: 11px; font-style: normal; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 7px; }
+/* Request form */
+.request-card { border-top: 5px solid var(--blue); }
+.request-form { max-width: 560px; margin: 24px auto 0; }
+label { display: block; color: var(--navy); font-size: 14px; font-weight: bold; margin-bottom: 8px; }
+input { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #b8c8db; border-radius: 8px; font: inherit; color: var(--ink); background: white; }
+input:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+.request-button { display: block; width: 100%; margin-top: 18px; background: var(--navy); color: white; border: 0; border-radius: 9px; padding: 15px 22px; font: inherit; font-weight: bold; cursor: pointer; }
+.request-button:hover { background: #0057bd; }
+.request-button:disabled { opacity: .65; cursor: not-allowed; }
+.request-button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.request-note { color: var(--muted); font-size: 13px; text-align: center; margin: 12px 0 0; }
+.status:empty { margin: 0; padding: 0; }
+.status { border-radius: 9px; }
+.status.success,.status.error { margin-top: 18px; padding: 16px 18px; }
+.status.success { background: #eaf6ed; color: #216b39; border: 1px solid #acd7b6; }
+.status.error { background: #fff1f1; color: #9c2626; border: 1px solid #e7baba; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 20px 25px; }
+@media(max-width: 700px) {
+  main { padding: 20px 14px; }
+  header { padding: 30px 22px; }
+  .card { padding: 20px; }
+  .meeting { grid-template-columns: 36px minmax(0,1fr); gap: 12px; }
+  .week-number { width: 36px; height: 36px; font-size: 15px; }
+  .timeline::before { left: 17px; }
+  .meeting-header,.meeting-body { padding: 17px; }
+  .meeting-header h3 { font-size: 19px; }
+  .stats { gap: 8px; }
+  .stat { padding: 15px 6px; }
+  .stat strong { font-size: 24px; }
+  .stat span { font-size: 12px; }
+}
+@media(max-width: 380px) { .stats { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Advanced Level &bull; Becoming a Peer Leader</div>
+    <h1>Peer Development Experience</h1>
+    <p>Put peer leadership into practice by building a connection, sharing your experience, and supporting the development of a fellow Peer Navigator.</p>
+    <span class="lesson-badge">COLLABORATIVE DEVELOPMENT ACTIVITY</span>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2 class="section-heading">About the Peer Development Experience</h2>
+    <p>This experience gives you a genuine opportunity to contribute to another peer intern's development while providing a Foundational-level intern with additional connection, encouragement, and support.</p>
+    <p>You will be paired with a peer intern who is currently in the Foundational level of the Development Program. Throughout four weekly meetings, you will get to know your buddy, explore their individual needs, share relevant knowledge and strategies, and create opportunities for collaborative learning and growth.</p>
+    <div class="stats">
+      <div class="stat"><strong>4</strong><span>Weekly meetings</span></div>
+      <div class="stat"><strong>30 min</strong><span>Per meeting</span></div>
+      <div class="stat"><strong>2 hrs</strong><span>Total meeting time</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="section-heading">Your Role Throughout the Experience</h2>
+    <p>The structure for each meeting is provided below, but it is your responsibility to come prepared, guide the conversation, and facilitate the experience. The possible discussion topics and activities are intended to provide direction, not serve as a script you must follow word for word. Adapt your approach to your buddy's needs and interests.</p>
+    <ul class="preparation">
+      <li><strong>Come prepared:</strong> Review the purpose of the meeting, identify questions you might ask, and prepare any strategies, resources, or activities you plan to share.</li>
+      <li><strong>Lead the conversation:</strong> Take initiative in opening the meeting, guiding the discussion, and creating opportunities for meaningful participation.</li>
+      <li><strong>Remain responsive:</strong> Listen to your buddy and adapt the meeting to what would be most valuable to them.</li>
+      <li><strong>Follow through:</strong> Remember what you discussed and build upon it in the next meeting.</li>
+    </ul>
+    <div class="callout"><strong>Leadership will not be present during these meetings.</strong> This is an opportunity to independently demonstrate the behaviors you have explored throughout this learning path. Lead by example, model effective coaching practices, and approach your buddy as a supportive colleague rather than a supervisor or evaluator. Refer questions about formal expectations or performance to the appropriate leader.</div>
+  </section>
+  <section class="card">
+    <h2 class="section-heading">Your Four-Week Meeting Guide</h2>
+    <p>Each meeting builds upon the previous one. Use the desired outcome to guide your preparation and consider how the experience can be tailored to your buddy.</p>
+    <div class="timeline">
+      <article class="meeting">
+        <div class="week-number" aria-hidden="true">1</div>
+        <div class="meeting-card">
+          <div class="meeting-header"><div class="meeting-label">Week 1 &bull; 30 minutes</div><h3>Building Connection &amp; Discovering Needs</h3></div>
+          <div class="meeting-body">
+            <div class="purpose"><h4 class="mini-heading">Purpose</h4><p>Establish a relationship and understand the Foundational intern's current experiences.</p></div>
+            <h4 class="mini-heading">Possible Discussion Topics</h4>
+            <ul>
+              <li>Get to know one another.</li>
+              <li>Explore how the intern has been adjusting to the role, if they are new.</li>
+              <li>Discuss what they enjoy about coaching.</li>
+              <li>Explore areas where they feel confident or uncertain.</li>
+              <li>Identify challenges they have encountered.</li>
+            </ul>
+            <div class="outcome"><strong>Desired Outcome</strong><p>Identify one or two areas your buddy would like to explore throughout the remaining meetings.</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="meeting">
+        <div class="week-number" aria-hidden="true">2</div>
+        <div class="meeting-card">
+          <div class="meeting-header"><div class="meeting-label">Week 2 &bull; 30 minutes</div><h3>Sharing Knowledge &amp; Strategies</h3></div>
+          <div class="meeting-body">
+            <div class="purpose"><h4 class="mini-heading">Purpose</h4><p>Share practical strategies and experiences that address your buddy's identified needs.</p></div>
+            <h4 class="mini-heading">Possible Activities</h4>
+            <ul>
+              <li>Demonstrate two of your favorite coaching or study strategies.</li>
+              <li>Share approaches to navigating challenging coaching situations.</li>
+              <li>Walk through a useful resource or session-planning technique.</li>
+              <li>Use I Do, We Do, You Do to practice a strategy together.</li>
+            </ul>
+            <div class="outcome"><strong>Desired Outcome</strong><p>Your buddy identifies something they would like to try in their own coaching practices before the next meeting.</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="meeting">
+        <div class="week-number" aria-hidden="true">3</div>
+        <div class="meeting-card">
+          <div class="meeting-header"><div class="meeting-label">Week 3 &bull; 30 minutes</div><h3>Collaborative Practice</h3></div>
+          <div class="meeting-body">
+            <div class="purpose"><h4 class="mini-heading">Purpose</h4><p>Create a supportive space to practice skills, discuss challenges, and develop confidence.</p></div>
+            <h4 class="mini-heading">Possible Activities</h4>
+            <ul>
+              <li>Discuss how the strategy from Meeting 2 has been working. Explore what your buddy noticed, what went well, and what they might adjust.</li>
+              <li>Facilitate a short, informal mock session that provides an opportunity to practice a skill or strategy relevant to your buddy's needs.</li>
+            </ul>
+            <div class="outcome"><strong>Desired Outcome</strong><p>Your buddy gains additional confidence in applying coaching skills and navigating situations that previously felt challenging.</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="meeting">
+        <div class="week-number" aria-hidden="true">4</div>
+        <div class="meeting-card">
+          <div class="meeting-header"><div class="meeting-label">Week 4 &bull; 30 minutes</div><h3>Recognizing Growth &amp; Moving Forward</h3></div>
+          <div class="meeting-body">
+            <div class="purpose"><h4 class="mini-heading">Purpose</h4><p>Reflect on progress, celebrate growth, and establish opportunities for continued development.</p></div>
+            <h4 class="mini-heading">Possible Discussion Topics</h4>
+            <ul>
+              <li>Revisit the concerns discussed in Meeting 1.</li>
+              <li>Explore what has changed over the past month.</li>
+              <li>Celebrate accomplishments and increased confidence.</li>
+              <li>Identify strategies your buddy intends to continue using.</li>
+              <li>Discuss remaining areas of opportunity.</li>
+              <li>Encourage continued connection beyond the formal buddy experience.</li>
+            </ul>
+            <div class="example"><span>Example Closing Language</span>“This is our last official meeting, but that doesn't mean we have to stop connecting. I've really enjoyed getting to know you, and I'm here if you ever want to talk through a challenge, exchange ideas, or just share how things are going.”</div>
+            <div class="outcome"><strong>Desired Outcome</strong><p>Both interns recognize what they gained from the experience and identify opportunities for continued growth.</p></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="card request-card">
+    <h2 class="section-heading">Request Your Peer Development Experience</h2>
+    <p>When you are ready to begin, submit a request below. Development Program leadership will coordinate your pairing with a Foundational-level peer intern and communicate the information you need to begin your four-week experience.</p>
+    <p>Once you have been paired, review the meeting guide and prepare for your first conversation.</p>
+    <form id="requestForm" class="request-form">
+      <label for="internName">Full Name</label>
+      <input id="internName" name="internName" type="text" autocomplete="name" maxlength="150" placeholder="Enter your full name" required>
+      <button id="requestButton" class="request-button" type="submit">Request Peer Development Experience</button>
+      <p class="request-note">Please submit your request only once.</p>
+      <div id="statusMessage" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+    </form>
+  </section>
+</main>
+<footer>Peer Navigator Development Program &bull; Advanced Level &bull; Becoming a Peer Leader</footer>
+<script>
+/* Replace this placeholder with the deployed Cloudflare Worker URL. */
+const WEBHOOK_URL = "https://peer-development-experience.breanna-evenson.workers.dev/";
+const form = document.getElementById("requestForm");
+const nameInput = document.getElementById("internName");
+const button = document.getElementById("requestButton");
+const statusMessage = document.getElementById("statusMessage");
+function showStatus(type, message) {
+  statusMessage.className = "status " + type;
+  statusMessage.textContent = message;
+}
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  if (button.disabled) return;
+  const name = nameInput.value.trim();
+  statusMessage.className = "status";
+  statusMessage.textContent = "";
+  if (!name || name.length > 150) {
+    showStatus("error", "Please enter your full name.");
+    nameInput.focus();
+    return;
+  }
+  if (WEBHOOK_URL === "YOUR_CLOUDFLARE_WORKER_URL") {
+    showStatus("error", "The request service is not yet configured. Please contact Development Program leadership.");
+    return;
+  }
+  button.disabled = true;
+  nameInput.readOnly = true;
+  button.textContent = "Submitting Request...";
+  const payload = {
+    name: name,
+    developmentLevel: "Advanced",
+    learningPath: "Becoming a Peer Leader",
+    activity: "Peer Development Experience",
+    requestType: "Set Up Buddy Experience",
+    message: name + " has requested to begin the Peer Development Experience.",
+    submittedAt: new Date().toISOString()
+  };
+  try {
+    const response = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) throw new Error("Request failed.");
+    const result = await response.json();
+    if (result.success !== true) throw new Error("Request was not confirmed.");
+    showStatus("success", "Your request has been successfully submitted! Please watch for pairing information from Development Program leadership.");
+    button.textContent = "Request Submitted";
+  } catch (error) {
+    showStatus("error", "We were unable to confirm your request. Please contact Development Program leadership before submitting another request.");
+    button.disabled = false;
+    nameInput.readOnly = false;
+    button.textContent = "Request Peer Development Experience";
+  }
+});
+</script>
+</body>
+</html>
