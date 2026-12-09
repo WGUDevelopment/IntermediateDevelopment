@@ -1,0 +1,873 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 4: Supporting the Development of Others</title>
+
+<style>
+:root {
+  --navy: #003057;
+  --dark-navy: #00213f;
+  --blue: #0070F0;
+  --lime: #A4D65E;
+  --ink: #243247;
+  --muted: #627187;
+  --line: #dce4ee;
+  --bg: #f0f5fc;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+
+header {
+  background: linear-gradient(
+    120deg,
+    var(--dark-navy),
+    var(--navy) 65%,
+    #005aaf
+  );
+  color: white;
+  padding: 38px 28px;
+  border-bottom: 5px solid var(--lime);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+
+header p {
+  color: #e1ecfa;
+  max-width: 850px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.lesson-badge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 30px;
+  background: rgba(255,255,255,.10);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+/* MAIN LAYOUT */
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 28px 24px 36px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(0,48,87,.05);
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-heading::before {
+  content: "";
+  width: 5px;
+  height: 25px;
+  border-radius: 4px;
+  background: var(--lime);
+  flex-shrink: 0;
+}
+
+/* CALLOUTS */
+
+.callout {
+  background: #edf5ff;
+  border-left: 5px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  padding: 20px 22px;
+  margin-top: 22px;
+}
+
+.green-callout {
+  background: #f1f8e8;
+  border-left: 5px solid var(--lime);
+  border-radius: 0 10px 10px 0;
+  padding: 20px 22px;
+  margin-top: 22px;
+}
+
+.callout strong,
+.green-callout strong {
+  color: var(--navy);
+}
+
+/* COMPARISON EXAMPLES */
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.comparison-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fbff;
+}
+
+.comparison-header {
+  background: #e6edf5;
+  padding: 17px 20px;
+  border-bottom: 4px solid #b8c8db;
+}
+
+.comparison-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.supportive .comparison-header {
+  background: var(--navy);
+  border-bottom-color: var(--lime);
+}
+
+.supportive .comparison-header h3 {
+  color: white;
+}
+
+.comparison-body {
+  padding: 22px;
+}
+
+.dialogue {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.dialogue-label {
+  display: block;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 6px;
+}
+
+.dialogue p {
+  font-style: italic;
+}
+
+.example-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* TRANSFERABLE COACHING SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.skill-card {
+  background: #f8fbff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 11px;
+  padding: 22px;
+}
+
+.skill-icon {
+  width: 44px;
+  height: 44px;
+  background: #e2efff;
+  color: var(--navy);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.skill-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skill-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.skill-card p {
+  font-size: 15px;
+}
+
+.skill-example {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 14px;
+  color: var(--navy);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* NEXT ACTIVITY */
+
+.next-activity {
+  background: linear-gradient(
+    120deg,
+    var(--dark-navy),
+    var(--navy)
+  );
+  color: white;
+  border-radius: 14px;
+  padding: 30px;
+  margin-bottom: 24px;
+  border-bottom: 5px solid var(--lime);
+}
+
+.next-label {
+  display: inline-block;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.next-activity h2 {
+  color: white;
+}
+
+.next-activity p {
+  color: #e1ecfa;
+}
+
+.next-direction {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-top: 22px;
+}
+
+.next-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--lime);
+  color: var(--dark-navy);
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 20px 25px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+
+  .comparison-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 20px 14px;
+  }
+
+  header {
+    padding: 30px 22px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .next-activity {
+    padding: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="eyebrow">
+      Advanced Level &bull; Becoming a Peer Leader
+    </div>
+
+    <h1>Step 4: Supporting the Development of Others</h1>
+
+    <p>
+      Utilize your knowledge, experiences, and existing
+      coaching skills to contribute to the confidence
+      and development of fellow Peer Navigators.
+    </p>
+
+    <span class="lesson-badge">
+      READING LESSON
+    </span>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- INTRODUCTION -->
+
+  <section class="card">
+
+    <h2 class="section-heading">
+      Supporting Another Peer Navigator
+    </h2>
+
+    <p>
+      As you have developed in your role as a Peer Navigator,
+      you have likely discovered strategies that work well
+      for you, developed approaches to navigating challenging
+      coaching situations, and gained confidence in areas
+      where you once felt uncertain. These experiences
+      provide you with valuable knowledge that you can
+      share with other peer interns.
+    </p>
+
+    <p>
+      However, effectively supporting the development of
+      another peer intern involves more than sharing what
+      you know. It involves understanding their experiences,
+      recognizing their individual needs, and creating
+      opportunities for them to make their own discoveries.
+    </p>
+
+    <p>
+      Before offering a strategy or sharing an experience,
+      take time to understand what the other intern is
+      navigating. What have they already tried? Where do
+      they feel confident? What would they find helpful?
+      Understanding their perspective allows you to be more
+      intentional about the support you provide.
+    </p>
+
+    <div class="callout">
+
+      <strong>
+        Supporting someone's development does not mean
+        taking responsibility for their development.
+      </strong>
+
+      <p>
+        Your role as a peer leader is to share knowledge,
+        encourage growth, create opportunities for learning,
+        and help others develop confidence in their own
+        abilities.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- INDIVIDUAL DIFFERENCES -->
+
+  <section class="card">
+
+    <h2 class="section-heading">
+      What Works for You May Not Work for Everyone
+    </h2>
+
+    <p>
+      As experienced coaches, it can be easy to assume that
+      the approaches that have been successful for us will
+      also be successful for other Peer Navigators. When
+      someone describes a challenge that we have previously
+      encountered, our first instinct may be to immediately
+      share the solution that worked for us.
+    </p>
+
+    <p>
+      While sharing your experiences can be incredibly
+      valuable, remember that we all bring different
+      personalities, strengths, perspectives, and experiences
+      into our coaching interactions. Two Peer Navigators
+      can approach the same situation differently and both
+      facilitate effective coaching experiences.
+    </p>
+
+    <p>
+      Consider the following example. A newer peer intern
+      shares that they have been struggling to encourage
+      student participation during live events.
+    </p>
+
+    <div class="comparison-grid">
+
+      <article class="comparison-card">
+
+        <div class="comparison-header">
+          <h3>Assuming Your Approach Is the Solution</h3>
+        </div>
+
+        <div class="comparison-body">
+
+          <div class="dialogue">
+
+            <span class="dialogue-label">
+              Experienced Peer Navigator
+            </span>
+
+            <p>
+              "You should start using polls throughout your
+              events. That's what I do, and it works really
+              well. I would just start adding more polls
+              to your presentations."
+            </p>
+
+          </div>
+
+          <p class="example-note">
+            Although this recommendation may be helpful,
+            the experienced intern has not explored the
+            situation or considered whether this approach
+            aligns with the other intern's needs.
+          </p>
+
+        </div>
+
+      </article>
+
+      <article class="comparison-card supportive">
+
+        <div class="comparison-header">
+          <h3>Exploring Before Sharing</h3>
+        </div>
+
+        <div class="comparison-body">
+
+          <div class="dialogue">
+
+            <span class="dialogue-label">
+              Experienced Peer Navigator
+            </span>
+
+            <p>
+              "I've definitely experienced that before.
+              What have you noticed about participation
+              during your events? Are there certain
+              activities that seem to get more responses
+              than others?"
+            </p>
+
+            <p>
+              "Something that has helped me is incorporating
+              polls at certain points throughout my events.
+              Would you like to explore what that could
+              look like in one of yours?"
+            </p>
+
+          </div>
+
+          <p class="example-note">
+            This approach creates opportunities for
+            reflection before introducing a possible
+            strategy and invites the intern to consider
+            how they might adapt it to their own events.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="green-callout">
+
+      <strong>
+        Share your experiences as possibilities,
+        not prescriptions.
+      </strong>
+
+      <p>
+        The goal is not to develop Peer Navigators who coach
+        exactly like you. It is to help others discover
+        effective approaches that align with their individual
+        strengths and coaching style while remaining within
+        departmental expectations.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- TRANSFERABLE SKILLS -->
+
+  <section class="card">
+
+    <h2 class="section-heading">
+      You Already Have Many of the Skills You Need
+    </h2>
+
+    <p>
+      Throughout your development as a Peer Navigator,
+      you have been building skills that help students
+      reflect, learn, overcome challenges, and develop
+      confidence. Many of those same skills can be
+      transferred into conversations with your colleagues.
+    </p>
+
+    <div class="skills-grid">
+
+      <!-- ACTIVE LISTENING -->
+
+      <article class="skill-card">
+
+        <div class="skill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+            <path d="M3 13h3a2 2 0 0 1 2 2v3
+                     a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <path d="M21 13h-3a2 2 0 0 0-2 2v3
+                     a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/>
+          </svg>
+        </div>
+
+        <h3>Active Listening</h3>
+
+        <p>
+          Listen to understand the other intern's experiences,
+          concerns, and perceptions rather than simply
+          listening for an opportunity to share advice.
+        </p>
+
+        <div class="skill-example">
+          "It sounds like you feel comfortable preparing
+          for your appointments, but navigating unexpected
+          questions has been a little more challenging."
+        </div>
+
+      </article>
+
+      <!-- POWERFUL QUESTIONS -->
+
+      <article class="skill-card">
+
+        <div class="skill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.1 9a3 3 0 0 1 5.8 1
+                     c0 2-3 3-3 4"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </div>
+
+        <h3>Powerful Questions</h3>
+
+        <p>
+          Encourage your peers to reflect on their experiences,
+          recognize their strengths, and explore possible
+          solutions before immediately offering your own.
+        </p>
+
+        <div class="skill-example">
+          "What have you noticed about the appointments
+          where you feel most confident?"
+        </div>
+
+      </article>
+
+      <!-- DEMONSTRATION AND PRACTICE -->
+
+      <article class="skill-card">
+
+        <div class="skill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="13" rx="2"/>
+            <path d="M12 16v5"/>
+            <path d="M8 21h8"/>
+            <path d="m10 7 5 3-5 3z"/>
+          </svg>
+        </div>
+
+        <h3>Demonstration &amp; Collaborative Practice</h3>
+
+        <p>
+          Rather than only describing a strategy, consider
+          demonstrating how you use it and creating an
+          opportunity for the other intern to practice
+          or adapt it with your support.
+        </p>
+
+        <div class="skill-example">
+          "Let me show you how I typically introduce this
+          strategy, and then we can practice a couple of
+          different ways you might introduce it."
+        </div>
+
+      </article>
+
+      <!-- AFFIRMATION -->
+
+      <article class="skill-card">
+
+        <div class="skill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4
+                     1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6
+                     l6.2-.9z"/>
+          </svg>
+        </div>
+
+        <h3>Affirmation &amp; Encouragement</h3>
+
+        <p>
+          Help other interns recognize their progress,
+          strengths, and accomplishments through specific,
+          meaningful affirmations. Remember that newer
+          interns may not always recognize their own growth.
+        </p>
+
+        <div class="skill-example">
+          "I really like how you gave the student time to
+          think before asking another question. That created
+          a great opportunity for them to work through it
+          independently."
+        </div>
+
+      </article>
+
+      <!-- GOALS -->
+
+      <article class="skill-card">
+
+        <div class="skill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="12" cy="12" r="1"/>
+          </svg>
+        </div>
+
+        <h3>Goal Setting &amp; Next Steps</h3>
+
+        <p>
+          Help your peers identify meaningful opportunities
+          for growth and determine how they would like to
+          apply what they have learned. Allow them to take
+          ownership of their next steps.
+        </p>
+
+        <div class="skill-example">
+          "Of the approaches we explored today, which
+          one would you be most interested in trying
+          during your upcoming appointments?"
+        </div>
+
+      </article>
+
+      <!-- FOLLOW UP -->
+
+      <article class="skill-card">
+
+        <div class="skill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 7a9 9 0 0 0-15-2L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M4 17a9 9 0 0 0 15 2l2-3"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </div>
+
+        <h3>Intentional Follow-Up</h3>
+
+        <p>
+          Reconnect with your peers after sharing a strategy
+          or discussing a challenge. Explore how things have
+          been going, celebrate progress, and remain open
+          to providing continued support.
+        </p>
+
+        <div class="skill-example">
+          "Last week we talked about a different way to
+          encourage participation during your events.
+          Have you had a chance to experiment with it?"
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="callout">
+
+      <strong>
+        Peer development is a collaborative learning
+        experience.
+      </strong>
+
+      <p>
+        Although you may have more experience in your role,
+        remain open to what another peer intern can teach
+        you. Their questions, perspectives, and approaches
+        may create opportunities for you to reflect on
+        and strengthen your own coaching practices.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- TRANSITION TO BUDDY EXPERIENCE -->
+
+  <section class="next-activity">
+
+    <div class="next-label">
+      Coming Up Next
+    </div>
+
+    <h2 class="section-heading">
+      Putting Peer Leadership into Practice
+    </h2>
+
+    <p>
+      Your next activity will provide an opportunity to
+      apply these concepts through a Peer Development
+      Buddy Experience. You will be paired with a peer
+      intern who is currently participating in the
+      Foundational level of the Development Program.
+    </p>
+
+    <p>
+      Throughout a series of meetings, you will have
+      opportunities to build a connection, learn about
+      their experiences, share relevant knowledge and
+      strategies, and contribute to their continued
+      development.
+    </p>
+
+    <p>
+      Approach this experience as a supportive colleague,
+      not as a supervisor or evaluator. Remain curious
+      about your buddy's experiences, be intentional
+      about the support you provide, and stay open to
+      the learning opportunities this experience may
+      create for you as well.
+    </p>
+
+    <div class="next-direction">
+
+      <div class="next-arrow" aria-hidden="true">
+        &rarr;
+      </div>
+
+      <div>
+        <strong>
+          Move forward to the next page to review the
+          instructions for your Peer Development Buddy
+          Experience.
+        </strong>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Peer Navigator Development Program
+  &bull; Advanced Level
+  &bull; Becoming a Peer Leader
+</footer>
+
+</body>
+</html>
