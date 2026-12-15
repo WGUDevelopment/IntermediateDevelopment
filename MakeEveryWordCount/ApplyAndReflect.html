@@ -62,7 +62,7 @@ code{font-size:18px;letter-spacing:2px;font-weight:bold}
 </div>
 <div class="card act"><h2 class="tag">Apply &amp; Reflect</h2>
 <p>Complete the sorting game below. Drag each phrase into a category or select a phrase and then select a box. Submit your sort to compare your answers to the ones you chose at the beginning of the learning path. Reflect on what changed and download your comparison and reflection.</p>
-<div id="sort9"></div><div id="cmp" aria-live="polite"></div><details id="restore" hidden><summary>Use a Step 1 backup code</summary><label class="q" for="backup">Six-letter code from your baseline download</label><input id="backup" maxlength="6"><div class="row"><button id="load" class="btn alt">Compare with baseline</button></div><div id="check" role="status"></div></details>
+<div id="sort9"></div><div id="cmp" aria-live="polite"></div>
 <label class="q" for="a9">How has this learning path helped your communication as a navigator grow?</label>
 <textarea id="a9" disabled placeholder="Finish the sorting game to unlock your reflection."></textarea>
 <div class="row"><button class="btn" id="b9" disabled>Download comparison and reflection</button></div><div role="status" id="f9"></div></div>
@@ -115,17 +115,12 @@ function finishSort(root,v){
 
 let first=readBaseline(),last='';
 function compare(){
- $('#cmp').innerHTML='<h3>Your growth</h3><p>'+(first?'Step 1: '+score(first)+' of 6. ':'Enter your Step 1 code to compare your choices. ')+'Now: '+score(last)+' of 6.</p><table><thead><tr><th>Phrase</th><th>Step 1</th><th>Now</th><th>Answer</th></tr></thead><tbody>'+PH.map(([t,k],i)=>'<tr><td>'+t+'</td><td>'+(first?label(first[i]):'—')+'</td><td>'+label(last[i])+'</td><td>'+label(k)+'</td></tr>').join('')+'</tbody></table>';
+ $('#cmp').innerHTML='<h3>Your growth</h3><p>'+(first?'Step 1: '+score(first)+' of 6. ':'Step 1 results are unavailable in this browser. ')+'Now: '+score(last)+' of 6.</p><table><thead><tr><th>Phrase</th><th>Step 1</th><th>Now</th><th>Answer</th></tr></thead><tbody>'+PH.map(([t,k],i)=>'<tr><td>'+t+'</td><td>'+(first?label(first[i]):'—')+'</td><td>'+label(last[i])+'</td><td>'+label(k)+'</td></tr>').join('')+'</tbody></table>';
 }
 makeSort($('#sort9'),o=>{
- last=encode(o);$('#sort9').hidden=true;$('#restore').hidden=false;compare();
+ last=encode(o);$('#sort9').hidden=true;compare();
  $('#a9').disabled=false;$('#a9').placeholder='Describe a phrase you would use differently and why.';
 });
-$('#load').onclick=()=>{
- const v=$('#backup').value.trim().toUpperCase();
- if(!valid(v)){$('#check').textContent='Enter the six letters E or I from your Step 1 download.';return}
- first=v;compare();$('#check').textContent='Comparison updated.';
-};
 $('#a9').oninput=e=>$('#b9').disabled=!last||!e.target.value.trim();
 $('#b9').onclick=()=>dl('Step9-Apply-and-Reflect.txt',hdr('Step 9: Apply & Reflect')+'Step 1: '+(first?score(first)+' of 6':'Unavailable')+'\nNow: '+score(last)+' of 6\n\n'+PH.map(([t,k],i)=>t+'\nStep 1: '+(first?label(first[i]):'Unavailable')+' | Now: '+label(last[i])+' | Answer: '+label(k)).join('\n\n')+'\n\nMy reflection\n'+$('#a9').value,'#f9');
 
