@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 7: Move Forward | Make Every Word Count</title><style>
+:root{--navy:#003057;--dark-navy:#00213f;--blue:#0070F0;--lime:#A4D65E;--ink:#243247;--muted:#52647b;--line:#dce4ee;--bg:#f0f5fc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+header{background:linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf);color:white;padding:38px 28px;border-bottom:5px solid var(--lime)}
+.header-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.25;margin:0 0 14px}
+header p{color:#e1ecfa;max-width:850px;font-size:17px;margin:0}
+main{max-width:1150px;margin:auto;padding:28px 24px 36px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:28px;margin-bottom:24px;box-shadow:0 4px 14px rgba(0,48,87,.05)}
+h2{color:var(--navy);font-size:23px;line-height:1.3;margin:0 0 18px}
+h3{color:var(--navy);font-size:18px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 16px}p:last-child{margin-bottom:0}
+.section-heading{display:flex;align-items:center;gap:12px}.section-heading::before{content:"";width:5px;height:25px;border-radius:4px;background:var(--lime);flex-shrink:0}
+
+
+main,.header-inner{max-width:1020px}
+header{padding:30px 0}.header-inner{padding:0 24px}h1{margin:0}
+h2,.tag{font-size:22px;font-weight:bold;display:block;color:var(--navy);border-left:5px solid var(--lime);padding-left:13px;margin:24px 0 14px;line-height:1.3}
+.card>:first-child{margin-top:0}.act{border-top:4px solid var(--blue)}
+.ex,.fb,.ph,.note{border-radius:8px;background:#edf5ff;padding:16px 18px;margin:14px 0;border-left:4px solid var(--blue)}
+.ex.yes,.fb.ok{background:#f0f8e8;border-color:#77aa35}
+.ex.no,.fb.no{background:#fff4ec;border-color:#c05922}
+.ex b,.q,b{color:var(--navy)}
+li+li{margin-top:6px}
+.row,.pool,.drop,.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,input,textarea{font:inherit;line-height:1.45;max-width:100%;color:var(--ink)}
+button{cursor:pointer;border-radius:9px;border:1px solid #a0b7cb;padding:11px 16px;background:white;color:var(--navy);font-weight:600}
+.btn{background:var(--navy);color:white;border-color:var(--navy)}
+.alt{color:var(--navy);background:#eef5ff}
+button:disabled{cursor:default}.btn:disabled{background:#e1e8f0;border-color:#cfdae5;color:#52647b}
+button:enabled:hover{box-shadow:0 0 0 2px var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.q{display:block;font-weight:bold;margin:18px 0 8px}
+textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12px}
+textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
+.hint,.ph{font-size:15px;color:#465970}
+.aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.aud b{flex:none}.aud .ph{margin:0}audio{width:100%;min-width:0}
+h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
+.opt{flex:1 1 160px;text-align:left}
+.sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
+.opt.ok,.chip.ok{background:#eaf6da;border-color:#699933}
+.opt.no,.chip.no{background:#fff0ed;border-color:#bd4e3f}
+.chip.no:before,.opt.no:before{content:"✕  "}.chip.ok:before,.opt.ok:before{content:"✓  "}
+.pool,.drop{padding:12px;min-height:68px;background:#f3f7fd;border:2px dashed #a0b7ce;border-radius:10px;align-content:flex-start}
+.pool:empty{display:none}.bucket{display:flex;flex-direction:column;min-width:0}.bucket h4{margin:0}.drop{flex:1;cursor:pointer}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:15px}.over{background:#dfefcb}
+.chip{text-align:left;font-size:15px;padding:9px 12px}.chip:enabled{cursor:grab}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px;border:1px solid #c8d6e4;text-align:left}th{background:var(--navy);color:white}
+code{font-size:18px;letter-spacing:2px;font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:680px){.header-inner{padding:0 18px}main{padding:16px 10px}.card{padding:18px}.buckets{grid-template-columns:1fr}.aud{display:block}.opts{align-items:stretch}.opt{flex-basis:100%}ul,ol{padding-left:21px}td,th{padding:5px;font-size:14px}}
+</style></head>
+<body><header><div class="header-inner"><p class="eyebrow">Intermediate Level &bull; Make Every Word Count</p><h1>Step 7: Move Forward</h1></div></header>
+<main><div class="card"><p>The last step of AFFIRM is securing a follow-up. Be assertive; word choice matters greatly. Instead of “Do you want to meet again?”, which you’ll rarely get a yes from, give them a reason to meet again:</p>
+<div class="ex yes">“We did XYZ today. You also mentioned that you need some support with [challenge]. We can tackle that the next time we meet. I am available next week Monday, Tuesday, and Wednesday. Which day works best for you?”</div>
+<p>Assume it’s a yes until they say otherwise, and be assertive in live events too. Instead of “Here are our upcoming events,” say “I’d really love to see you in my next event.”</p>
+<p>Be specific: “Sarah and Joe, both of you mentioned that you found some challenges with the motivational theories. In the next event, we’ll be using a Frayer Model to break down the different pieces of each of the theories. Here is the link to enroll in that event.”</p>
+<p>When telling students about the feedback form, don’t just say “Here’s the link to the feedback form” (live events) or “There will be a feedback form link in my FLUP email.” Talk about it like it matters, because it does:</p>
+<div class="ex yes">“It would really mean a lot to me if you filled out the feedback form. Peer navigating exists because of student feedback. Any and all feedback you have is extremely valuable.”</div>
+</div>
+<div class="card act"><h2 class="tag">This or That</h2>
+<p>Five rounds. Choose the phrase that is more powerful in word choice, one that leads to securing a follow-up or emphasizes filling out the feedback form.</p>
+<div id="tt"></div></div>
+<div class="card"><h2>Download your results</h2><p>After finishing all five rounds, download a document with your choices, marked correct or incorrect. Submit it on the next page in Canvas.</p><div class="row"><button class="btn" id="dl7" disabled>Download responses</button></div><div class="hint" id="m7" role="status"></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const hdr=t=>"MAKE EVERY WORD COUNT\n"+t+"\nDate: "+new Date().toLocaleDateString()+"\n"+"=".repeat(50)+"\n\n";
+const mark=ok=>ok?"CORRECT":"INCORRECT";
+const audTxt=r=>r.map(x=>"Set "+x.set+": You chose Recording "+x.chosen+". Correct answer: Recording "+x.correct+". Result: "+mark(x.ok)).join("\n")+"\n\nScore: "+r.filter(x=>x.ok).length+" of "+r.length+"\n";
+
+function dl(file,text,msg){
+ const m=$(msg);
+ try{
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=file;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  m.textContent='Download started. Check your file before leaving this page.';
+ }catch{m.textContent='Download unavailable. Copy your results before leaving.'}
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const LOG={a3:[],a5:[],tt:[],tf:[]};
+$("#dl7").onclick=()=>dl("Step7-This-or-That.txt",hdr("Step 7: This or That")+LOG.tt.map(x=>"Round "+x.n+"\nYour choice: "+x.chosen+"\nMore powerful phrase: "+x.correct+"\nResult: "+mark(x.ok)).join("\n\n")+"\n\nScore: "+LOG.tt.filter(x=>x.ok).length+" of "+LOG.tt.length+"\n","#m7");
+const TT=[
+["We did the Frayer Model today. You also mentioned needing support with motivational theories. We can tackle that the next time we meet. I am available next week Monday, Tuesday, and Wednesday. Which day works best for you?","We covered a lot today, and I really enjoyed working through the Frayer Model with you. You also mentioned some trouble with motivational theories. If you’d like to get together again, I’m happy to look at that with you. Would you like to meet again next week?"],
+["I’d really love to see you in my next event. We’ll be building on the strategy we practiced today, and I think you’d get a lot out of it.","We have several events coming up this month on a range of topics, and you’re welcome to join any that look useful to you. Feel free to check the schedule and sign up if something interests you."],
+["Sarah and Joe, both of you mentioned challenges with the motivational theories. In the next event, we’ll use a Frayer Model to break down each theory. Here is the link to enroll in that event.","Everyone here today mentioned challenges with the motivational theories, so our next event will cover them using a Frayer Model to break down the pieces. Here is the link to enroll in that event if you’d like to join."],
+["It would really mean a lot to me if you filled out the feedback form. Peer navigating exists because of student feedback, and any and all feedback you have is extremely valuable.","Before you go, there’s a short feedback form linked in the chat. It only takes a couple of minutes to fill out, so please take a look when you have a moment. Thanks again for coming today."],
+["Any and all feedback you have is extremely valuable. It would really mean a lot to me if you filled out the feedback form.","I’ll be sending a FLUP email with a link to a feedback form. We use the responses to improve our sessions, so if you have time, feel free to share your thoughts on how today went."]];
+(function(){const r=$("#tt");let i=0,sc=0;
+ const show=()=>{const o=shuffle([[TT[i][0],1],[TT[i][1],0]]);
+  r.innerHTML=`<h4>Round ${i+1} of 5</h4><div class="opts">${o.map(([t,g])=>`<button class="opt" data-g="${g}">${t}</button>`).join("")}</div><div class="fb-s" role="status"></div>`;
+  r.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.g==="1";if(ok)sc++;LOG.tt[i]={n:i+1,chosen:b.textContent,correct:TT[i][0],ok};r.querySelectorAll(".opt").forEach(x=>{x.disabled=true;x.classList.add(x.dataset.g==="1"?"ok":"no");if(x!==b&&x.dataset.g!=="1")x.classList.remove("no")});
+   if(!ok)b.classList.add("no");const last=i===4;
+   r.querySelector(".fb-s").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Yes.":"Not quite."} The assertive phrase gives a reason to follow up or shows that the feedback form matters.</div><div class="row"><button class="btn">${last?"Finish activity":"Next round"}</button></div>`;
+   r.querySelector(".fb-s .btn").onclick=()=>{if(last){r.innerHTML=`<div class="fb ok"><b>Activity complete.</b> Score: ${sc} of 5.</div>`;$("#dl7").disabled=false}else{i++;show()}}})};show()})();
+
+
+if(window.parent!==window){
+ let last=0;
+ function resizeIframe(){
+  const height=Math.ceil(document.body.getBoundingClientRect().height)+20;
+  if(height===last)return;
+  last=height;window.parent.postMessage({subject:"lti.frameResize",height},"*");
+ }
+ new ResizeObserver(resizeIframe).observe(document.body);
+ window.addEventListener('load',resizeIframe);resizeIframe();
+}
+</script></body></html>
