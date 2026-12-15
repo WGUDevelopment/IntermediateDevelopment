@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 4: Frame the Session | Make Every Word Count</title><style>
+:root{--navy:#003057;--dark-navy:#00213f;--blue:#0070F0;--lime:#A4D65E;--ink:#243247;--muted:#52647b;--line:#dce4ee;--bg:#f0f5fc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+header{background:linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf);color:white;padding:38px 28px;border-bottom:5px solid var(--lime)}
+.header-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.25;margin:0 0 14px}
+header p{color:#e1ecfa;max-width:850px;font-size:17px;margin:0}
+main{max-width:1150px;margin:auto;padding:28px 24px 36px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:28px;margin-bottom:24px;box-shadow:0 4px 14px rgba(0,48,87,.05)}
+h2{color:var(--navy);font-size:23px;line-height:1.3;margin:0 0 18px}
+h3{color:var(--navy);font-size:18px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 16px}p:last-child{margin-bottom:0}
+.section-heading{display:flex;align-items:center;gap:12px}.section-heading::before{content:"";width:5px;height:25px;border-radius:4px;background:var(--lime);flex-shrink:0}
+
+
+main,.header-inner{max-width:1020px}
+header{padding:30px 0}.header-inner{padding:0 24px}h1{margin:0}
+h2,.tag{font-size:22px;font-weight:bold;display:block;color:var(--navy);border-left:5px solid var(--lime);padding-left:13px;margin:24px 0 14px;line-height:1.3}
+.card>:first-child{margin-top:0}.act{border-top:4px solid var(--blue)}
+.ex,.fb,.ph,.note{border-radius:8px;background:#edf5ff;padding:16px 18px;margin:14px 0;border-left:4px solid var(--blue)}
+.ex.yes,.fb.ok{background:#f0f8e8;border-color:#77aa35}
+.ex.no,.fb.no{background:#fff4ec;border-color:#c05922}
+.ex b,.q,b{color:var(--navy)}
+li+li{margin-top:6px}
+.row,.pool,.drop,.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,input,textarea{font:inherit;line-height:1.45;max-width:100%;color:var(--ink)}
+button{cursor:pointer;border-radius:9px;border:1px solid #a0b7cb;padding:11px 16px;background:white;color:var(--navy);font-weight:600}
+.btn{background:var(--navy);color:white;border-color:var(--navy)}
+.alt{color:var(--navy);background:#eef5ff}
+button:disabled{cursor:default}.btn:disabled{background:#e1e8f0;border-color:#cfdae5;color:#52647b}
+button:enabled:hover{box-shadow:0 0 0 2px var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.q{display:block;font-weight:bold;margin:18px 0 8px}
+textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12px}
+textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
+.hint,.ph{font-size:15px;color:#465970}
+.aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.aud b{flex:none}.aud .ph{margin:0}audio{width:100%;min-width:0}
+h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
+.opt{flex:1 1 160px;text-align:left}
+.sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
+.opt.ok,.chip.ok{background:#eaf6da;border-color:#699933}
+.opt.no,.chip.no{background:#fff0ed;border-color:#bd4e3f}
+.chip.no:before,.opt.no:before{content:"✕  "}.chip.ok:before,.opt.ok:before{content:"✓  "}
+.pool,.drop{padding:12px;min-height:68px;background:#f3f7fd;border:2px dashed #a0b7ce;border-radius:10px;align-content:flex-start}
+.pool:empty{display:none}.bucket{display:flex;flex-direction:column;min-width:0}.bucket h4{margin:0}.drop{flex:1;cursor:pointer}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:15px}.over{background:#dfefcb}
+.chip{text-align:left;font-size:15px;padding:9px 12px}.chip:enabled{cursor:grab}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px;border:1px solid #c8d6e4;text-align:left}th{background:var(--navy);color:white}
+code{font-size:18px;letter-spacing:2px;font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:680px){.header-inner{padding:0 18px}main{padding:16px 10px}.card{padding:18px}.buckets{grid-template-columns:1fr}.aud{display:block}.opts{align-items:stretch}.opt{flex-basis:100%}ul,ol{padding-left:21px}td,th{padding:5px;font-size:14px}}
+</style></head>
+<body><header><div class="header-inner"><p class="eyebrow">Intermediate Level &bull; Make Every Word Count</p><h1>Step 4: Frame the Session</h1></div></header>
+<main><div class="card"><p>Framing the session is all about exploration. You already know the difference between powerful questions (open, reflective) and not-so-powerful questions (closed, directive), but there is more to know than how to form one.</p>
+<h2>Start with the positives</h2>
+<p>The student will most likely start with the negatives: all the struggles they’re having and why they scheduled with you. Before diving into what’s behind the challenges, be the positive speaker. Ask a question that promotes confidence:</p>
+<div class="ex yes">“What is going well so far? What are you feeling good about? What do you already know about this?”</div>
+<h2>Describe the course with possibility</h2>
+<p>Statements like “This course doesn’t offer many resources,” or “The way this course is set up isn’t very helpful,” even if spoken casually, reinforce frustration and position the course as the obstacle. Reframe toward possibility:</p>
+<div class="ex yes">“There are a few key resources in this course that can be really helpful once you know where to look.”</div>
+<div class="ex yes">“Let’s look at how this course is structured and see how we can work with it effectively.”</div>
+<p>Be the voice that keeps the student’s thinking moving forward to what can be done.</p>
+</div>
+<div class="card act"><h2 class="tag">Turn that frown upside-down</h2>
+<p>Rephrase each negative phrase into positive speech.</p>
+<label class="q" for="a4a">1. “What’s giving you the most frustration?”</label><textarea id="a4a"></textarea>
+<label class="q" for="a4b">2. “The course material is super dry.”</label><textarea id="a4b"></textarea>
+<label class="q" for="a4c">3. “There aren’t very many resources available for this course.”</label><textarea id="a4c"></textarea>
+<div class="row"><button class="btn" id="b4" disabled>Submit answers</button><button class="btn alt" id="dl4" disabled>Download responses</button></div><div class="hint" id="m4" role="status" style="margin-top:8px">After submitting, download your responses and submit the document on the next page in Canvas.</div><div id="f4"></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const hdr=t=>"MAKE EVERY WORD COUNT\n"+t+"\nDate: "+new Date().toLocaleDateString()+"\n"+"=".repeat(50)+"\n\n";
+const mark=ok=>ok?"CORRECT":"INCORRECT";
+const audTxt=r=>r.map(x=>"Set "+x.set+": You chose Recording "+x.chosen+". Correct answer: Recording "+x.correct+". Result: "+mark(x.ok)).join("\n")+"\n\nScore: "+r.filter(x=>x.ok).length+" of "+r.length+"\n";
+
+function dl(file,text,msg){
+ const m=$(msg);
+ try{
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=file;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  m.textContent='Download started. Check your file before leaving this page.';
+ }catch{m.textContent='Download unavailable. Copy your results before leaving.'}
+}
+const LOG={a3:[],a5:[],tt:[],tf:[]};
+$("#dl4").onclick=()=>dl("Step4-Turn-That-Frown-Upside-Down.txt",hdr("Step 4: Turn That Frown Upside-Down")+[["What’s giving you the most frustration?","#a4a"],["The course material is super dry.","#a4b"],["There aren’t very many resources available for this course.","#a4c"]].map((p,k)=>"Phrase "+(k+1)+": "+p[0]+"\nYour positive rephrase: "+$(p[1]).value.trim()).join("\n\n")+"\n","#m4");
+function shortAns(ids,btn,fb,html,n){const bs=$(btn),ts=ids.map(i=>$(i));
+ const chk=()=>bs.disabled=!ts.every(t=>t.value.trim().length>=3);ts.forEach(t=>t.oninput=chk);
+ bs.onclick=()=>{ts.forEach(t=>t.disabled=true);bs.disabled=true;$(fb).innerHTML=html;n()}}
+shortAns(["#a4a","#a4b","#a4c"],"#b4","#f4",`<div class="fb"><b>Ideas to compare with:</b><ul><li>Start with the positives: “What is going well so far? What are you feeling good about? What do you already know about this?”</li><li>For resources: “There are a few key resources in this course that can be really helpful once you know where to look.”</li><li>Or reframe the course: “Let’s look at how this course is structured and see how we can work with it effectively.”</li></ul></div>`,()=>{$("#dl4").disabled=false});
+
+if(window.parent!==window){
+ let last=0;
+ function resizeIframe(){
+  const height=Math.ceil(document.body.getBoundingClientRect().height)+20;
+  if(height===last)return;
+  last=height;window.parent.postMessage({subject:"lti.frameResize",height},"*");
+ }
+ new ResizeObserver(resizeIframe).observe(document.body);
+ window.addEventListener('load',resizeIframe);resizeIframe();
+}
+</script></body></html>
