@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 9: Apply &amp; Reflect | Make Every Word Count</title><style>
+:root{--navy:#003057;--dark-navy:#00213f;--blue:#0070F0;--lime:#A4D65E;--ink:#243247;--muted:#52647b;--line:#dce4ee;--bg:#f0f5fc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+header{background:linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf);color:white;padding:38px 28px;border-bottom:5px solid var(--lime)}
+.header-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.25;margin:0 0 14px}
+header p{color:#e1ecfa;max-width:850px;font-size:17px;margin:0}
+main{max-width:1150px;margin:auto;padding:28px 24px 36px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:28px;margin-bottom:24px;box-shadow:0 4px 14px rgba(0,48,87,.05)}
+h2{color:var(--navy);font-size:23px;line-height:1.3;margin:0 0 18px}
+h3{color:var(--navy);font-size:18px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 16px}p:last-child{margin-bottom:0}
+.section-heading{display:flex;align-items:center;gap:12px}.section-heading::before{content:"";width:5px;height:25px;border-radius:4px;background:var(--lime);flex-shrink:0}
+
+
+main,.header-inner{max-width:1020px}
+header{padding:30px 0}.header-inner{padding:0 24px}h1{margin:0}
+h2,.tag{font-size:22px;font-weight:bold;display:block;color:var(--navy);border-left:5px solid var(--lime);padding-left:13px;margin:24px 0 14px;line-height:1.3}
+.card>:first-child{margin-top:0}.act{border-top:4px solid var(--blue)}
+.ex,.fb,.ph,.note{border-radius:8px;background:#edf5ff;padding:16px 18px;margin:14px 0;border-left:4px solid var(--blue)}
+.ex.yes,.fb.ok{background:#f0f8e8;border-color:#77aa35}
+.ex.no,.fb.no{background:#fff4ec;border-color:#c05922}
+.ex b,.q,b{color:var(--navy)}
+li+li{margin-top:6px}
+.row,.pool,.drop,.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,input,textarea{font:inherit;line-height:1.45;max-width:100%;color:var(--ink)}
+button{cursor:pointer;border-radius:9px;border:1px solid #a0b7cb;padding:11px 16px;background:white;color:var(--navy);font-weight:600}
+.btn{background:var(--navy);color:white;border-color:var(--navy)}
+.alt{color:var(--navy);background:#eef5ff}
+button:disabled{cursor:default}.btn:disabled{background:#e1e8f0;border-color:#cfdae5;color:#52647b}
+button:enabled:hover{box-shadow:0 0 0 2px var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.q{display:block;font-weight:bold;margin:18px 0 8px}
+textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12px}
+textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
+.hint,.ph{font-size:15px;color:#465970}
+.aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.aud b{flex:none}.aud .ph{margin:0}audio{width:100%;min-width:0}
+h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
+.opt{flex:1 1 160px;text-align:left}
+.sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
+.opt.ok,.chip.ok{background:#eaf6da;border-color:#699933}
+.opt.no,.chip.no{background:#fff0ed;border-color:#bd4e3f}
+.chip.no:before,.opt.no:before{content:"✕  "}.chip.ok:before,.opt.ok:before{content:"✓  "}
+.pool,.drop{padding:12px;min-height:68px;background:#f3f7fd;border:2px dashed #a0b7ce;border-radius:10px;align-content:flex-start}
+.pool:empty{display:none}.bucket{display:flex;flex-direction:column;min-width:0}.bucket h4{margin:0}.drop{flex:1;cursor:pointer}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:15px}.over{background:#dfefcb}
+.chip{text-align:left;font-size:15px;padding:9px 12px}.chip:enabled{cursor:grab}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px;border:1px solid #c8d6e4;text-align:left}th{background:var(--navy);color:white}
+code{font-size:18px;letter-spacing:2px;font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:680px){.header-inner{padding:0 18px}main{padding:16px 10px}.card{padding:18px}.buckets{grid-template-columns:1fr}.aud{display:block}.opts{align-items:stretch}.opt{flex-basis:100%}ul,ol{padding-left:21px}td,th{padding:5px;font-size:14px}}
+</style></head>
+<body><header><div class="header-inner"><p class="eyebrow">Intermediate Level &bull; Make Every Word Count</p><h1>Step 9: Apply &amp; Reflect</h1></div></header>
+<main><div class="card"><p>Language either amplifies frustration or builds agency. Building agency means helping the student feel capable of influencing their outcome. It reinforces the idea that while the course structure may not change, their approach can. Agency shifts the mindset from “this is happening to me” to “I have options in how I respond.”</p>
+<p>When language builds agency, students are more likely to take initiative, experiment with strategies, persist through difficulty, and see challenges as adjustable rather than fixed. Small wording shifts help students move from blame and helplessness toward ownership and action. That shift is foundational in coaching.</p>
+</div>
+<div class="card act"><h2 class="tag">Apply &amp; Reflect</h2>
+<p>Complete the sorting game below. Drag each phrase into a category or select a phrase and then select a box. Submit your sort to compare your answers to the ones you chose at the beginning of the learning path. Reflect on what changed and download your comparison and reflection.</p>
+<div id="sort9"></div><div id="cmp" aria-live="polite"></div><details id="restore" hidden><summary>Use a Step 1 backup code</summary><label class="q" for="backup">Six-letter code from your baseline download</label><input id="backup" maxlength="6"><div class="row"><button id="load" class="btn alt">Compare with baseline</button></div><div id="check" role="status"></div></details>
+<label class="q" for="a9">How has this learning path helped your communication as a navigator grow?</label>
+<textarea id="a9" disabled placeholder="Finish the sorting game to unlock your reflection."></textarea>
+<div class="row"><button class="btn" id="b9" disabled>Download comparison and reflection</button></div><div role="status" id="f9"></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const hdr=t=>"MAKE EVERY WORD COUNT\n"+t+"\nDate: "+new Date().toLocaleDateString()+"\n"+"=".repeat(50)+"\n\n";
+const mark=ok=>ok?"CORRECT":"INCORRECT";
+const audTxt=r=>r.map(x=>"Set "+x.set+": You chose Recording "+x.chosen+". Correct answer: Recording "+x.correct+". Result: "+mark(x.ok)).join("\n")+"\n\nScore: "+r.filter(x=>x.ok).length+" of "+r.length+"\n";
+
+function dl(file,text,msg){
+ const m=$(msg);
+ try{
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=file;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  m.textContent='Download started. Check your file before leaving this page.';
+ }catch{m.textContent='Download unavailable. Copy your results before leaving.'}
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const PH=[["What would you like to focus on?","E"],["How can I help you?","I"],["Tell me more about what’s causing confusion with the rubric?","E"],["You’ll need to talk to your course instructor.","I"],["Is it okay with you if I show you?","E"],["Do you want to try this strategy with me?","I"]];
+function makeSort(root,cb){
+ root.innerHTML=`<div class="pool" tabindex="0" aria-label="Phrases to sort"></div><div class="buckets"><div class="bucket"><h4>Effective language</h4><div class="drop" aria-label="Place selected phrase in Effective language" data-z="E" tabindex="0"></div></div><div class="bucket"><h4>Ineffective language</h4><div class="drop" aria-label="Place selected phrase in Ineffective language" data-z="I" tabindex="0"></div></div></div><div class="row"><button class="btn" disabled>Submit sort</button></div><div class="res" role="status"></div>`;
+ const pool=root.querySelector(".pool"),zones=[pool,...root.querySelectorAll(".drop")],btn=root.querySelector(".btn");let sel=null,locked=false,drag=null;
+ pool.dataset.z="P";
+ shuffle(PH).forEach(([t,k])=>{const c=document.createElement("button");c.className="chip";c.draggable=true;c.textContent=t;c.dataset.k=k;
+  c.onclick=e=>{e.stopPropagation();if(locked)return;sel=sel===c?null:c;zones.forEach(z=>z.querySelectorAll(".chip").forEach(x=>x.classList.toggle("sel",x===sel)))};
+  c.ondragstart=e=>{drag=c;e.dataTransfer.setData('text/plain',c.textContent)};c.ondragend=()=>drag=null;pool.appendChild(c)});
+ const put=(z,c)=>{if(locked||!c)return;z.appendChild(c);sel=null;root.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));btn.disabled=pool.children.length>0};
+ zones.forEach(z=>{z.onclick=()=>put(z,sel);z.onkeydown=e=>{if(e.target!==z)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();put(z,sel)}};
+  z.ondragover=e=>{e.preventDefault();z.classList.add("over")};z.ondragleave=()=>z.classList.remove("over");z.ondrop=e=>{e.preventDefault();z.classList.remove("over");put(z,drag)}});
+ btn.onclick=()=>{locked=true;btn.disabled=true;const out={};let n=0;
+  root.querySelectorAll(".chip").forEach(c=>{const z=c.parentElement.dataset.z;out[c.textContent]=z;const ok=z===c.dataset.k;if(ok)n++;c.classList.add(ok?"ok":"no");c.draggable=false;c.disabled=true});
+  root.querySelector(".res").innerHTML=`<div class="fb ${n===6?"ok":""}"><b>You sorted ${n} of 6 correctly.</b> Effective: “What would you like to focus on?”, “Tell me more about what’s causing confusion with the rubric?”, and “Is it okay with you if I show you?” Ineffective: “How can I help you?”, “You’ll need to talk to your course instructor.”, and “Do you want to try this strategy with me?”</div>`;
+  cb(out,n)};
+}
+
+const storageKey='makeEveryWordCount.baseline.v1';
+const valid=v=>typeof v==='string'&&/^[EI]{6}$/.test(v);
+function readBaseline(){try{const v=localStorage.getItem(storageKey);return valid(v)?v:''}catch{return ''}}
+const encode=o=>PH.map(([t])=>o[t]).join('');
+const decode=v=>Object.fromEntries(PH.map(([t],i)=>[t,v[i]]));
+const label=v=>v==='E'?'Effective':'Ineffective';
+const score=v=>PH.filter(([t,k],i)=>v[i]===k).length;
+function finishSort(root,v){
+ const o=decode(v);
+ root.innerHTML='<div class="fb ok">You sorted '+score(v)+' of 6 correctly.</div><table><thead><tr><th>Phrase</th><th>Your choice</th><th>Answer</th></tr></thead><tbody>'+PH.map(([t,k])=>'<tr><td>'+t+'</td><td>'+label(o[t])+'</td><td>'+label(k)+'</td></tr>').join('')+'</tbody></table>';
+}
+
+let first=readBaseline(),last='';
+function compare(){
+ $('#cmp').innerHTML='<h3>Your growth</h3><p>'+(first?'Step 1: '+score(first)+' of 6. ':'Enter your Step 1 code to compare your choices. ')+'Now: '+score(last)+' of 6.</p><table><thead><tr><th>Phrase</th><th>Step 1</th><th>Now</th><th>Answer</th></tr></thead><tbody>'+PH.map(([t,k],i)=>'<tr><td>'+t+'</td><td>'+(first?label(first[i]):'—')+'</td><td>'+label(last[i])+'</td><td>'+label(k)+'</td></tr>').join('')+'</tbody></table>';
+}
+makeSort($('#sort9'),o=>{
+ last=encode(o);$('#sort9').hidden=true;$('#restore').hidden=false;compare();
+ $('#a9').disabled=false;$('#a9').placeholder='Describe a phrase you would use differently and why.';
+});
+$('#load').onclick=()=>{
+ const v=$('#backup').value.trim().toUpperCase();
+ if(!valid(v)){$('#check').textContent='Enter the six letters E or I from your Step 1 download.';return}
+ first=v;compare();$('#check').textContent='Comparison updated.';
+};
+$('#a9').oninput=e=>$('#b9').disabled=!last||!e.target.value.trim();
+$('#b9').onclick=()=>dl('Step9-Apply-and-Reflect.txt',hdr('Step 9: Apply & Reflect')+'Step 1: '+(first?score(first)+' of 6':'Unavailable')+'\nNow: '+score(last)+' of 6\n\n'+PH.map(([t,k],i)=>t+'\nStep 1: '+(first?label(first[i]):'Unavailable')+' | Now: '+label(last[i])+' | Answer: '+label(k)).join('\n\n')+'\n\nMy reflection\n'+$('#a9').value,'#f9');
+
+if(window.parent!==window){
+ let last=0;
+ function resizeIframe(){
+  const height=Math.ceil(document.body.getBoundingClientRect().height)+20;
+  if(height===last)return;
+  last=height;window.parent.postMessage({subject:"lti.frameResize",height},"*");
+ }
+ new ResizeObserver(resizeIframe).observe(document.body);
+ window.addEventListener('load',resizeIframe);resizeIframe();
+}
+</script></body></html>
