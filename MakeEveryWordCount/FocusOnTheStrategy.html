@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 5: Focus on the Strategy | Make Every Word Count</title><style>
+:root{--navy:#003057;--dark-navy:#00213f;--blue:#0070F0;--lime:#A4D65E;--ink:#243247;--muted:#52647b;--line:#dce4ee;--bg:#f0f5fc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+header{background:linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf);color:white;padding:38px 28px;border-bottom:5px solid var(--lime)}
+.header-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.25;margin:0 0 14px}
+header p{color:#e1ecfa;max-width:850px;font-size:17px;margin:0}
+main{max-width:1150px;margin:auto;padding:28px 24px 36px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:28px;margin-bottom:24px;box-shadow:0 4px 14px rgba(0,48,87,.05)}
+h2{color:var(--navy);font-size:23px;line-height:1.3;margin:0 0 18px}
+h3{color:var(--navy);font-size:18px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 16px}p:last-child{margin-bottom:0}
+.section-heading{display:flex;align-items:center;gap:12px}.section-heading::before{content:"";width:5px;height:25px;border-radius:4px;background:var(--lime);flex-shrink:0}
+
+
+main,.header-inner{max-width:1020px}
+header{padding:30px 0}.header-inner{padding:0 24px}h1{margin:0}
+h2,.tag{font-size:22px;font-weight:bold;display:block;color:var(--navy);border-left:5px solid var(--lime);padding-left:13px;margin:24px 0 14px;line-height:1.3}
+.card>:first-child{margin-top:0}.act{border-top:4px solid var(--blue)}
+.ex,.fb,.ph,.note{border-radius:8px;background:#edf5ff;padding:16px 18px;margin:14px 0;border-left:4px solid var(--blue)}
+.ex.yes,.fb.ok{background:#f0f8e8;border-color:#77aa35}
+.ex.no,.fb.no{background:#fff4ec;border-color:#c05922}
+.ex b,.q,b{color:var(--navy)}
+li+li{margin-top:6px}
+.row,.pool,.drop,.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,input,textarea{font:inherit;line-height:1.45;max-width:100%;color:var(--ink)}
+button{cursor:pointer;border-radius:9px;border:1px solid #a0b7cb;padding:11px 16px;background:white;color:var(--navy);font-weight:600}
+.btn{background:var(--navy);color:white;border-color:var(--navy)}
+.alt{color:var(--navy);background:#eef5ff}
+button:disabled{cursor:default}.btn:disabled{background:#e1e8f0;border-color:#cfdae5;color:#52647b}
+button:enabled:hover{box-shadow:0 0 0 2px var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.q{display:block;font-weight:bold;margin:18px 0 8px}
+textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12px}
+textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
+.hint,.ph{font-size:15px;color:#465970}
+.aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.aud b{flex:none}.aud .ph{margin:0}audio{width:100%;min-width:0}
+h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
+.opt{flex:1 1 160px;text-align:left}
+.sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
+.opt.ok,.chip.ok{background:#eaf6da;border-color:#699933}
+.opt.no,.chip.no{background:#fff0ed;border-color:#bd4e3f}
+.chip.no:before,.opt.no:before{content:"✕  "}.chip.ok:before,.opt.ok:before{content:"✓  "}
+.pool,.drop{padding:12px;min-height:68px;background:#f3f7fd;border:2px dashed #a0b7ce;border-radius:10px;align-content:flex-start}
+.pool:empty{display:none}.bucket{display:flex;flex-direction:column;min-width:0}.bucket h4{margin:0}.drop{flex:1;cursor:pointer}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:15px}.over{background:#dfefcb}
+.chip{text-align:left;font-size:15px;padding:9px 12px}.chip:enabled{cursor:grab}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px;border:1px solid #c8d6e4;text-align:left}th{background:var(--navy);color:white}
+code{font-size:18px;letter-spacing:2px;font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:680px){.header-inner{padding:0 18px}main{padding:16px 10px}.card{padding:18px}.buckets{grid-template-columns:1fr}.aud{display:block}.opts{align-items:stretch}.opt{flex-basis:100%}ul,ol{padding-left:21px}td,th{padding:5px;font-size:14px}}
+</style></head>
+<body><header><div class="header-inner"><p class="eyebrow">Intermediate Level &bull; Make Every Word Count</p><h1>Step 5: Focus on the Strategy</h1></div></header>
+<main><div class="card"><p>You’ve explored the student’s situation and challenges, and you think you know a relevant strategy. Don’t say “Do you want to try this study strategy with me?” Here’s why:</p>
+<ul><li>When people are asked “do you want,” a lot of times they say no just to be polite. If they think they’re making you do something by saying yes, they may say no.</li>
+<li>It’s not very appealing. College students have been through 12 years of K-12 schooling, so “study strategy” may sound like something they already know and that won’t help.</li></ul>
+<div class="ex yes">“You mentioned that you keep mixing up the checks and balances between each branch of government, and you’ve already taken pretty extensive notes. I’ve got this really powerful strategy that is much more interactive than traditional notetaking, and it can really help you with active recall when you’re trying to remember those details during your test. Is it okay with you if I show you this?”</div>
+<p>This change does a lot. We show enthusiasm by saying it’s really powerful, with excitement in our voice. If we show we believe in the strategy, we’re one step closer to buy-in. We tie it to what the student is struggling with and name specific benefits in an approachable way, not a teacher-y way. And “Is it okay with you if…” shows we actually want to show it to them, which appeals to polite students who would say no to “do you want to” but yes to “is it okay with you if.”</p>
+<p>In a live event we probably won’t ask permission because we already have a session plan. Instead we might say: <b>“I’m really excited to show you this. It is a game changer.”</b></p>
+<h2>Getting into Webex</h2>
+<p>The same rules apply when getting a student into Webex.</p>
+<div class="ex no">“Do you want to hop into Webex with me?”</div>
+<div class="ex yes">“In the confirmation email I sent you, there was a Webex link. If you are in a space where you are able to join that Webex meeting, let’s go ahead and get that started.”</div>
+<p>Take the lead by explaining how Webex will support the activity. You can share your screen, work together on a document, and invite the student to demonstrate the strategy. If they can’t join, adapt the activity to the tools they have available.</p>
+<h2>Keep it individual</h2>
+<p>Avoid “All the students I talk to think this is so helpful.” It takes away the individualized attention and doesn’t say <i>this will help you because you said XYZ</i>.</p>
+</div>
+<div class="card act"><h2 class="tag">Who sounds best, Part 2</h2>
+<p>Listen again, this time for which peer navigator has the strongest word choice and most enthusiasm when focusing on the strategy.</p>
+<div id="aud5"></div></div>
+<div class="card"><h2>Download your results</h2><p>After finishing the activity, download a document with your results, marked correct or incorrect. Submit it on the next page in Canvas.</p><div class="row"><button class="btn" id="dl5" disabled>Download responses</button></div><div class="hint" id="m5" role="status"></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const hdr=t=>"MAKE EVERY WORD COUNT\n"+t+"\nDate: "+new Date().toLocaleDateString()+"\n"+"=".repeat(50)+"\n\n";
+const mark=ok=>ok?"CORRECT":"INCORRECT";
+const audTxt=r=>r.map(x=>"Set "+x.set+": You chose Recording "+x.chosen+". Correct answer: Recording "+x.correct+". Result: "+mark(x.ok)).join("\n")+"\n\nScore: "+r.filter(x=>x.ok).length+" of "+r.length+"\n";
+
+function dl(file,text,msg){
+ const m=$(msg);
+ try{
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=file;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  m.textContent='Download started. Check your file before leaving this page.';
+ }catch{m.textContent='Download unavailable. Copy your results before leaving.'}
+}
+const LOG={a3:[],a5:[],tt:[],tf:[]};
+$("#dl5").onclick=()=>dl("Step5-Who-Sounds-Best-Part2.txt",hdr("Step 5: Who Sounds Best, Part 2")+audTxt(LOG.a5),"#m5");
+
+// RECORDING URLS — replace each placeholder with a direct, playable audio URL.
+const AUDIO={s5:[
+  [
+    "RECORDING_SET_1_CLIP_1_URL",
+    "RECORDING_SET_1_CLIP_2_URL",
+    "RECORDING_SET_1_CLIP_3_URL"
+  ],
+  [
+    "RECORDING_SET_2_CLIP_1_URL",
+    "RECORDING_SET_2_CLIP_2_URL",
+    "RECORDING_SET_2_CLIP_3_URL"
+  ],
+  [
+    "RECORDING_SET_3_CLIP_1_URL",
+    "RECORDING_SET_3_CLIP_2_URL",
+    "RECORDING_SET_3_CLIP_3_URL"
+  ]
+]};
+const ANS5=[2,0,1];           // Step 5 scrambled answer positions
+function makeAudio(root,key,ans,cb){
+ let i=0,cnt=0;const res=[];
+ const show=()=>{const L=["1","2","3"];
+  root.innerHTML=`<h4>Set ${i+1} of 3</h4>`+L.map((l,j)=>{const src=AUDIO[key][i][j].replace(/&/g,"&amp;").replace(/"/g,"&quot;");return `<div class="aud"><b>Recording ${l}</b>${src&&!src.startsWith("RECORDING_")?`<audio aria-label="Recording ${l}" preload="none" controls src="${src}"></audio>`:`<div class="ph">Audio for this recording has not been added yet.</div>`}</div>`}).join("")+`<div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
+  if(root.querySelector(".ph")){root.querySelector(".opts").hidden=true;root.querySelector(".btn").hidden=true;return}
+  root.querySelectorAll('audio').forEach(a=>{a.onplay=()=>root.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()});a.onerror=()=>{root.querySelector('.fb-s').textContent='A recording could not be loaded. Contact the Development Program team.'}});
+  let pick=null;const bt=root.querySelector(".btn");
+  root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{pick=+o.dataset.j;root.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("sel",x===o);x.setAttribute("aria-pressed",String(x===o))});bt.disabled=false});
+  bt.onclick=()=>{bt.disabled=true;const ok=pick===ans[i];if(ok)cnt++;res[i]={set:i+1,chosen:pick+1,correct:ans[i]+1,ok};root.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;o.classList.remove("sel");if(j===ans[i])o.classList.add("ok");else if(j===pick)o.classList.add("no")});
+   const last=i===2;root.querySelector(".fb-s").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Correct.":"Not quite."} Recording ${ans[i]+1} shows the most effective language.</div><div class="row"><button class="btn">${last?"Finish activity":"Next set"}</button></div>`;
+   root.querySelector(".fb-s .btn").onclick=()=>{if(last){root.innerHTML=`<div class="fb ok"><b>Activity complete.</b> You chose the strongest recording in ${cnt} of 3 sets.</div>`;cb(res)}else{i++;show()}}};
+ };show()}
+makeAudio($("#aud5"),"s5",ANS5,r=>{LOG.a5=r;$("#dl5").disabled=false});
+
+if(window.parent!==window){
+ let last=0;
+ function resizeIframe(){
+  const height=Math.ceil(document.body.getBoundingClientRect().height)+20;
+  if(height===last)return;
+  last=height;window.parent.postMessage({subject:"lti.frameResize",height},"*");
+ }
+ new ResizeObserver(resizeIframe).observe(document.body);
+ window.addEventListener('load',resizeIframe);resizeIframe();
+}
+</script></body></html>
