@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 3: Achievement Orientation | Make Every Word Count</title><style>
+:root{--navy:#003057;--dark-navy:#00213f;--blue:#0070F0;--lime:#A4D65E;--ink:#243247;--muted:#52647b;--line:#dce4ee;--bg:#f0f5fc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+header{background:linear-gradient(120deg,var(--dark-navy),var(--navy) 65%,#005aaf);color:white;padding:38px 28px;border-bottom:5px solid var(--lime)}
+.header-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.25;margin:0 0 14px}
+header p{color:#e1ecfa;max-width:850px;font-size:17px;margin:0}
+main{max-width:1150px;margin:auto;padding:28px 24px 36px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:28px;margin-bottom:24px;box-shadow:0 4px 14px rgba(0,48,87,.05)}
+h2{color:var(--navy);font-size:23px;line-height:1.3;margin:0 0 18px}
+h3{color:var(--navy);font-size:18px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 16px}p:last-child{margin-bottom:0}
+.section-heading{display:flex;align-items:center;gap:12px}.section-heading::before{content:"";width:5px;height:25px;border-radius:4px;background:var(--lime);flex-shrink:0}
+
+
+main,.header-inner{max-width:1020px}
+header{padding:30px 0}.header-inner{padding:0 24px}h1{margin:0}
+h2,.tag{font-size:22px;font-weight:bold;display:block;color:var(--navy);border-left:5px solid var(--lime);padding-left:13px;margin:24px 0 14px;line-height:1.3}
+.card>:first-child{margin-top:0}.act{border-top:4px solid var(--blue)}
+.ex,.fb,.ph,.note{border-radius:8px;background:#edf5ff;padding:16px 18px;margin:14px 0;border-left:4px solid var(--blue)}
+.ex.yes,.fb.ok{background:#f0f8e8;border-color:#77aa35}
+.ex.no,.fb.no{background:#fff4ec;border-color:#c05922}
+.ex b,.q,b{color:var(--navy)}
+li+li{margin-top:6px}
+.row,.pool,.drop,.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,input,textarea{font:inherit;line-height:1.45;max-width:100%;color:var(--ink)}
+button{cursor:pointer;border-radius:9px;border:1px solid #a0b7cb;padding:11px 16px;background:white;color:var(--navy);font-weight:600}
+.btn{background:var(--navy);color:white;border-color:var(--navy)}
+.alt{color:var(--navy);background:#eef5ff}
+button:disabled{cursor:default}.btn:disabled{background:#e1e8f0;border-color:#cfdae5;color:#52647b}
+button:enabled:hover{box-shadow:0 0 0 2px var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.q{display:block;font-weight:bold;margin:18px 0 8px}
+textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12px}
+textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
+.hint,.ph{font-size:15px;color:#465970}
+.aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.aud b{flex:none}.aud .ph{margin:0}audio{width:100%;min-width:0}
+h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
+.opt{flex:1 1 160px;text-align:left}
+.sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
+.opt.ok,.chip.ok{background:#eaf6da;border-color:#699933}
+.opt.no,.chip.no{background:#fff0ed;border-color:#bd4e3f}
+.chip.no:before,.opt.no:before{content:"✕  "}.chip.ok:before,.opt.ok:before{content:"✓  "}
+.pool,.drop{padding:12px;min-height:68px;background:#f3f7fd;border:2px dashed #a0b7ce;border-radius:10px;align-content:flex-start}
+.pool:empty{display:none}.bucket{display:flex;flex-direction:column;min-width:0}.bucket h4{margin:0}.drop{flex:1;cursor:pointer}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:15px}.over{background:#dfefcb}
+.chip{text-align:left;font-size:15px;padding:9px 12px}.chip:enabled{cursor:grab}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px;border:1px solid #c8d6e4;text-align:left}th{background:var(--navy);color:white}
+code{font-size:18px;letter-spacing:2px;font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:680px){.header-inner{padding:0 18px}main{padding:16px 10px}.card{padding:18px}.buckets{grid-template-columns:1fr}.aud{display:block}.opts{align-items:stretch}.opt{flex-basis:100%}ul,ol{padding-left:21px}td,th{padding:5px;font-size:14px}}
+</style></head>
+<body><header><div class="header-inner"><p class="eyebrow">Intermediate Level &bull; Make Every Word Count</p><h1>Step 3: Achievement Orientation</h1></div></header>
+<main><div class="card"><p>Our language matters from the very first thing we say in the appointment. During achievement orientation, we verify student info using FERPA requirements and find out what the student wants from the session.</p>
+<h2>Verification</h2>
+<p>Follow WGU’s verification process before mentioning appointment details. Consider this opening.</p><div class="ex no">“Hi, this is ____ with WGU. I’m calling for the Peer Navigator appointment we had scheduled for 3 p.m.”</div><p>This opening reveals the appointment before you’ve confirmed who answered. It also gives a time without accounting for the student’s time zone. Verify identity first and omit the appointment time.</p>
+</div>
+<div class="card act"><h2 class="tag">Short answer</h2>
+<label class="q" for="a3">How would you revise the opening to follow the verification process and avoid time zone confusion?</label>
+<textarea id="a3"></textarea><div class="row"><button class="btn" id="b3" disabled>Submit answer</button></div><div id="f3"></div></div>
+<h2>Session goal</h2>
+<p>Here, word choice and positive language are the focus. When learning what the student needs, we don’t want to <i>tell</i> them what they scheduled for; we want to <i>ask</i> what they want to focus on. If their appointment info says “I need help with [something about network security],” don’t say “Alright, it looks like you scheduled this to talk about [that].” That puts them in a box. Leave it open:</p>
+<div class="ex yes">“What would you like to focus on?”</div>
+<p>This is also better than “How can I help you today?” “How can I help you” puts the focus on us, but “What do you want to focus on today” puts the focus on them.</p>
+<p><b>Live events.</b> Language matters, but more in the things we <i>don’t</i> say. Don’t start a live event in silence. Be on your live event 10–15 minutes early, and when students show up early, make small talk: how their courses are going, what program they’re in, how long they’ve been a student, what post-graduation goals they have. Small talk makes a more welcoming space and promotes engagement. If you can get them talking before the session, they’re more likely to engage throughout.</p>
+<p><b>Use names.</b> Say names as early as possible. Greet people by name as they come in, and use names when asking questions. Names build trust and rapport, increase engagement, make the coaching feel personal, and bring attention back into the session.</p>
+<h2>Avoid the “I can’t” language trap</h2>
+<p>Students will say they need help understanding a piece of content, and some peer navigators’ first instinct is to say “I can’t teach you. You’ll need to talk to your course instructor.” Don’t ever start with limitations; dig deeper and affirm them.</p>
+<div class="ex no">“I can’t teach you. You’ll need to talk to your course instructor.”</div>
+<div class="ex yes">“Yes, that is very challenging. Tell me more about how it has been giving you trouble.”</div>
+<p>Starting with what we can’t do can turn students off immediately. Some might end the conversation right then, deciding you probably aren’t who they should be talking to.</p>
+<div class="card act"><h2 class="tag">Who sounds best, Part 1</h2>
+<p>Listen to each set of three recordings. Choose the recording that demonstrates the most effective achievement orientation language. Look for positive word choice, tone, and enthusiasm.</p>
+<div id="aud3"></div></div>
+<div class="card"><h2>Download your results</h2><p>When you’ve finished both activities above, download a document with your short answer to the FERPA verification script and your Who Sounds Best results, with each recording choice marked correct or incorrect. Submit it on the next page in Canvas.</p><div class="row"><button class="btn" id="dl3" disabled>Download response results</button></div><div class="hint" id="m3" role="status"></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const hdr=t=>"MAKE EVERY WORD COUNT\n"+t+"\nDate: "+new Date().toLocaleDateString()+"\n"+"=".repeat(50)+"\n\n";
+const mark=ok=>ok?"CORRECT":"INCORRECT";
+const audTxt=r=>r.map(x=>"Set "+x.set+": You chose Recording "+x.chosen+". Correct answer: Recording "+x.correct+". Result: "+mark(x.ok)).join("\n")+"\n\nScore: "+r.filter(x=>x.ok).length+" of "+r.length+"\n";
+
+function dl(file,text,msg){
+ const m=$(msg);
+ try{
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=file;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  m.textContent='Download started. Check your file before leaving this page.';
+ }catch{m.textContent='Download unavailable. Copy your results before leaving.'}
+}
+const LOG={a3:[],a5:[],tt:[],tf:[]};
+$("#dl3").onclick=()=>dl("Step3-Response-Results.txt",hdr("Step 3: Achievement Orientation")+"FERPA VERIFICATION SCRIPT\nOriginal script: Hi this is ____ with WGU. I’m calling for the peer navigator appointment we had scheduled for 3 pm.\nYour revised script: "+$("#a3").value.trim()+"\n\nWHO SOUNDS BEST, PART 1\n"+audTxt(LOG.a3),"#m3");
+function shortAns(ids,btn,fb,html,n){const bs=$(btn),ts=ids.map(i=>$(i));
+ const chk=()=>bs.disabled=!ts.every(t=>t.value.trim().length>=3);ts.forEach(t=>t.oninput=chk);
+ bs.onclick=()=>{ts.forEach(t=>t.disabled=true);bs.disabled=true;$(fb).innerHTML=html;n()}}
+shortAns(["#a3"],"#b3","#f3",`<div class="fb"><b>Compare with these points:</b> verify FERPA information first, before mentioning a peer navigator appointment, and leave out the time so students in other time zones aren’t confused.</div>`,()=>p3("a"));
+const P3={};
+function p3(k){P3[k]=1;if(P3.a&&P3.b){$("#dl3").disabled=false}}
+
+// RECORDING URLS — replace each placeholder with a direct, playable audio URL.
+const AUDIO={s3:[
+  [
+    "RECORDING_SET_1_CLIP_1_URL",
+    "RECORDING_SET_1_CLIP_2_URL",
+    "RECORDING_SET_1_CLIP_3_URL"
+  ],
+  [
+    "RECORDING_SET_2_CLIP_1_URL",
+    "RECORDING_SET_2_CLIP_2_URL",
+    "RECORDING_SET_2_CLIP_3_URL"
+  ],
+  [
+    "RECORDING_SET_3_CLIP_1_URL",
+    "RECORDING_SET_3_CLIP_2_URL",
+    "RECORDING_SET_3_CLIP_3_URL"
+  ]
+]};
+const ANS3=[1,0,1];           // Step 3 correct recording (0-based): 2nd, 1st, 2nd
+function makeAudio(root,key,ans,cb){
+ let i=0,cnt=0;const res=[];
+ const show=()=>{const L=["1","2","3"];
+  root.innerHTML=`<h4>Set ${i+1} of 3</h4>`+L.map((l,j)=>{const src=AUDIO[key][i][j].replace(/&/g,"&amp;").replace(/"/g,"&quot;");return `<div class="aud"><b>Recording ${l}</b>${src&&!src.startsWith("RECORDING_")?`<audio aria-label="Recording ${l}" preload="none" controls src="${src}"></audio>`:`<div class="ph">Audio for this recording has not been added yet.</div>`}</div>`}).join("")+`<div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
+  if(root.querySelector(".ph")){root.querySelector(".opts").hidden=true;root.querySelector(".btn").hidden=true;return}
+  root.querySelectorAll('audio').forEach(a=>{a.onplay=()=>root.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()});a.onerror=()=>{root.querySelector('.fb-s').textContent='A recording could not be loaded. Contact the Development Program team.'}});
+  let pick=null;const bt=root.querySelector(".btn");
+  root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{pick=+o.dataset.j;root.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("sel",x===o);x.setAttribute("aria-pressed",String(x===o))});bt.disabled=false});
+  bt.onclick=()=>{bt.disabled=true;const ok=pick===ans[i];if(ok)cnt++;res[i]={set:i+1,chosen:pick+1,correct:ans[i]+1,ok};root.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;o.classList.remove("sel");if(j===ans[i])o.classList.add("ok");else if(j===pick)o.classList.add("no")});
+   const last=i===2;root.querySelector(".fb-s").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Correct.":"Not quite."} Recording ${ans[i]+1} shows the most effective language.</div><div class="row"><button class="btn">${last?"Finish activity":"Next set"}</button></div>`;
+   root.querySelector(".fb-s .btn").onclick=()=>{if(last){root.innerHTML=`<div class="fb ok"><b>Activity complete.</b> You chose the strongest recording in ${cnt} of 3 sets.</div>`;cb(res)}else{i++;show()}}};
+ };show()}
+makeAudio($("#aud3"),"s3",ANS3,r=>{LOG.a3=r;p3("b")});
+
+if(window.parent!==window){
+ let last=0;
+ function resizeIframe(){
+  const height=Math.ceil(document.body.getBoundingClientRect().height)+20;
+  if(height===last)return;
+  last=height;window.parent.postMessage({subject:"lti.frameResize",height},"*");
+ }
+ new ResizeObserver(resizeIframe).observe(document.body);
+ window.addEventListener('load',resizeIframe);resizeIframe();
+}
+</script></body></html>
