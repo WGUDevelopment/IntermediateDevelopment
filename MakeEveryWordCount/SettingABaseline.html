@@ -61,23 +61,10 @@ code{font-size:18px;letter-spacing:2px;font-weight:bold}
 </div>
 <div class="card act"><h2 class="tag">Word Sort</h2>
 <p>Before we begin, let’s establish a baseline of your understanding. Drag each phrase into <b>Effective language</b> or <b>Ineffective language</b> (or tap a phrase, then tap a box). <b>Submit once. Your first sort is your baseline for Step 9.</b></p>
-<div id="sort1"></div><div id="saveFirst"></div></div>
+<div id="sort1"></div></div>
 </main>
 <script>
 const $=s=>document.querySelector(s);
-const hdr=t=>"MAKE EVERY WORD COUNT\n"+t+"\nDate: "+new Date().toLocaleDateString()+"\n"+"=".repeat(50)+"\n\n";
-const mark=ok=>ok?"CORRECT":"INCORRECT";
-const audTxt=r=>r.map(x=>"Set "+x.set+": You chose Recording "+x.chosen+". Correct answer: Recording "+x.correct+". Result: "+mark(x.ok)).join("\n")+"\n\nScore: "+r.filter(x=>x.ok).length+" of "+r.length+"\n";
-
-function dl(file,text,msg){
- const m=$(msg);
- try{
-  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download=file;
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  m.textContent='Download started. Check your file before leaving this page.';
- }catch{m.textContent='Download unavailable. Copy your results before leaving.'}
-}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 const PH=[["What would you like to focus on?","E"],["How can I help you?","I"],["Tell me more about what’s causing confusion with the rubric?","E"],["You’ll need to talk to your course instructor.","I"],["Is it okay with you if I show you?","E"],["Do you want to try this strategy with me?","I"]];
@@ -111,10 +98,7 @@ function finishSort(root,v){
 
 function baseline(v){
  finishSort($('#sort1'),v);
- let saved=false;
- try{localStorage.setItem(storageKey,v);saved=readBaseline()===v}catch{}
- $('#saveFirst').innerHTML='<div class="note"><b>Step 9 comparison code</b> &nbsp; <code>'+v+'</code><p>'+(saved?'Your first sort is saved in this browser.':'This browser could not save your first sort.')+' Download your baseline now. Keep the code for Step 9 in case you switch devices or your browser clears its data.</p></div><button class="btn" id="copyFirst">Download my baseline</button><p role="status" id="m1"></p>';
- $('#copyFirst').onclick=()=>dl('Step1-Baseline.txt',hdr('Step 1: Setting a Baseline')+'Step 9 comparison code: '+v+'\nScore: '+score(v)+' of 6\n\n'+PH.map(([t,k],i)=>t+'\nYour choice: '+label(v[i])+' | Answer: '+label(k)).join('\n\n'),'#m1');
+ try{localStorage.setItem(storageKey,v)}catch{}
 }
 const first=readBaseline();
 if(first)baseline(first);else makeSort($('#sort1'),o=>baseline(readBaseline()||encode(o)));
