@@ -79,7 +79,7 @@ code{font-size:18px;letter-spacing:2px;font-weight:bold}
 const $=s=>document.querySelector(s);
 
 // Replace with the public Cloudflare Worker URL, never the private Teams webhook.
-const WORKER_URL = "YOUR_CLOUDFLARE_WORKER_URL";
+const WORKER_URL = "https://make-every-word-count-mock-requests.breanna-evenson.workers.dev/";
 $('#mock').onsubmit=async e=>{
  e.preventDefault();
  const name=$('#intern').value.trim(),status=$('#f6'),button=$('#b6');
