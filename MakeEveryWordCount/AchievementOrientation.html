@@ -39,7 +39,7 @@ textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12p
 textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
 .hint,.ph{font-size:15px;color:#465970}
 .aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.aud b{flex:none}.aud .ph{margin:0}audio{width:100%;min-width:0}
+.aud b{flex:none}.aud .ph{margin:0}.aud .player{width:100%;min-width:0}.player iframe{display:block;width:100%;height:220px;border:0;margin-bottom:6px}
 h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
 .opt{flex:1 1 160px;text-align:left}
 .sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
@@ -104,31 +104,39 @@ shortAns(["#a3"],"#b3","#f3",`<div class="fb"><b>Compare with these points:</b> 
 const P3={};
 function p3(k){P3[k]=1;if(P3.a&&P3.b){$("#dl3").disabled=false}}
 
-// RECORDING URLS — replace each placeholder with a direct, playable audio URL.
+// Replace the two placeholders below with Panopto session IDs or viewer links.
 const AUDIO={s3:[
   [
-    "RECORDING_SET_1_CLIP_1_URL",
-    "RECORDING_SET_1_CLIP_2_URL",
-    "RECORDING_SET_1_CLIP_3_URL"
+    "b158f874-b99a-4e30-a2d2-b5280163c327",
+    "ADD_CORRECT_RECORDING",
+    "ADD_INCORRECT_RECORDING"
   ],
   [
-    "RECORDING_SET_2_CLIP_1_URL",
-    "RECORDING_SET_2_CLIP_2_URL",
-    "RECORDING_SET_2_CLIP_3_URL"
+    "212de0f3-1ea9-44a6-9b1f-b528015cb498",
+    "6de51cc2-264c-4ec0-a171-b528015d6bd4",
+    "d701126f-3bb0-47f3-b189-b528016410cb"
   ],
   [
-    "RECORDING_SET_3_CLIP_1_URL",
-    "RECORDING_SET_3_CLIP_2_URL",
-    "RECORDING_SET_3_CLIP_3_URL"
+    "a6412256-4d1d-49f8-b714-b528015e188b",
+    "7b52cfa9-652f-405a-9e73-b528015dc779",
+    "2b6aa58d-4752-4115-aaca-b52801644e46"
   ]
 ]};
 const ANS3=[1,0,1];           // Step 3 correct recording (0-based): 2nd, 1st, 2nd
 function makeAudio(root,key,ans,cb){
  let i=0,cnt=0;const res=[];
  const show=()=>{const L=["1","2","3"];
-  root.innerHTML=`<h4>Set ${i+1} of 3</h4>`+L.map((l,j)=>{const src=AUDIO[key][i][j].replace(/&/g,"&amp;").replace(/"/g,"&quot;");return `<div class="aud"><b>Recording ${l}</b>${src&&!src.startsWith("RECORDING_")?`<audio aria-label="Recording ${l}" preload="none" controls src="${src}"></audio>`:`<div class="ph">Audio for this recording has not been added yet.</div>`}</div>`}).join("")+`<div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
-  if(root.querySelector(".ph")){root.querySelector(".opts").hidden=true;root.querySelector(".btn").hidden=true;return}
-  root.querySelectorAll('audio').forEach(a=>{a.onplay=()=>root.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()});a.onerror=()=>{root.querySelector('.fb-s').textContent='A recording could not be loaded. Contact the Development Program team.'}});
+  root.innerHTML=`<h4>Set ${i+1} of 3</h4>`+L.map((l,j)=>{const base="https://wgu.hosted.panopto.com/Panopto/Pages/",id=AUDIO[key][i][j].match(/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}/i)?.[0];
+  if(!id)return `<div class="aud"><b>Recording ${l}</b><div class="ph">Recording coming soon.</div></div>`;
+  return `<div class="aud"><b>Recording ${l}</b><div class="player"><iframe title="Set ${i+1}, Recording ${l}" src="${base}Embed.aspx?id=${id}&amp;autoplay=false&amp;showtitle=false" allowfullscreen></iframe><a href="${base}Viewer.aspx?id=${id}" target="_blank" rel="noopener">Open Recording ${l} in Panopto</a></div></div>`}).join("")+`<div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
+  if(root.querySelector(".ph")){
+    root.querySelector(".opts").remove();
+    const next=root.querySelector(".btn");
+    next.disabled=false;next.textContent="Preview next set";
+    next.onclick=()=>{i++;show()};
+    root.querySelector(".fb-s").textContent="Set 1 is incomplete. You can preview the remaining sets, but results cannot be submitted yet.";
+    return;
+  }
   let pick=null;const bt=root.querySelector(".btn");
   root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{pick=+o.dataset.j;root.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("sel",x===o);x.setAttribute("aria-pressed",String(x===o))});bt.disabled=false});
   bt.onclick=()=>{bt.disabled=true;const ok=pick===ans[i];if(ok)cnt++;res[i]={set:i+1,chosen:pick+1,correct:ans[i]+1,ok};root.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;o.classList.remove("sel");if(j===ans[i])o.classList.add("ok");else if(j===pick)o.classList.add("no")});
