@@ -39,7 +39,17 @@ textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12p
 textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
 .hint,.ph{font-size:15px;color:#465970}
 .aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.aud .player{width:100%;min-width:0}.player iframe{display:block;width:100%;height:220px;border:0;margin-bottom:6px}
+.clips{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.clips button,.stop{font:inherit;font-weight:700;border:0;border-radius:9px;cursor:pointer;padding:12px 16px;background:#003057;color:white}
+.clips button{flex:1 1 175px}
+.clips button:hover,.clips .active{background:#0063c7}
+.stop{padding:7px 14px;background:#e4effc;color:#003057}
+.transport{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.reveal{cursor:pointer;text-decoration:underline;color:#004f99;background:none;border:none;font:inherit}
+.deck{position:relative}
+.deck iframe{display:block;border:0;width:100%;height:220px}
+.deck.fold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.deck.fold iframe{width:480px}
 h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
 .opt{flex:1 1 160px;text-align:left}
 .sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
@@ -116,12 +126,37 @@ const ANS5=[2,0,1];           // Step 5 scrambled answer positions
 function makeAudio(root,key,ans,cb){
  let i=0,cnt=0;const res=[];
  const show=()=>{const L=["1","2","3"];
-  root.innerHTML=`<h4>Set ${i+1} of 3</h4>`+L.map((l,j)=>{const base="https://wgu.hosted.panopto.com/Panopto/Pages/",id=AUDIO[key][i][j];return `<div class="aud"><b>Recording ${l}</b><div class="player"><iframe title="Set ${i+1}, Recording ${l}" src="${base}Embed.aspx?id=${id}&amp;autoplay=false&amp;showtitle=false" allowfullscreen></iframe><a href="${base}Viewer.aspx?id=${id}" target="_blank" rel="noopener">Open Recording ${l} in Panopto</a></div></div>`}).join("")+`<div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
+  root.innerHTML=`<h4>Set ${i+1} of 3</h4>
+  <div class="clips">${L.map(l=>`<button type="button">▶ Play Recording ${l}</button>`).join("")}</div>
+  <div class="controls"></div><div class="deck fold" inert></div>
+  <p><b>Which recording sounds best?</b></p><div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
 
-
+  const clips=[...root.querySelectorAll(".clips button")],deck=root.querySelector(".deck"),controls=root.querySelector(".controls");
+  function stopClip(){
+    deck.replaceChildren(); controls.replaceChildren();
+    deck.className="deck fold";deck.inert=true;
+    clips.forEach((b,n)=>{b.classList.remove("active");b.textContent="▶ Play Recording "+(n+1)});
+  }
+  clips.forEach((b,n)=>b.onclick=()=>{
+    stopClip();
+    const id=AUDIO[key][i][n],base="https://wgu.hosted.panopto.com/Panopto/Pages/";
+    b.classList.add("active");b.textContent="↻ Replay Recording "+(n+1);
+    controls.innerHTML=`<div class="transport"><button class="stop" type="button">■ Stop</button><button type="button" class="reveal" aria-expanded="false">Show player</button><a target="_blank" rel="noopener" href="${base}Viewer.aspx?id=${id}">Open in Panopto</a></div>`;
+    const frame=document.createElement("iframe");
+    frame.title="Recording "+(n+1);frame.allow="autoplay; fullscreen";
+    frame.src=base+"Embed.aspx?id="+id+"&autoplay=true&showtitle=false";
+    deck.append(frame);
+    controls.querySelector(".stop").onclick=()=>{stopClip();b.focus()};
+    const reveal=controls.querySelector(".reveal");
+    reveal.onclick=()=>{
+      deck.inert=deck.classList.toggle("fold");
+      reveal.textContent=deck.inert?"Show player":"Hide player";
+      reveal.setAttribute("aria-expanded",String(!deck.inert));
+    };
+  });
   let pick=null;const bt=root.querySelector(".btn");
   root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{pick=+o.dataset.j;root.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("sel",x===o);x.setAttribute("aria-pressed",String(x===o))});bt.disabled=false});
-  bt.onclick=()=>{bt.disabled=true;const ok=pick===ans[i];if(ok)cnt++;res[i]={set:i+1,chosen:pick+1,correct:ans[i]+1,ok};root.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;o.classList.remove("sel");if(j===ans[i])o.classList.add("ok");else if(j===pick)o.classList.add("no")});
+  bt.onclick=()=>{stopClip();bt.disabled=true;const ok=pick===ans[i];if(ok)cnt++;res[i]={set:i+1,chosen:pick+1,correct:ans[i]+1,ok};root.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;o.classList.remove("sel");if(j===ans[i])o.classList.add("ok");else if(j===pick)o.classList.add("no")});
    const last=i===2;root.querySelector(".fb-s").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Correct.":"Not quite."} Recording ${ans[i]+1} shows the most effective language.</div><div class="row"><button class="btn">${last?"Finish activity":"Next set"}</button></div>`;
    root.querySelector(".fb-s .btn").onclick=()=>{if(last){root.innerHTML=`<div class="fb ok"><b>Activity complete.</b> You chose the strongest recording in ${cnt} of 3 sets.</div>`;cb(res)}else{i++;show()}}};
  };show()}
