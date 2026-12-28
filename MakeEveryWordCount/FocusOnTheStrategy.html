@@ -84,26 +84,63 @@ code{font-size:18px;letter-spacing:2px;font-weight:bold}
 <div class="card act"><h2 class="tag">Who sounds best, Part 2</h2>
 <p>Listen again, this time for which peer navigator has the strongest word choice and most enthusiasm when focusing on the strategy.</p>
 <div id="aud5"></div></div>
-<div class="card"><h2>Download your results</h2><p>After finishing the activity, download a document with your results, marked correct or incorrect. Submit it on the next page in Canvas.</p><div class="row"><button class="btn" id="dl5" disabled>Download responses</button></div><div class="hint" id="m5" role="status"></div></div>
+<div class="card"><h2>Download your results</h2><p>After finishing the activity, download your PDF to see your score and compare each selection with the correct answer. Submit it on the next page in Canvas.</p><div class="row"><button class="btn" id="dl5" disabled>Download results (PDF)</button></div><div class="hint" id="m5" role="status"></div></div>
 </main>
 <script>
 const $=s=>document.querySelector(s);
-const hdr=t=>"MAKE EVERY WORD COUNT\n"+t+"\nDate: "+new Date().toLocaleDateString()+"\n"+"=".repeat(50)+"\n\n";
-const mark=ok=>ok?"CORRECT":"INCORRECT";
-const audTxt=r=>r.map(x=>"Set "+x.set+": You chose Recording "+x.chosen+". Correct answer: Recording "+x.correct+". Result: "+mark(x.ok)).join("\n")+"\n\nScore: "+r.filter(x=>x.ok).length+" of "+r.length+"\n";
-
+// Single-page PDF with selectable text. All PDF commands and fields are ASCII.
+function resultsPdf(rows,date=new Date(),sample=false){
+ const navy='0 .18 .34',blue='0 .32 .68',white='1 1 1',muted='.25 .34 .43',lime='.64 .84 .34';
+ const score=rows.filter(r=>r.ok).length;
+ let stream='';
+ function box(x,y,w,h,c){stream+=c+' rg '+[x,792-y-h,w,h].join(' ')+' re f\n'}
+ function label(x,y,size,value,color=navy,bold=false){
+  stream+='BT /'+(bold?'B':'R')+' '+size+' Tf '+color+' rg '+x+' '+(792-y)+' Td ('+value+') Tj ET\n';
+ }
+ box(0,0,612,146,navy);box(0,146,612,5,lime);
+ label(44,42,11,'MAKE EVERY WORD COUNT    /    STEP 5',lime,true);
+ label(44,86,30,'Focus on the Strategy',white,true);
+ label(44,119,16,'Who sounds best, Part 2',white);
+ label(44,187,12,sample?'SAMPLE RESULTS':'ACTIVITY RESULTS',blue,true);
+ label(365,187,12,'Downloaded '+date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),muted);
+ box(44,211,524,119,'.93 .96 1');
+ label(65,244,12,'INTERN SCORE',blue,true);
+ label(65,298,40,score+' of '+rows.length,navy,true);
+ label(420,290,33,Math.round(100*score/rows.length)+'%',blue,true);
+ label(44,387,21,'Responses by set',navy,true);
+ box(44,410,524,42,navy);
+ [ 'Set','Intern selected','Correct answer','Result'].forEach((v,j)=>label([59,122,273,443][j],436,13,v,white,true));
+ rows.forEach((r,i)=>{
+  const y=452+i*65;
+  if(i%2===0)box(44,y,524,65,'.96 .97 .99');
+  label(64,y+38,16,r.set,navy,true);
+  label(122,y+38,14,'Recording '+r.chosen);
+  label(273,y+38,14,'Recording '+r.correct,navy,true);
+  label(443,y+38,14,r.ok?'Correct':'Incorrect',r.ok?'0 .38 .25':'.68 .13 .10',true);
+  box(44,y+64,524,1,'.84 .88 .92');
+ });
+ box(44,729,524,1,'.84 .88 .92');
+ label(44,754,11,'Peer Navigator Development Program',muted);
+ label(510,754,11,'1 of 1',muted);
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+ '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>',
+ '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',
+ '<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'];
+ let pdf='%PDF-1.4\n',xref='xref\n0 7\n0000000000 65535 f \n';
+ objects.forEach((obj,i)=>{xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});
+ return pdf+xref+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF\n';
+}
 function dl(file,text,msg){
  const m=$(msg);
  try{
-  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const url=URL.createObjectURL(new Blob([text],{type:'application/pdf'}));
   const a=document.createElement('a');a.href=url;a.download=file;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   m.textContent='Download started. Check your file before leaving this page.';
- }catch{m.textContent='Download unavailable. Copy your results before leaving.'}
+ }catch{m.textContent='Download unavailable. Try again before leaving this page.'}
 }
 const LOG={a3:[],a5:[],tt:[],tf:[]};
-$("#dl5").onclick=()=>dl("Step5-Who-Sounds-Best-Part2.txt",hdr("Step 5: Who Sounds Best, Part 2")+audTxt(LOG.a5),"#m5");
-
+$("#dl5").onclick=()=>dl("FocusOnTheStrategy-Results.pdf",resultsPdf(LOG.a5),"#m5");
 // Panopto session IDs in display order
 const AUDIO={s5:[
   [
