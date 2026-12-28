@@ -39,7 +39,7 @@ textarea,input{border:1px solid #9cb0c8;border-radius:8px;width:100%;padding:12p
 textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background:#f7faff}
 .hint,.ph{font-size:15px;color:#465970}
 .aud{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.aud b{flex:none}.aud .ph{margin:0}audio{width:100%;min-width:0}
+.aud .player{width:100%;min-width:0}.player iframe{display:block;width:100%;height:220px;border:0;margin-bottom:6px}
 h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
 .opt{flex:1 1 160px;text-align:left}
 .sel,.opt.sel{background:#dcecff;border-color:#0065cc;box-shadow:0 0 0 2px #0065cc}
@@ -94,31 +94,31 @@ function dl(file,text,msg){
 const LOG={a3:[],a5:[],tt:[],tf:[]};
 $("#dl5").onclick=()=>dl("Step5-Who-Sounds-Best-Part2.txt",hdr("Step 5: Who Sounds Best, Part 2")+audTxt(LOG.a5),"#m5");
 
-// RECORDING URLS — replace each placeholder with a direct, playable audio URL.
+// Panopto session IDs in display order
 const AUDIO={s5:[
   [
-    "RECORDING_SET_1_CLIP_1_URL",
-    "RECORDING_SET_1_CLIP_2_URL",
-    "RECORDING_SET_1_CLIP_3_URL"
+    "887ae898-715a-4c33-9024-b52801670b82",
+    "c04da1e9-de73-4e32-b4fd-b52801673d7a",
+    "89bcdbb8-fb79-40ac-825e-b5280166cb4d"
   ],
   [
-    "RECORDING_SET_2_CLIP_1_URL",
-    "RECORDING_SET_2_CLIP_2_URL",
-    "RECORDING_SET_2_CLIP_3_URL"
+    "d62684d4-65fc-47c9-983a-b52801676a9d",
+    "98fb568d-e15b-4ed5-bf16-b5280167aed9",
+    "e417f8e8-5e55-4bc2-a78e-b5280167d6ce"
   ],
   [
-    "RECORDING_SET_3_CLIP_1_URL",
-    "RECORDING_SET_3_CLIP_2_URL",
-    "RECORDING_SET_3_CLIP_3_URL"
+    "dfb5e150-3500-4a7c-a503-b528016853f0",
+    "cc4c5c17-e8d9-478f-bb8c-b528016815d2",
+    "490fc2f2-0ea1-4b7b-b3bc-b52801688277"
   ]
 ]};
 const ANS5=[2,0,1];           // Step 5 scrambled answer positions
 function makeAudio(root,key,ans,cb){
  let i=0,cnt=0;const res=[];
  const show=()=>{const L=["1","2","3"];
-  root.innerHTML=`<h4>Set ${i+1} of 3</h4>`+L.map((l,j)=>{const src=AUDIO[key][i][j].replace(/&/g,"&amp;").replace(/"/g,"&quot;");return `<div class="aud"><b>Recording ${l}</b>${src&&!src.startsWith("RECORDING_")?`<audio aria-label="Recording ${l}" preload="none" controls src="${src}"></audio>`:`<div class="ph">Audio for this recording has not been added yet.</div>`}</div>`}).join("")+`<div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
-  if(root.querySelector(".ph")){root.querySelector(".opts").hidden=true;root.querySelector(".btn").hidden=true;return}
-  root.querySelectorAll('audio').forEach(a=>{a.onplay=()=>root.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()});a.onerror=()=>{root.querySelector('.fb-s').textContent='A recording could not be loaded. Contact the Development Program team.'}});
+  root.innerHTML=`<h4>Set ${i+1} of 3</h4>`+L.map((l,j)=>{const base="https://wgu.hosted.panopto.com/Panopto/Pages/",id=AUDIO[key][i][j];return `<div class="aud"><b>Recording ${l}</b><div class="player"><iframe title="Set ${i+1}, Recording ${l}" src="${base}Embed.aspx?id=${id}&amp;autoplay=false&amp;showtitle=false" allowfullscreen></iframe><a href="${base}Viewer.aspx?id=${id}" target="_blank" rel="noopener">Open Recording ${l} in Panopto</a></div></div>`}).join("")+`<div class="opts" role="group" aria-label="Choose a recording">${L.map((l,j)=>`<button class="opt" data-j="${j}">Recording ${l}</button>`).join("")}</div><div class="row"><button class="btn" disabled>Check answer</button></div><div class="fb-s" role="status"></div>`;
+
+
   let pick=null;const bt=root.querySelector(".btn");
   root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{pick=+o.dataset.j;root.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("sel",x===o);x.setAttribute("aria-pressed",String(x===o))});bt.disabled=false});
   bt.onclick=()=>{bt.disabled=true;const ok=pick===ans[i];if(ok)cnt++;res[i]={set:i+1,chosen:pick+1,correct:ans[i]+1,ok};root.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;o.classList.remove("sel");if(j===ans[i])o.classList.add("ok");else if(j===pick)o.classList.add("no")});
