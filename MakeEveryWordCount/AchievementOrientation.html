@@ -152,7 +152,7 @@ function makeAudio(root,key,ans,cb){
     stopClip();
     const id=ids[n],base="https://wgu.hosted.panopto.com/Panopto/Pages/";
     b.classList.add("active");b.textContent="↻ Replay Recording "+(n+1);
-    controls.innerHTML=`<div class="transport"><button class="stop" type="button">■ Stop</button><button type="button" class="reveal" aria-expanded="false">Show player</button><a target="_blank" rel="noopener" href="${base}Viewer.aspx?id=${id}">Open in Panopto</a></div>`;
+    controls.innerHTML=`<div class="transport"><button class="stop" type="button">■ Stop</button><button type="button" class="reveal" aria-expanded="false">Show Player</button></div><p>If unable to hear recording, click "Show Player" to make sure you are signed into Panopto and player is not muted.</p>`;
     const frame=document.createElement("iframe");
     frame.title="Recording "+(n+1);frame.allow="autoplay; fullscreen";
     frame.src=base+"Embed.aspx?id="+id+"&autoplay=true&showtitle=false";
@@ -161,7 +161,7 @@ function makeAudio(root,key,ans,cb){
     const reveal=controls.querySelector(".reveal");
     reveal.onclick=()=>{
       deck.inert=deck.classList.toggle("fold");
-      reveal.textContent=deck.inert?"Show player":"Hide player";
+      reveal.textContent=deck.inert?"Show Player":"Hide Player";
       reveal.setAttribute("aria-expanded",String(!deck.inert));
     };
   });
