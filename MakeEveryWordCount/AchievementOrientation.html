@@ -48,8 +48,7 @@ textarea{min-height:120px;resize:vertical}textarea:disabled{opacity:1;background
 .reveal{cursor:pointer;text-decoration:underline;color:#004f99;background:none;border:none;font:inherit}
 .deck{position:relative}
 .deck iframe{display:block;border:0;width:100%;height:220px}
-.deck.fold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.deck.fold iframe{width:480px}
+.deck.fold{position:absolute;width:min(480px,90%);height:220px;opacity:0;pointer-events:none;transform:translateY(-50%)}
 .clips button:disabled{background:#e4effc;color:#465970;cursor:default}
 h4{font-size:17px;color:var(--navy);margin:16px 0 8px}
 .opt{flex:1 1 160px;text-align:left}
@@ -124,7 +123,7 @@ const AUDIO={s3:[
   [
     "212de0f3-1ea9-44a6-9b1f-b528015cb498",
     "6de51cc2-264c-4ec0-a171-b528015d6bd4",
-    "d701126f-3bb0-47f3-b189-b528016410cb"
+    "01832459-124d-4aa4-9088-b5310133a86d"
   ],
   [
     "a6412256-4d1d-49f8-b714-b528015e188b",
@@ -154,7 +153,7 @@ function makeAudio(root,key,ans,cb){
     b.classList.add("active");b.textContent="↻ Replay Recording "+(n+1);
     controls.innerHTML=`<div class="transport"><button class="stop" type="button">■ Stop</button><button type="button" class="reveal" aria-expanded="false">Show Player</button></div><p>If unable to hear recording, click "Show Player" to make sure you are signed into Panopto and player is not muted.</p>`;
     const frame=document.createElement("iframe");
-    frame.title="Recording "+(n+1);frame.allow="autoplay; fullscreen";
+    frame.loading="eager";frame.title="Recording "+(n+1);frame.allow="autoplay; fullscreen";
     frame.src=base+"Embed.aspx?id="+id+"&autoplay=true&showtitle=false";
     deck.append(frame);
     controls.querySelector(".stop").onclick=()=>{stopClip();b.focus()};
